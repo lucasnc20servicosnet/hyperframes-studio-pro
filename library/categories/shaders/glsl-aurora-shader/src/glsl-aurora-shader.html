@@ -1,0 +1,219 @@
+<template id="glsl-aurora-shader-template">
+  <div id="root" data-composition-id="glsl-aurora-shader" data-width="1920" data-height="1080" data-duration="3.0" data-no-timeline>
+    <style>
+      #root {
+        --bg-top: #040814;
+        --bg-horizon: #0b1630;
+        --aurora-primary: #22d3ee;
+        --aurora-secondary: #818cf8;
+        --aurora-accent: #34d399;
+        --fg: #f8fafc;
+        --font-mono: "JetBrains Mono", monospace;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg-top);
+        font-family: var(--font-mono);
+      }
+
+      #aurora-canvas {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+        pointer-events: none;
+      }
+
+      #shader-hud {
+        position: absolute;
+        left: 140px;
+        bottom: 110px;
+        padding: 18px 34px;
+        border-radius: 16px;
+        background: rgba(6, 11, 24, 0.78);
+        border: 2px solid rgba(52, 211, 153, 0.55);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      #shader-kicker {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: #6ee7b7;
+        margin: 0;
+      }
+
+      #shader-title {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 48px;
+        line-height: 1.08;
+        color: var(--fg);
+        margin: 0;
+      }
+    </style>
+
+    <canvas id="aurora-canvas" width="1280" height="720" data-layout-ignore></canvas>
+
+    <div id="shader-hud">
+      <p id="shader-kicker" data-var-text="kicker">WEBGL2 // GLSL FRAGMENT</p>
+      <p id="shader-title" data-var-text="title">AURORA VOLUMÉTRICA</p>
+    </div>
+
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="glsl-aurora-shader"]');
+        const canvas = root.querySelector("#aurora-canvas");
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+
+        const gl = canvas.getContext("webgl2", {
+          alpha: false,
+          antialias: false,
+          preserveDrawingBuffer: true,
+        });
+
+        const vertSrc = `#version 300 es
+        in vec2 a_pos;
+        out vec2 v_uv;
+        void main() {
+          v_uv = a_pos * 0.5 + 0.5;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }`;
+
+        const fragSrc = `#version 300 es
+        precision highp float;
+        in vec2 v_uv;
+        uniform float u_time;
+        uniform vec2 u_resolution;
+        uniform vec3 u_c1;
+        uniform vec3 u_c2;
+        uniform vec3 u_c3;
+        out vec4 outColor;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float auroraRibbon(vec2 uv, float shift, float freq, float amp, float timeScale) {
+          float wave = sin(uv.x * freq + u_time * timeScale + shift) * amp;
+          wave += sin(uv.x * (freq * 1.9) - u_time * (timeScale * 1.35) + shift * 2.1) * (amp * 0.42);
+          float yDist = abs(uv.y - (0.56 + wave));
+          float core = exp(-yDist * 14.0);
+          float curtains = 0.55 + 0.45 * sin(uv.x * 26.0 + wave * 9.0 + u_time * 1.1);
+          float verticalFade = smoothstep(0.08, 0.48, uv.y) * smoothstep(0.98, 0.42, uv.y);
+          return core * curtains * verticalFade;
+        }
+
+        void main() {
+          vec2 uv = v_uv;
+          vec3 sky = mix(vec3(0.043, 0.086, 0.188), vec3(0.015, 0.031, 0.078), pow(uv.y, 0.85));
+
+          float band1 = auroraRibbon(uv, 0.0, 4.2, 0.13, 1.35);
+          float band2 = auroraRibbon(uv + vec2(0.14, 0.06), 1.9, 5.4, 0.11, 1.05);
+          float band3 = auroraRibbon(uv - vec2(0.08, 0.04), 3.7, 3.3, 0.15, 0.85);
+
+          vec3 glow = u_c3 * (band1 * 0.95) + u_c1 * (band2 * 0.85) + u_c2 * (band3 * 0.72);
+          glow += u_c1 * pow(band1 + band2, 2.0) * 0.25;
+
+          // Subtle deterministic background star grid
+          vec2 starGrid = floor(uv * vec2(220.0, 124.0));
+          float starSeed = hash21(starGrid);
+          vec2 cellUv = fract(uv * vec2(220.0, 124.0)) - 0.5;
+          float starMask = step(0.986, starSeed) * smoothstep(0.28, 0.02, length(cellUv));
+          float twinkle = 0.65 + 0.35 * sin(u_time * 2.4 + starSeed * 31.4);
+
+          vec3 col = sky + glow + vec3(0.82, 0.92, 1.0) * starMask * twinkle * smoothstep(0.25, 0.9, uv.y);
+          col = col / (1.0 + col * 0.22);
+          outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+        }`;
+
+        function parseHexRgb(hex, fallback) {
+          const clean = (hex || "").trim().replace("#", "");
+          if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+            return [
+              parseInt(clean.slice(0, 2), 16) / 255,
+              parseInt(clean.slice(2, 4), 16) / 255,
+              parseInt(clean.slice(4, 6), 16) / 255,
+            ];
+          }
+          return fallback;
+        }
+
+        function compile(type, src) {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+            throw new Error(gl.getShaderInfoLog(s) || "Shader compile error");
+          }
+          return s;
+        }
+
+        let program = null;
+        let uniforms = {};
+
+        if (gl) {
+          const vs = compile(gl.VERTEX_SHADER, vertSrc);
+          const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+          program = gl.createProgram();
+          gl.attachShader(program, vs);
+          gl.attachShader(program, fs);
+          gl.linkProgram(program);
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            throw new Error(gl.getProgramInfoLog(program) || "Program link error");
+          }
+
+          const quad = new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]);
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
+
+          const posLoc = gl.getAttribLocation(program, "a_pos");
+          gl.enableVertexAttribArray(posLoc);
+          gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+          uniforms = {
+            time: gl.getUniformLocation(program, "u_time"),
+            res: gl.getUniformLocation(program, "u_resolution"),
+            c1: gl.getUniformLocation(program, "u_c1"),
+            c2: gl.getUniformLocation(program, "u_c2"),
+            c3: gl.getUniformLocation(program, "u_c3"),
+          };
+        }
+
+        function renderAt(tRaw) {
+          if (!gl || !program) return;
+          const t = Math.max(0, Math.min(3.0, tRaw));
+          const cs = getComputedStyle(root);
+          const c1 = parseHexRgb(cs.getPropertyValue("--aurora-primary"), [0.133, 0.827, 0.933]);
+          const c2 = parseHexRgb(cs.getPropertyValue("--aurora-secondary"), [0.506, 0.549, 0.973]);
+          const c3 = parseHexRgb(cs.getPropertyValue("--aurora-accent"), [0.204, 0.827, 0.6]);
+
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          gl.useProgram(program);
+          gl.uniform1f(uniforms.time, t);
+          gl.uniform2f(uniforms.res, canvas.width, canvas.height);
+          gl.uniform3fv(uniforms.c1, c1);
+          gl.uniform3fv(uniforms.c2, c2);
+          gl.uniform3fv(uniforms.c3, c3);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+
+        window.__hf.buildReady["glsl-aurora-shader"] = (async () => {
+          renderAt(0);
+          if (gl) {
+            gl.readPixels(640, 360, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+          }
+        })();
+
+        window.addEventListener("hf-seek", (e) => renderAt(Number(e?.detail?.time ?? 0)));
+      })();
+    </script>
+  </div>
+</template>

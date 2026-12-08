@@ -1,0 +1,90 @@
+{
+  "id": "kinetic-lockup-wipe",
+  "name": "Kinetic Lockup Wipe",
+  "description": "Título cinético parametrizado com revelação clip-path, overshoot controlado e micro-deriva contínua.",
+  "category": "tipografia-cinetica",
+  "tags": [
+    "kinetic-type",
+    "mask",
+    "title",
+    "lockup",
+    "outro"
+  ],
+  "source": "categories/tipografia-cinetica/kinetic-lockup-wipe/src/kinetic-lockup-wipe.html",
+  "sourceHash": "ae3319558054038d83decff408d9631651bbeca9a9f00a0832b83480f35efeb6",
+  "parameters": [
+    {
+      "name": "--bg",
+      "type": "color",
+      "default": "transparent",
+      "description": "Cor de fundo da composição"
+    },
+    {
+      "name": "--surface",
+      "type": "color",
+      "default": "rgba(15, 23, 42, 0.92)",
+      "description": "Superfície translúcida do card e da pílula"
+    },
+    {
+      "name": "--fg",
+      "type": "color",
+      "default": "#f8fafc",
+      "description": "Cor do título principal"
+    },
+    {
+      "name": "--muted",
+      "type": "color",
+      "default": "#cbd5e1",
+      "description": "Cor do subtítulo"
+    },
+    {
+      "name": "--accent",
+      "type": "color",
+      "default": "#38bdf8",
+      "description": "Cor da borda e do kicker"
+    },
+    {
+      "name": "kicker",
+      "type": "data-var-text",
+      "default": "CAPÍTULO 01 // DESTAQUE",
+      "description": "Rótulo superior em pílula"
+    },
+    {
+      "name": "headline",
+      "type": "data-var-text",
+      "default": "TÍTULO CINÉTICO",
+      "description": "Manchete principal em Archivo Black"
+    },
+    {
+      "name": "subline",
+      "type": "data-var-text",
+      "default": "Subtítulo parametrizado para composição modular",
+      "description": "Linha de apoio abaixo do título"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    }
+  ],
+  "implementation": "categories/tipografia-cinetica/kinetic-lockup-wipe/README.md",
+  "example": "categories/tipografia-cinetica/kinetic-lockup-wipe/example.html",
+  "demo": {
+    "path": "categories/tipografia-cinetica/kinetic-lockup-wipe/demo/preview.png",
+    "captureAt": 1.5
+  },
+  "origin": "Extraído e generalizado do projeto interno studio-showcase (Cena 3 — fechamento editorial)",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro; livre para uso comercial em produções próprias e de clientes, sem ativos de terceiros.",
+  "knownLimitations": [
+    "Requer fontes embarcadas (Archivo Black, Outfit, JetBrains Mono) ou fonte carregada no root.",
+    "Duração padrão fixa de 3.0s; alterar data-duration exige recalibrar keyframes na timeline."
+  ],
+  "version": "0.2.0",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-08T18:10:30.613Z"
+}

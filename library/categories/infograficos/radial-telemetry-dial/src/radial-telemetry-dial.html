@@ -1,0 +1,110 @@
+<template id="radial-telemetry-dial-template">
+  <div id="root" data-composition-id="radial-telemetry-dial" data-width="1920" data-height="1080" data-duration="3.0">
+    <style>
+      #root {
+        --bg: transparent;
+        --surface: rgba(9, 14, 28, 0.92);
+        --fg: #f8fafc;
+        --muted: #cbd5e1;
+        --dial-color: #38bdf8;
+        --track-color: rgba(148, 163, 184, 0.24);
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: "Outfit", sans-serif;
+        color: var(--fg);
+      }
+
+      #dial-card {
+        position: absolute;
+        left: 650px;
+        top: 210px;
+        width: 620px;
+        box-sizing: border-box;
+        padding: 40px 44px;
+        border-radius: 28px;
+        background: var(--surface);
+        border: 2px solid rgba(56, 189, 248, 0.45);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        text-align: center;
+      }
+
+      #dial-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--dial-color);
+        margin: 0;
+      }
+
+      #dial-title {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 40px;
+        line-height: 1.1;
+        margin: 0;
+      }
+
+      #dial-caption {
+        font-size: 28px;
+        line-height: 1.3;
+        color: var(--muted);
+        margin: 0;
+      }
+    </style>
+
+    <div id="dial-card">
+      <p id="dial-kicker" data-var-text="kicker">KPI // TELEMETRIA</p>
+      <h2 id="dial-title" data-var-text="title">Eficiência de Render</h2>
+      <svg id="dial-svg" viewBox="0 0 260 260" width="260" height="260" data-layout-ignore></svg>
+      <p id="dial-caption" data-var-text="caption">Progresso determinístico via D3 + GSAP</p>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/d3/d3.min.js"></script>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="radial-telemetry-dial"]');
+        const card = root.querySelector("#dial-card");
+        const svg = d3.select(root.querySelector("#dial-svg"));
+        const g = svg.append("g").attr("transform", "translate(130,130)");
+
+        const bgArc = d3.arc().innerRadius(82).outerRadius(108).startAngle(0).endAngle(Math.PI * 2);
+        g.append("path").attr("d", bgArc()).attr("fill", "var(--track-color)");
+
+        const arcGen = d3.arc().innerRadius(82).outerRadius(108).startAngle(0).cornerRadius(10);
+        const activePath = g.append("path").attr("fill", "var(--dial-color)");
+        const label = g
+          .append("text")
+          .attr("text-anchor", "middle")
+          .attr("dy", "0.35em")
+          .attr("fill", "var(--fg)")
+          .attr("font-family", "JetBrains Mono, monospace")
+          .attr("font-size", "38px")
+          .attr("font-weight", "700")
+          .text("0%");
+
+        const targetRatio = 0.94;
+        const state = { v: 0 };
+        function draw() {
+          const clamped = Math.max(0, Math.min(1, state.v));
+          activePath.attr("d", arcGen.endAngle(Math.PI * 2 * clamped)());
+          label.text(`${Math.round(clamped * 100)}%`);
+        }
+        draw();
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(card, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0);
+        tl.fromTo(state, { v: 0 }, { v: targetRatio, duration: 1.9, ease: "power2.inOut", onUpdate: draw }, 0.25);
+        tl.to(card, { opacity: 0, duration: 0.35, ease: "power2.in" }, 2.6);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["radial-telemetry-dial"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Exemplo — Diagonal Clip Transition</title>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <style>
+      html, body, #root {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #2b0918;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+      }
+      #outgoing-plate {
+        background:
+          radial-gradient(circle at 26% 48%, rgba(251, 146, 60, 0.36), transparent 50%),
+          linear-gradient(135deg, #2b0918 0%, #581c28 55%, #1c1917 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="example-diagonal-clip-transition" data-width="1920" data-height="1080" data-start="0" data-duration="1.2">
+      <div id="outgoing-plate" class="scene" data-layout-ignore>
+        <svg viewBox="0 0 1920 1080" width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="520" cy="540" r="280" fill="none" stroke="rgba(251,146,60,0.45)" stroke-width="4" />
+          <circle cx="520" cy="540" r="200" fill="none" stroke="rgba(253,186,116,0.55)" stroke-width="3" stroke-dasharray="16 10" />
+          <circle cx="520" cy="540" r="110" fill="rgba(251,146,60,0.18)" stroke="#fdba74" stroke-width="2" />
+          <line x1="200" y1="540" x2="840" y2="540" stroke="rgba(253,186,116,0.35)" stroke-width="2" />
+          <line x1="520" y1="220" x2="520" y2="860" stroke="rgba(253,186,116,0.35)" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div id="comp-host" class="clip scene" data-track-kind="graphics" data-composition-id="diagonal-clip-transition" data-composition-src="compositions/diagonal-clip-transition.html" data-start="0" data-duration="1.2"></div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        window.__timelines["example-diagonal-clip-transition"] = gsap.timeline({ paused: true });
+      </script>
+    </div>
+  </body>
+</html>

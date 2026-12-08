@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Exemplo — Iris Aperture SVG Mask</title>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <style>
+      html, body, #root { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #070b14; }
+      #bg-plate {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 45%, #0ea5e9 0%, #1d4ed8 40%, #090d16 80%);
+      }
+      .scene { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="example-iris-aperture-mask" data-width="1920" data-height="1080" data-start="0" data-duration="3.6">
+      <div id="bg-plate" data-layout-ignore></div>
+      <div id="comp-host" class="clip scene" data-track-kind="graphics" data-composition-id="iris-aperture-mask" data-composition-src="compositions/iris-aperture-mask.html" data-start="0" data-duration="3.6"></div>
+      <script>
+        window.__timelines = window.__timelines || {};
+        window.__timelines["example-iris-aperture-mask"] = gsap.timeline({ paused: true });
+      </script>
+    </div>
+  </body>
+</html>

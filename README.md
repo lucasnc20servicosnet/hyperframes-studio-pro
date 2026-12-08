@@ -6,7 +6,7 @@ Estúdio audiovisual profissional configurado para **Google Antigravity Remote A
 
 - **Setup Reproduzível (`/env-setup`):** [`.agents/environment.json`](.agents/environment.json) + [`scripts/setup-studio.sh`](scripts/setup-studio.sh) (e `/home/antigravity/env-setup.sh`) restauram todas as dependências de sistema, FFmpeg `8.0.1`, Chrome Headless Shell, Python e pacotes npm de forma idempotente em qualquer nova sessão remota.
 - **Skill Global Pessoal (`hyperframes-studio-pro`):** Direção criativa, direção de arte, edição sênior, motion 2D/3D, color grading, sound design e engenharia reversa empacotados em [`skills/hyperframes-studio-pro/`](skills/hyperframes-studio-pro) e [`dist/hyperframes-studio-pro.zip`](dist/hyperframes-studio-pro.zip) (compatível com **Customizations > Skills**; veja [`docs/SKILL-INSTALLATION.md`](docs/SKILL-INSTALLATION.md)).
-- **Biblioteca Criativa Privada ([`library/`](library)):** Catálogo versionado ([`library/catalog.json`](library/catalog.json)) de componentes, estilos e técnicas parametrizadas sem dados confidenciais de clientes.
+- **Biblioteca Criativa Permanente ([`library/`](library)):** Acervo modular em 18 categorias oficiais indexado em [`library/CATALOG.json`](library/CATALOG.json), com 3 estados (`experimental`, `validado`, `aprovado`), busca automática, prevenção de duplicidades, versionamento SemVer e guia de conexão para novos projetos em [`docs/CREATIVE-LIBRARY.md`](docs/CREATIVE-LIBRARY.md).
 - **9 Skills Oficiais no Repositório ([`.agents/skills/`](.agents/skills)):**
   - **Core (6):** `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`
   - **On-demand (3):** `figma`, `remotion-to-hyperframes`, `slideshow`
@@ -43,6 +43,9 @@ npm run verify:libs       # Testa todas as bibliotecas gráficas no Chrome Headl
 npm run showcase:check    # Executa lint + check completo no projeto de teste
 npm run showcase:snapshot # Gera snapshots PNG por timestamp
 npm run showcase:render   # Renderiza MP4 em projects/studio-showcase/out/studio-showcase.mp4
+npm run lib:search -- --query "wipe" --json   # Busca componentes na biblioteca criativa
+npm run lib:validate      # Valida estrutura, privacidade e testes HyperFrames da biblioteca
+npm run lib:dedupe        # Verifica duplicidades no catálogo
 ```
 
 ## Política de Privacidade, Custos e Ferramentas

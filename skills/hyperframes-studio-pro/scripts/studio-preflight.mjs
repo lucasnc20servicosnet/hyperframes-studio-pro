@@ -65,9 +65,10 @@ function findOfficialHyperframesSkill() {
 
 function findCreativeLibrary() {
   const candidates = [
+    join(projectDir, "library/CATALOG.json"),
+    join(process.cwd(), "library/CATALOG.json"),
+    join(homedir(), "lucasnc20servicosnet/hyperframes-studio-pro/library/CATALOG.json"),
     join(projectDir, "library/catalog.json"),
-    join(process.cwd(), "library/catalog.json"),
-    join(homedir(), "lucasnc20servicosnet/hyperframes-studio-pro/library/catalog.json"),
   ];
   return candidates.find((p) => existsSync(p)) || null;
 }

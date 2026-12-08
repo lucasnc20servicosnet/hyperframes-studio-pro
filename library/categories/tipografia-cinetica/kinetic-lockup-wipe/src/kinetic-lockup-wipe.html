@@ -5,8 +5,10 @@
         --bg: transparent;
         --surface: rgba(15, 23, 42, 0.92);
         --fg: #f8fafc;
+        --muted: #cbd5e1;
         --accent: #38bdf8;
         --font-display: "Archivo Black", sans-serif;
+        --font-body: "Outfit", sans-serif;
         --font-mono: "JetBrains Mono", monospace;
         position: relative;
         width: 1920px;
@@ -14,7 +16,7 @@
         overflow: hidden;
         background: var(--bg);
         color: var(--fg);
-        font-family: "Outfit", sans-serif;
+        font-family: var(--font-body);
       }
 
       #safe-frame {
@@ -31,13 +33,14 @@
       }
 
       #kicker-pill {
-        padding: 12px 28px;
+        padding: 14px 30px;
         border-radius: 999px;
         background: var(--surface);
         border: 2px solid var(--accent);
         font-family: var(--font-mono);
         font-size: 28px;
         font-weight: 700;
+        letter-spacing: 0.12em;
         color: var(--accent);
       }
 
@@ -62,12 +65,12 @@
         font-size: 32px;
         line-height: 1.3;
         margin: 0;
-        color: #cbd5e1;
+        color: var(--muted);
       }
     </style>
 
     <div id="safe-frame">
-      <div id="kicker-pill" data-var-text="kicker">CAPÍTULO 01</div>
+      <div id="kicker-pill" data-var-text="kicker">CAPÍTULO 01 // DESTAQUE</div>
       <div id="lockup-card">
         <h1 id="headline" data-var-text="headline">TÍTULO CINÉTICO</h1>
         <p id="subline" data-var-text="subline">Subtítulo parametrizado para composição modular</p>

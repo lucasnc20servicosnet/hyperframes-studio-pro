@@ -1,0 +1,84 @@
+{
+  "id": "glsl-aurora-shader",
+  "name": "GLSL Aurora Shader Backdrop",
+  "description": "Fragment shader GLSL WebGL2 determinístico gerando ondas aurora volumétricas via u_time em hf-seek.",
+  "category": "shaders",
+  "tags": [
+    "glsl",
+    "shader",
+    "webgl2",
+    "procedural",
+    "backdrop",
+    "hf-seek"
+  ],
+  "source": "categories/shaders/glsl-aurora-shader/src/glsl-aurora-shader.html",
+  "sourceHash": "5d85bf4960b842b77146786c6c42ba4bedcb566b24875feb918215ebb826d797",
+  "parameters": [
+    {
+      "name": "--bg-top",
+      "type": "color",
+      "default": "#040814",
+      "description": "Cor base superior do céu"
+    },
+    {
+      "name": "--aurora-primary",
+      "type": "color",
+      "default": "#22d3ee",
+      "description": "Cor ciano dominante das cortinas aurora"
+    },
+    {
+      "name": "--aurora-secondary",
+      "type": "color",
+      "default": "#818cf8",
+      "description": "Cor índigo secundária do shader"
+    },
+    {
+      "name": "--aurora-accent",
+      "type": "color",
+      "default": "#34d399",
+      "description": "Cor esmeralda da faixa principal"
+    },
+    {
+      "name": "--fg",
+      "type": "color",
+      "default": "#f8fafc",
+      "description": "Cor do título do HUD inferior"
+    },
+    {
+      "name": "kicker",
+      "type": "data-var-text",
+      "default": "WEBGL2 // GLSL FRAGMENT",
+      "description": "Etiqueta técnica do HUD"
+    },
+    {
+      "name": "title",
+      "type": "data-var-text",
+      "default": "AURORA VOLUMÉTRICA",
+      "description": "Título exibido no HUD inferior"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "webgl2",
+      "version": "browser-native"
+    }
+  ],
+  "implementation": "categories/shaders/glsl-aurora-shader/README.md",
+  "example": "categories/shaders/glsl-aurora-shader/example.html",
+  "demo": {
+    "path": "categories/shaders/glsl-aurora-shader/demo/preview.png",
+    "captureAt": 1.5
+  },
+  "origin": "Autoral HyperFrames Studio Pro — estudo experimental de shader GLSL WebGL2 determinístico",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro em WebGL2/GLSL nativo; livre para uso interno e comercial.",
+  "knownLimitations": [
+    "Em estágio experimental: buffer interno em 1280x720 escalado via CSS para 1920x1080 visando performance em CPU SwiftShader.",
+    "Exige contexto WebGL2 ativo; não possui fallback Canvas 2D caso WebGL esteja desabilitado."
+  ],
+  "version": "0.1.0",
+  "validationStatus": "experimental"
+}

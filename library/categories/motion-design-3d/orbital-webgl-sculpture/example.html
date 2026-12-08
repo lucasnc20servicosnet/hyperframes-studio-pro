@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Exemplo — Orbital WebGL2 Sculpture</title>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <style>
+      html, body, #root { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #070b14; }
+      .scene { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="example-orbital-webgl-sculpture" data-width="1920" data-height="1080" data-start="0" data-duration="3.6">
+      <div id="comp-host" class="clip scene" data-track-kind="graphics" data-composition-id="orbital-webgl-sculpture" data-composition-src="compositions/orbital-webgl-sculpture.html" data-start="0" data-duration="3.6"></div>
+      <script>
+        window.__timelines = window.__timelines || {};
+        window.__timelines["example-orbital-webgl-sculpture"] = gsap.timeline({ paused: true });
+      </script>
+    </div>
+  </body>
+</html>

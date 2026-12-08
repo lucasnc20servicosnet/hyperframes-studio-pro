@@ -1,0 +1,73 @@
+{
+  "id": "orbital-webgl-sculpture",
+  "name": "Orbital WebGL2 Sculpture",
+  "description": "Escultura 3D metálica com wireframe e anéis orbitais em Three.js/WebGL2 controlada por hf-seek e buildReady.",
+  "category": "motion-design-3d",
+  "tags": [
+    "threejs",
+    "webgl2",
+    "3d",
+    "wireframe",
+    "swiftshader",
+    "hf-seek"
+  ],
+  "source": "categories/motion-design-3d/orbital-webgl-sculpture/src/orbital-webgl-sculpture.html",
+  "sourceHash": "01d0f594dabf0a3ced5be2589d02c8eecad26cdedb59be7bc89c7bd3c33ffa7b",
+  "parameters": [
+    {
+      "name": "label",
+      "type": "data-var-text",
+      "default": "THREE.JS WEBGL2 // HF-SEEK 3D",
+      "description": "Legenda técnica exibida na base do palco 3D"
+    },
+    {
+      "name": "camera.fov",
+      "type": "number",
+      "default": 40,
+      "description": "Campo de visão vertical da câmera perspectiva em graus"
+    },
+    {
+      "name": "coreColor",
+      "type": "hex-number",
+      "default": "0x0ea5e9",
+      "description": "Cor metálica do icosaedro central no Three.js"
+    },
+    {
+      "name": "ringAColor",
+      "type": "hex-number",
+      "default": "0xf59e0b",
+      "description": "Cor do anel orbital interno"
+    },
+    {
+      "name": "ringBColor",
+      "type": "hex-number",
+      "default": "0x38bdf8",
+      "description": "Cor do anel orbital externo"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "three",
+      "version": "0.187.0"
+    }
+  ],
+  "implementation": "categories/motion-design-3d/orbital-webgl-sculpture/README.md",
+  "example": "categories/motion-design-3d/orbital-webgl-sculpture/example.html",
+  "demo": {
+    "path": "categories/motion-design-3d/orbital-webgl-sculpture/demo/preview.png",
+    "captureAt": 1.8
+  },
+  "origin": "Extraído e generalizado do projeto interno studio-showcase (Cena 2 — escultura orbital WebGL2)",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro com Three.js (MIT License); zero mídias externas.",
+  "knownLimitations": [
+    "Em VMs headless sem GPU física, utiliza ANGLE SwiftShader (Vulkan software) com aviso esperado sobre KHR_parallel_shader_compile; WebGPU não é utilizado.",
+    "Parâmetros geométricos e cores dos materiais PBR estão definidos em JS dentro de src/ para evitar recompilação contínua por frame."
+  ],
+  "version": "0.2.0",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-08T18:10:56.830Z"
+}

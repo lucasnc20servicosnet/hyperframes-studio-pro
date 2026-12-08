@@ -1,0 +1,680 @@
+{
+  "$schema": "https://hyperframes.local/schemas/creative-library-catalog.v1.json",
+  "version": "1.0.0",
+  "name": "HyperFrames Studio Pro — Biblioteca Criativa Privada",
+  "repository": "lucasnc20servicosnet/hyperframes-studio-pro",
+  "updatedAt": "2026-12-08T18:13:08.529Z",
+  "policy": {
+    "clientIsolation": true,
+    "allowConfidentialMedia": false,
+    "states": [
+      "experimental",
+      "validado",
+      "aprovado"
+    ],
+    "promotionToAprovadoRequiresUserApproval": true
+  },
+  "categories": [
+    {
+      "slug": "motion-design-2d",
+      "name": "Motion design 2D",
+      "description": "Composições 2D em HTML/CSS/GSAP/Anime.js e gráficos planos."
+    },
+    {
+      "slug": "motion-design-3d",
+      "name": "Motion design 3D",
+      "description": "Cenas 3D determinísticas em Three.js / WebGL2."
+    },
+    {
+      "slug": "tipografia-cinetica",
+      "name": "Tipografia cinética",
+      "description": "Títulos animados, lockups, kinetic type e reveals de texto."
+    },
+    {
+      "slug": "transicoes",
+      "name": "Transições",
+      "description": "Wipes por máscara, match cuts e passagens entre cenas."
+    },
+    {
+      "slug": "mascaras",
+      "name": "Máscaras",
+      "description": "Recortes com CSS clip-path, SVG <mask> e <clipPath>."
+    },
+    {
+      "slug": "efeitos-visuais",
+      "name": "Efeitos visuais",
+      "description": "Grão fílmico, halation, flares, vinhetas e overlays."
+    },
+    {
+      "slug": "shaders",
+      "name": "Shaders",
+      "description": "Fragment/vertex shaders GLSL WebGL2 determinísticos."
+    },
+    {
+      "slug": "particulas",
+      "name": "Partículas",
+      "description": "Sistemas de partículas determinísticos com PRNG seedado."
+    },
+    {
+      "slug": "movimentos-de-camera",
+      "name": "Movimentos de câmera",
+      "description": "Zooms, push-ins, pans, parallax e reenquadramentos."
+    },
+    {
+      "slug": "legendas-animadas",
+      "name": "Legendas animadas",
+      "description": "Estilos de legendas karaokê, palavra por palavra e destaque."
+    },
+    {
+      "slug": "color-grading",
+      "name": "Color grading",
+      "description": "Presets e tratamentos cromáticos para media-treatment."
+    },
+    {
+      "slug": "sound-design",
+      "name": "Sound design",
+      "description": "Camadas sonoras, risers, impactos e presets de mix/ducking."
+    },
+    {
+      "slug": "tecnicas-de-edicao",
+      "name": "Técnicas de edição",
+      "description": "Estruturas temporais de J-cut, L-cut, jump cut e B-roll."
+    },
+    {
+      "slug": "identidade-visual",
+      "name": "Identidade visual",
+      "description": "Sistemas de tokens de marca, vinhetas e emblemas parametrizados."
+    },
+    {
+      "slug": "infograficos",
+      "name": "Infográficos",
+      "description": "Gráficos D3, KPIs animados, barras e medidores de telemetria."
+    },
+    {
+      "slug": "composicao-digital",
+      "name": "Composição digital",
+      "description": "Integração multicamadas, recortes alpha e HUDs compostos."
+    },
+    {
+      "slug": "estilos-cinematograficos",
+      "name": "Estilos cinematográficos",
+      "description": "Looks fílmicos completos, ritmo contemplativo e grades."
+    },
+    {
+      "slug": "estilos-editoriais",
+      "name": "Estilos editoriais",
+      "description": "Estéticas de documentário, colagem, ensaio visual e reportagem."
+    }
+  ],
+  "items": [
+    {
+      "id": "kinetic-lockup-wipe",
+      "name": "Kinetic Lockup Wipe",
+      "description": "Título cinético parametrizado com revelação clip-path, overshoot controlado e micro-deriva contínua.",
+      "category": "tipografia-cinetica",
+      "tags": [
+        "kinetic-type",
+        "mask",
+        "title",
+        "lockup",
+        "outro"
+      ],
+      "source": "categories/tipografia-cinetica/kinetic-lockup-wipe/src/kinetic-lockup-wipe.html",
+      "sourceHash": "ae3319558054038d83decff408d9631651bbeca9a9f00a0832b83480f35efeb6",
+      "parameters": [
+        {
+          "name": "--bg",
+          "type": "color",
+          "default": "transparent",
+          "description": "Cor de fundo da composição"
+        },
+        {
+          "name": "--surface",
+          "type": "color",
+          "default": "rgba(15, 23, 42, 0.92)",
+          "description": "Superfície translúcida do card e da pílula"
+        },
+        {
+          "name": "--fg",
+          "type": "color",
+          "default": "#f8fafc",
+          "description": "Cor do título principal"
+        },
+        {
+          "name": "--muted",
+          "type": "color",
+          "default": "#cbd5e1",
+          "description": "Cor do subtítulo"
+        },
+        {
+          "name": "--accent",
+          "type": "color",
+          "default": "#38bdf8",
+          "description": "Cor da borda e do kicker"
+        },
+        {
+          "name": "kicker",
+          "type": "data-var-text",
+          "default": "CAPÍTULO 01 // DESTAQUE",
+          "description": "Rótulo superior em pílula"
+        },
+        {
+          "name": "headline",
+          "type": "data-var-text",
+          "default": "TÍTULO CINÉTICO",
+          "description": "Manchete principal em Archivo Black"
+        },
+        {
+          "name": "subline",
+          "type": "data-var-text",
+          "default": "Subtítulo parametrizado para composição modular",
+          "description": "Linha de apoio abaixo do título"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        }
+      ],
+      "implementation": "categories/tipografia-cinetica/kinetic-lockup-wipe/README.md",
+      "example": "categories/tipografia-cinetica/kinetic-lockup-wipe/example.html",
+      "demo": {
+        "path": "categories/tipografia-cinetica/kinetic-lockup-wipe/demo/preview.png",
+        "captureAt": 1.5
+      },
+      "origin": "Extraído e generalizado do projeto interno studio-showcase (Cena 3 — fechamento editorial)",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro; livre para uso comercial em produções próprias e de clientes, sem ativos de terceiros.",
+      "knownLimitations": [
+        "Requer fontes embarcadas (Archivo Black, Outfit, JetBrains Mono) ou fonte carregada no root.",
+        "Duração padrão fixa de 3.0s; alterar data-duration exige recalibrar keyframes na timeline."
+      ],
+      "version": "0.2.0",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T18:10:30.613Z"
+    },
+    {
+      "id": "iris-aperture-mask",
+      "name": "Iris Aperture SVG Mask",
+      "description": "Máscara radial SVG animada com anéis concêntricos de telemetria para revelar vídeo ou composição subjacente.",
+      "category": "mascaras",
+      "tags": [
+        "svg-mask",
+        "aperture",
+        "hud",
+        "video-reveal",
+        "hud-rings"
+      ],
+      "source": "categories/mascaras/iris-aperture-mask/src/iris-aperture-mask.html",
+      "sourceHash": "5bff9013b522fc57977bac2413d1957e279bf6f863a1023a4e68d13b27dcac61",
+      "parameters": [
+        {
+          "name": "--mask-bg",
+          "type": "color",
+          "default": "rgba(5, 9, 18, 0.84)",
+          "description": "Cor de recorte ao redor da íris"
+        },
+        {
+          "name": "--ring-primary",
+          "type": "color",
+          "default": "#38bdf8",
+          "description": "Cor do anel tracejado interno e da borda do rótulo"
+        },
+        {
+          "name": "--ring-secondary",
+          "type": "color",
+          "default": "#f59e0b",
+          "description": "Cor do anel externo de telemetria"
+        },
+        {
+          "name": "--badge-fg",
+          "type": "color",
+          "default": "#f8fafc",
+          "description": "Cor do texto do rótulo inferior"
+        },
+        {
+          "name": "label",
+          "type": "data-var-text",
+          "default": "SVG APERTURE MASK // REVEAL",
+          "description": "Rótulo inferior de identificação"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        }
+      ],
+      "implementation": "categories/mascaras/iris-aperture-mask/README.md",
+      "example": "categories/mascaras/iris-aperture-mask/example.html",
+      "demo": {
+        "path": "categories/mascaras/iris-aperture-mask/demo/preview.png",
+        "captureAt": 1.8
+      },
+      "origin": "Extraído e generalizado do projeto interno studio-showcase (Cena 2 — revelação por abertura radial)",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro; SVG vetorial nativo livre para uso comercial em produções próprias e de clientes.",
+      "knownLimitations": [
+        "Centro da abertura calibrado em (960, 490) para 1920x1080; ajustar cx/cy e svgOrigin em formatos 9:16."
+      ],
+      "version": "0.2.0",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T18:10:42.126Z"
+    },
+    {
+      "id": "orbital-webgl-sculpture",
+      "name": "Orbital WebGL2 Sculpture",
+      "description": "Escultura 3D metálica com wireframe e anéis orbitais em Three.js/WebGL2 controlada por hf-seek e buildReady.",
+      "category": "motion-design-3d",
+      "tags": [
+        "threejs",
+        "webgl2",
+        "3d",
+        "wireframe",
+        "swiftshader",
+        "hf-seek"
+      ],
+      "source": "categories/motion-design-3d/orbital-webgl-sculpture/src/orbital-webgl-sculpture.html",
+      "sourceHash": "01d0f594dabf0a3ced5be2589d02c8eecad26cdedb59be7bc89c7bd3c33ffa7b",
+      "parameters": [
+        {
+          "name": "label",
+          "type": "data-var-text",
+          "default": "THREE.JS WEBGL2 // HF-SEEK 3D",
+          "description": "Legenda técnica exibida na base do palco 3D"
+        },
+        {
+          "name": "camera.fov",
+          "type": "number",
+          "default": 40,
+          "description": "Campo de visão vertical da câmera perspectiva em graus"
+        },
+        {
+          "name": "coreColor",
+          "type": "hex-number",
+          "default": "0x0ea5e9",
+          "description": "Cor metálica do icosaedro central no Three.js"
+        },
+        {
+          "name": "ringAColor",
+          "type": "hex-number",
+          "default": "0xf59e0b",
+          "description": "Cor do anel orbital interno"
+        },
+        {
+          "name": "ringBColor",
+          "type": "hex-number",
+          "default": "0x38bdf8",
+          "description": "Cor do anel orbital externo"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "three",
+          "version": "0.187.0"
+        }
+      ],
+      "implementation": "categories/motion-design-3d/orbital-webgl-sculpture/README.md",
+      "example": "categories/motion-design-3d/orbital-webgl-sculpture/example.html",
+      "demo": {
+        "path": "categories/motion-design-3d/orbital-webgl-sculpture/demo/preview.png",
+        "captureAt": 1.8
+      },
+      "origin": "Extraído e generalizado do projeto interno studio-showcase (Cena 2 — escultura orbital WebGL2)",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro com Three.js (MIT License); zero mídias externas.",
+      "knownLimitations": [
+        "Em VMs headless sem GPU física, utiliza ANGLE SwiftShader (Vulkan software) com aviso esperado sobre KHR_parallel_shader_compile; WebGPU não é utilizado.",
+        "Parâmetros geométricos e cores dos materiais PBR estão definidos em JS dentro de src/ para evitar recompilação contínua por frame."
+      ],
+      "version": "0.2.0",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T18:10:56.830Z"
+    },
+    {
+      "id": "radial-telemetry-dial",
+      "name": "Radial Telemetry Dial",
+      "description": "Medidor circular D3 com arco progressivo animado por GSAP e contador percentual sincronizado.",
+      "category": "infograficos",
+      "tags": [
+        "d3",
+        "arc",
+        "kpi",
+        "gauge",
+        "telemetry",
+        "vector"
+      ],
+      "source": "categories/infograficos/radial-telemetry-dial/src/radial-telemetry-dial.html",
+      "sourceHash": "aed4d5b07d95f7dfb4b1145f75e6a0d2091c8d7564597c46ade0df1995af9e94",
+      "parameters": [
+        {
+          "name": "--bg",
+          "type": "color",
+          "default": "transparent",
+          "description": "Cor de fundo da sub-composição"
+        },
+        {
+          "name": "--surface",
+          "type": "color",
+          "default": "rgba(9, 14, 28, 0.92)",
+          "description": "Fundo do cartão de telemetria"
+        },
+        {
+          "name": "--fg",
+          "type": "color",
+          "default": "#f8fafc",
+          "description": "Cor do título e contador percentual"
+        },
+        {
+          "name": "--muted",
+          "type": "color",
+          "default": "#cbd5e1",
+          "description": "Cor da legenda inferior"
+        },
+        {
+          "name": "--dial-color",
+          "type": "color",
+          "default": "#38bdf8",
+          "description": "Cor do arco progressivo e kicker"
+        },
+        {
+          "name": "--track-color",
+          "type": "color",
+          "default": "rgba(148, 163, 184, 0.24)",
+          "description": "Cor da trilha de fundo do arco"
+        },
+        {
+          "name": "kicker",
+          "type": "data-var-text",
+          "default": "KPI // TELEMETRIA",
+          "description": "Rótulo superior do medidor"
+        },
+        {
+          "name": "title",
+          "type": "data-var-text",
+          "default": "Eficiência de Render",
+          "description": "Título da métrica"
+        },
+        {
+          "name": "caption",
+          "type": "data-var-text",
+          "default": "Progresso determinístico via D3 + GSAP",
+          "description": "Texto explicativo inferior"
+        },
+        {
+          "name": "targetRatio",
+          "type": "number",
+          "default": 0.94,
+          "description": "Fraçao final preenchida no arco (0.0 a 1.0)"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        },
+        {
+          "name": "d3",
+          "version": "7.9.0"
+        }
+      ],
+      "implementation": "categories/infograficos/radial-telemetry-dial/README.md",
+      "example": "categories/infograficos/radial-telemetry-dial/example.html",
+      "demo": {
+        "path": "categories/infograficos/radial-telemetry-dial/demo/preview.png",
+        "captureAt": 2.2
+      },
+      "origin": "Extraído e generalizado do projeto interno studio-showcase (Cena 2 — card de telemetria D3 + GSAP)",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro com D3 v7 (ISC License) e GSAP; livre para produções comerciais.",
+      "knownLimitations": [
+        "Valor alvo targetRatio (0.94) definido no script de inicialização; ajustar constante para alterar a porcentagem final."
+      ],
+      "version": "0.2.0",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T18:11:09.654Z"
+    },
+    {
+      "id": "constellation-particle-field",
+      "name": "Constellation Particle Field",
+      "description": "Campo de partículas conectadas em Canvas 2D 100% determinístico via PRNG mulberry32 e evento hf-seek.",
+      "category": "particulas",
+      "tags": [
+        "particles",
+        "canvas",
+        "seeded",
+        "mulberry32",
+        "constellation",
+        "hf-seek"
+      ],
+      "source": "categories/particulas/constellation-particle-field/src/constellation-particle-field.html",
+      "sourceHash": "901b996e67b40cd9f4967aa65aaeb11a75da30942b6342ef214c1719ffb83b31",
+      "parameters": [
+        {
+          "name": "--dot-primary",
+          "type": "color",
+          "default": "#38bdf8",
+          "description": "Cor principal das partículas e linhas de conexão"
+        },
+        {
+          "name": "--dot-secondary",
+          "type": "color",
+          "default": "#f59e0b",
+          "description": "Cor secundária de destaque para ~32% dos nós"
+        },
+        {
+          "name": "label",
+          "type": "data-var-text",
+          "default": "MULBERRY32 SEEDED CONSTELLATION",
+          "description": "Etiqueta técnica inferior"
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "default": 90210,
+          "description": "Semente determinística do gerador mulberry32"
+        },
+        {
+          "name": "nodeCount",
+          "type": "number",
+          "default": 56,
+          "description": "Quantidade de partículas na cena"
+        },
+        {
+          "name": "linkDistance",
+          "type": "number",
+          "default": 220,
+          "description": "Distância máxima em px para desenhar arestas"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        }
+      ],
+      "implementation": "categories/particulas/constellation-particle-field/README.md",
+      "example": "categories/particulas/constellation-particle-field/example.html",
+      "demo": {
+        "path": "categories/particulas/constellation-particle-field/demo/preview.png",
+        "captureAt": 1.5
+      },
+      "origin": "Extraído e generalizado do projeto interno studio-showcase (Cena 3 — campo determinístico de partículas)",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro em Canvas 2D puro e PRNG mulberry32; sem dependências externas.",
+      "knownLimitations": [
+        "Canvas configurado para 1920x1080; contagens acima de 200 nós aumentam o custo O(n^2) de cálculo das arestas."
+      ],
+      "version": "0.2.0",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T18:11:22.031Z"
+    },
+    {
+      "id": "diagonal-clip-transition",
+      "name": "Diagonal Clip Transition",
+      "description": "Transição geométrica diagonal com varredura luminosa parametrizada em CSS clip-path e GSAP.",
+      "category": "transicoes",
+      "tags": [
+        "transition",
+        "wipe",
+        "clip-path",
+        "diagonal",
+        "sweep"
+      ],
+      "source": "categories/transicoes/diagonal-clip-transition/src/diagonal-clip-transition.html",
+      "sourceHash": "fbe8d13f02ba959db13220b8c1a07e68e8d5ca2e41dc84a1304cd110eb75bc74",
+      "parameters": [
+        {
+          "name": "--panel-bg",
+          "type": "color",
+          "default": "#0b1326",
+          "description": "Cor primária do painel revelado"
+        },
+        {
+          "name": "--panel-bg-2",
+          "type": "color",
+          "default": "#162241",
+          "description": "Cor secundária do gradiente do painel"
+        },
+        {
+          "name": "--accent",
+          "type": "color",
+          "default": "#38bdf8",
+          "description": "Cor principal da lâmina luminosa"
+        },
+        {
+          "name": "--accent-secondary",
+          "type": "color",
+          "default": "#818cf8",
+          "description": "Cor secundária do feixe luminoso"
+        },
+        {
+          "name": "--grid-opacity",
+          "type": "number",
+          "default": 0.22,
+          "description": "Opacidade da malha geométrica de fundo"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        }
+      ],
+      "implementation": "categories/transicoes/diagonal-clip-transition/README.md",
+      "example": "categories/transicoes/diagonal-clip-transition/example.html",
+      "demo": {
+        "path": "categories/transicoes/diagonal-clip-transition/demo/preview.png",
+        "captureAt": 0.56
+      },
+      "origin": "Autoral HyperFrames Studio Pro — transição cinematográfica em recorte diagonal com lâmina luminosa",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro em CSS clip-path + GSAP; livre para produções próprias e comerciais.",
+      "knownLimitations": [
+        "Ângulo da lâmina luminosa (17.745deg) calibrado para proporção 16:9 (1920x1080); recalibrar ângulo em proporções verticais."
+      ],
+      "version": "0.2.0",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T18:12:17.626Z"
+    },
+    {
+      "id": "glsl-aurora-shader",
+      "name": "GLSL Aurora Shader Backdrop",
+      "description": "Fragment shader GLSL WebGL2 determinístico gerando ondas aurora volumétricas via u_time em hf-seek.",
+      "category": "shaders",
+      "tags": [
+        "glsl",
+        "shader",
+        "webgl2",
+        "procedural",
+        "backdrop",
+        "hf-seek"
+      ],
+      "source": "categories/shaders/glsl-aurora-shader/src/glsl-aurora-shader.html",
+      "sourceHash": "5d85bf4960b842b77146786c6c42ba4bedcb566b24875feb918215ebb826d797",
+      "parameters": [
+        {
+          "name": "--bg-top",
+          "type": "color",
+          "default": "#040814",
+          "description": "Cor base superior do céu"
+        },
+        {
+          "name": "--aurora-primary",
+          "type": "color",
+          "default": "#22d3ee",
+          "description": "Cor ciano dominante das cortinas aurora"
+        },
+        {
+          "name": "--aurora-secondary",
+          "type": "color",
+          "default": "#818cf8",
+          "description": "Cor índigo secundária do shader"
+        },
+        {
+          "name": "--aurora-accent",
+          "type": "color",
+          "default": "#34d399",
+          "description": "Cor esmeralda da faixa principal"
+        },
+        {
+          "name": "--fg",
+          "type": "color",
+          "default": "#f8fafc",
+          "description": "Cor do título do HUD inferior"
+        },
+        {
+          "name": "kicker",
+          "type": "data-var-text",
+          "default": "WEBGL2 // GLSL FRAGMENT",
+          "description": "Etiqueta técnica do HUD"
+        },
+        {
+          "name": "title",
+          "type": "data-var-text",
+          "default": "AURORA VOLUMÉTRICA",
+          "description": "Título exibido no HUD inferior"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "webgl2",
+          "version": "browser-native"
+        }
+      ],
+      "implementation": "categories/shaders/glsl-aurora-shader/README.md",
+      "example": "categories/shaders/glsl-aurora-shader/example.html",
+      "demo": {
+        "path": "categories/shaders/glsl-aurora-shader/demo/preview.png",
+        "captureAt": 1.5
+      },
+      "origin": "Autoral HyperFrames Studio Pro — estudo experimental de shader GLSL WebGL2 determinístico",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro em WebGL2/GLSL nativo; livre para uso interno e comercial.",
+      "knownLimitations": [
+        "Em estágio experimental: buffer interno em 1280x720 escalado via CSS para 1920x1080 visando performance em CPU SwiftShader.",
+        "Exige contexto WebGL2 ativo; não possui fallback Canvas 2D caso WebGL esteja desabilitado."
+      ],
+      "version": "0.1.0",
+      "validationStatus": "experimental"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "diagonal-clip-transition",
+  "name": "Diagonal Clip Transition",
+  "description": "Transição geométrica diagonal com varredura luminosa parametrizada em CSS clip-path e GSAP.",
+  "category": "transicoes",
+  "tags": [
+    "transition",
+    "wipe",
+    "clip-path",
+    "diagonal",
+    "sweep"
+  ],
+  "source": "categories/transicoes/diagonal-clip-transition/src/diagonal-clip-transition.html",
+  "sourceHash": "fbe8d13f02ba959db13220b8c1a07e68e8d5ca2e41dc84a1304cd110eb75bc74",
+  "parameters": [
+    {
+      "name": "--panel-bg",
+      "type": "color",
+      "default": "#0b1326",
+      "description": "Cor primária do painel revelado"
+    },
+    {
+      "name": "--panel-bg-2",
+      "type": "color",
+      "default": "#162241",
+      "description": "Cor secundária do gradiente do painel"
+    },
+    {
+      "name": "--accent",
+      "type": "color",
+      "default": "#38bdf8",
+      "description": "Cor principal da lâmina luminosa"
+    },
+    {
+      "name": "--accent-secondary",
+      "type": "color",
+      "default": "#818cf8",
+      "description": "Cor secundária do feixe luminoso"
+    },
+    {
+      "name": "--grid-opacity",
+      "type": "number",
+      "default": 0.22,
+      "description": "Opacidade da malha geométrica de fundo"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    }
+  ],
+  "implementation": "categories/transicoes/diagonal-clip-transition/README.md",
+  "example": "categories/transicoes/diagonal-clip-transition/example.html",
+  "demo": {
+    "path": "categories/transicoes/diagonal-clip-transition/demo/preview.png",
+    "captureAt": 0.56
+  },
+  "origin": "Autoral HyperFrames Studio Pro — transição cinematográfica em recorte diagonal com lâmina luminosa",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro em CSS clip-path + GSAP; livre para produções próprias e comerciais.",
+  "knownLimitations": [
+    "Ângulo da lâmina luminosa (17.745deg) calibrado para proporção 16:9 (1920x1080); recalibrar ângulo em proporções verticais."
+  ],
+  "version": "0.2.0",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-08T18:12:17.626Z"
+}

@@ -1,0 +1,106 @@
+{
+  "id": "radial-telemetry-dial",
+  "name": "Radial Telemetry Dial",
+  "description": "Medidor circular D3 com arco progressivo animado por GSAP e contador percentual sincronizado.",
+  "category": "infograficos",
+  "tags": [
+    "d3",
+    "arc",
+    "kpi",
+    "gauge",
+    "telemetry",
+    "vector"
+  ],
+  "source": "categories/infograficos/radial-telemetry-dial/src/radial-telemetry-dial.html",
+  "sourceHash": "aed4d5b07d95f7dfb4b1145f75e6a0d2091c8d7564597c46ade0df1995af9e94",
+  "parameters": [
+    {
+      "name": "--bg",
+      "type": "color",
+      "default": "transparent",
+      "description": "Cor de fundo da sub-composição"
+    },
+    {
+      "name": "--surface",
+      "type": "color",
+      "default": "rgba(9, 14, 28, 0.92)",
+      "description": "Fundo do cartão de telemetria"
+    },
+    {
+      "name": "--fg",
+      "type": "color",
+      "default": "#f8fafc",
+      "description": "Cor do título e contador percentual"
+    },
+    {
+      "name": "--muted",
+      "type": "color",
+      "default": "#cbd5e1",
+      "description": "Cor da legenda inferior"
+    },
+    {
+      "name": "--dial-color",
+      "type": "color",
+      "default": "#38bdf8",
+      "description": "Cor do arco progressivo e kicker"
+    },
+    {
+      "name": "--track-color",
+      "type": "color",
+      "default": "rgba(148, 163, 184, 0.24)",
+      "description": "Cor da trilha de fundo do arco"
+    },
+    {
+      "name": "kicker",
+      "type": "data-var-text",
+      "default": "KPI // TELEMETRIA",
+      "description": "Rótulo superior do medidor"
+    },
+    {
+      "name": "title",
+      "type": "data-var-text",
+      "default": "Eficiência de Render",
+      "description": "Título da métrica"
+    },
+    {
+      "name": "caption",
+      "type": "data-var-text",
+      "default": "Progresso determinístico via D3 + GSAP",
+      "description": "Texto explicativo inferior"
+    },
+    {
+      "name": "targetRatio",
+      "type": "number",
+      "default": 0.94,
+      "description": "Fraçao final preenchida no arco (0.0 a 1.0)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    },
+    {
+      "name": "d3",
+      "version": "7.9.0"
+    }
+  ],
+  "implementation": "categories/infograficos/radial-telemetry-dial/README.md",
+  "example": "categories/infograficos/radial-telemetry-dial/example.html",
+  "demo": {
+    "path": "categories/infograficos/radial-telemetry-dial/demo/preview.png",
+    "captureAt": 2.2
+  },
+  "origin": "Extraído e generalizado do projeto interno studio-showcase (Cena 2 — card de telemetria D3 + GSAP)",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro com D3 v7 (ISC License) e GSAP; livre para produções comerciais.",
+  "knownLimitations": [
+    "Valor alvo targetRatio (0.94) definido no script de inicialização; ajustar constante para alterar a porcentagem final."
+  ],
+  "version": "0.2.0",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-08T18:11:09.654Z"
+}

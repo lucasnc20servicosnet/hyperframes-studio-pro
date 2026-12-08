@@ -1,0 +1,74 @@
+{
+  "id": "constellation-particle-field",
+  "name": "Constellation Particle Field",
+  "description": "Campo de partículas conectadas em Canvas 2D 100% determinístico via PRNG mulberry32 e evento hf-seek.",
+  "category": "particulas",
+  "tags": [
+    "particles",
+    "canvas",
+    "seeded",
+    "mulberry32",
+    "constellation",
+    "hf-seek"
+  ],
+  "source": "categories/particulas/constellation-particle-field/src/constellation-particle-field.html",
+  "sourceHash": "901b996e67b40cd9f4967aa65aaeb11a75da30942b6342ef214c1719ffb83b31",
+  "parameters": [
+    {
+      "name": "--dot-primary",
+      "type": "color",
+      "default": "#38bdf8",
+      "description": "Cor principal das partículas e linhas de conexão"
+    },
+    {
+      "name": "--dot-secondary",
+      "type": "color",
+      "default": "#f59e0b",
+      "description": "Cor secundária de destaque para ~32% dos nós"
+    },
+    {
+      "name": "label",
+      "type": "data-var-text",
+      "default": "MULBERRY32 SEEDED CONSTELLATION",
+      "description": "Etiqueta técnica inferior"
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "default": 90210,
+      "description": "Semente determinística do gerador mulberry32"
+    },
+    {
+      "name": "nodeCount",
+      "type": "number",
+      "default": 56,
+      "description": "Quantidade de partículas na cena"
+    },
+    {
+      "name": "linkDistance",
+      "type": "number",
+      "default": 220,
+      "description": "Distância máxima em px para desenhar arestas"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    }
+  ],
+  "implementation": "categories/particulas/constellation-particle-field/README.md",
+  "example": "categories/particulas/constellation-particle-field/example.html",
+  "demo": {
+    "path": "categories/particulas/constellation-particle-field/demo/preview.png",
+    "captureAt": 1.5
+  },
+  "origin": "Extraído e generalizado do projeto interno studio-showcase (Cena 3 — campo determinístico de partículas)",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro em Canvas 2D puro e PRNG mulberry32; sem dependências externas.",
+  "knownLimitations": [
+    "Canvas configurado para 1920x1080; contagens acima de 200 nós aumentam o custo O(n^2) de cálculo das arestas."
+  ],
+  "version": "0.2.0",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-08T18:11:22.031Z"
+}

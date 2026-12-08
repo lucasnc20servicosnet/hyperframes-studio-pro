@@ -12,7 +12,7 @@
     "editorial-prop"
   ],
   "source": "categories/motion-design-2d/editorial-calendar-stack/src/editorial-calendar-stack.html",
-  "sourceHash": "7befc32f9a16743063f07ded452a12094f030d81d3067c5a473d8ea2207a9981",
+  "sourceHash": "a781b192533e956a47143ca1312a36ae77d3a7a29310d492bb12804eccab2431",
   "parameters": [
     {
       "name": "--bg",
@@ -90,7 +90,7 @@
   "knownLimitations": [
     "Grade fixa de 5 linhas por 7 colunas (35 células) para cobertura mensal completa."
   ],
-  "version": "0.2.1",
+  "version": "0.3.0",
   "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T19:01:03.622Z"
+  "lastValidatedAt": "2026-12-08T20:47:31.207Z"
 }

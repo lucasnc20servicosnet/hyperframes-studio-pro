@@ -12,7 +12,7 @@
     "chart"
   ],
   "source": "categories/infograficos/protruding-donut-callout/src/protruding-donut-callout.html",
-  "sourceHash": "7a2a1f4aae47efe5969f778a6613d6c2aa53489f01792487ff2e98ed2a816cba",
+  "sourceHash": "a4ecc899b14cb43a6c00d0462a4e31d21925554a7c089b536aaa6097c886cce6",
   "parameters": [
     {
       "name": "--bg",
@@ -84,7 +84,7 @@
   "knownLimitations": [
     "Linha tracejada e rótulo calibrados para fatia entre 15% e 50% a partir das 12h em sentido horário."
   ],
-  "version": "0.2.2",
+  "version": "0.3.0",
   "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T19:00:37.390Z"
+  "lastValidatedAt": "2026-12-08T20:47:05.036Z"
 }

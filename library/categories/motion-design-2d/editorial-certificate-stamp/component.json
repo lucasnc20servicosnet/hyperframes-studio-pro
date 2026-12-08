@@ -12,7 +12,7 @@
     "stroke-dashoffset"
   ],
   "source": "categories/motion-design-2d/editorial-certificate-stamp/src/editorial-certificate-stamp.html",
-  "sourceHash": "98f00e8835ecf7fac2af45d229f1849bac10f704ee3716f21ccc961f5a75540c",
+  "sourceHash": "ebe677bca332086cc56fb0439a5dc1fc9f458b6355bba972d713e630061341a3",
   "parameters": [
     {
       "name": "--bg",
@@ -96,7 +96,7 @@
   "knownLimitations": [
     "Duração fixa padrão de 3.6s sincronizada entre entrada do cartão, desenho da assinatura, carimbo e clique final."
   ],
-  "version": "0.2.2",
+  "version": "0.3.0",
   "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T19:00:51.410Z"
+  "lastValidatedAt": "2026-12-08T20:47:18.321Z"
 }

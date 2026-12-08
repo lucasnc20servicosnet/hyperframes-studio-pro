@@ -12,7 +12,7 @@
     "gauge"
   ],
   "source": "categories/infograficos/thermal-drop-frost-gauge/src/thermal-drop-frost-gauge.html",
-  "sourceHash": "fa3f0a02a11a431f20b9e0a86df9f77a00b4453a7e12c7a28ebb5a8dc015683d",
+  "sourceHash": "ac0d8b79a913cfa1a5f5fb3f8387032e8e63266a0d3cc60aed68e10ee3709274",
   "parameters": [
     {
       "name": "--bg",
@@ -77,14 +77,14 @@
   "example": "categories/infograficos/thermal-drop-frost-gauge/example.html",
   "demo": {
     "path": "categories/infograficos/thermal-drop-frost-gauge/demo/preview.png",
-    "captureAt": 2.65
+    "captureAt": 3.15
   },
   "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, termômetro quente→fria com teia e gelo em 00:26.50–00:30.56).",
   "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
   "knownLimitations": [
-    "Flocos geométricos SVG e teia ficam confinados dentro do cartão lateral (#tdfg-card)."
+    "Teia fixa no canto superior direito da grade; flocos com desfoque ótico orbitam dentro dos limites expandidos do contêiner (#tdfg-frost-layer)."
   ],
-  "version": "0.2.2",
+  "version": "0.3.1",
   "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T19:01:29.293Z"
+  "lastValidatedAt": "2026-12-08T20:52:15.274Z"
 }

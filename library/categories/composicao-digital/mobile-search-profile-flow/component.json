@@ -12,7 +12,7 @@
     "three-state"
   ],
   "source": "categories/composicao-digital/mobile-search-profile-flow/src/mobile-search-profile-flow.html",
-  "sourceHash": "7cd32aaa90a8e50907d4f699a89b558127f019ba52c21fb417de2b9f6a3c4262",
+  "sourceHash": "311e44d313d12aa0de3e4ce8a4e6e2ff547dffa47e505435c78648340043b58e",
   "parameters": [
     {
       "name": "--bg",
@@ -90,7 +90,7 @@
   "knownLimitations": [
     "Sequência de 4.8s calibrada para 3 estados sequenciais; textos de busca acima de 20 caracteres podem exceder a pílula."
   ],
-  "version": "0.2.2",
+  "version": "0.3.0",
   "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T19:01:16.569Z"
+  "lastValidatedAt": "2026-12-08T20:47:44.875Z"
 }

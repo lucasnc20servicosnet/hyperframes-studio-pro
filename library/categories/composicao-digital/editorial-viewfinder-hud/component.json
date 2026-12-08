@@ -13,7 +13,7 @@
     "minimal"
   ],
   "source": "categories/composicao-digital/editorial-viewfinder-hud/src/editorial-viewfinder-hud.html",
-  "sourceHash": "0415cc2f81efce01e30d35887640a60683386d34d1a2399ded435fbc37af33d4",
+  "sourceHash": "cd64402acb4165f7b92b9a65481751fb847a709bd54f35f919cdb65fb763e0ce",
   "parameters": [
     {
       "name": "--hud-ink",
@@ -79,7 +79,7 @@
   "knownLimitations": [
     "Padrão calibrado para fundo claro (#f6f7f6); para fundos escuros, sobrescrever --hud-ink e --hud-bracket."
   ],
-  "version": "0.2.1",
+  "version": "0.3.0",
   "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T19:00:11.750Z"
+  "lastValidatedAt": "2026-12-08T20:46:39.676Z"
 }

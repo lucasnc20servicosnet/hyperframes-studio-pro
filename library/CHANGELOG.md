@@ -2,6 +2,23 @@
 
 Todas as incorporações e evoluções de componentes reutilizáveis da biblioteca criativa estão registradas aqui em ordem cronológica (além dos `CHANGELOG.md` individuais de cada componente).
 
+## [1.2.0] - 2026-12-08
+
+### Aprimorado — Fidelidade Visual Máxima à Referência (`DfhqrG1sd4M`)
+
+Refatoração completa do sistema tipográfico, ótico e de proporções nos 9 componentes novos (agora `v0.3.0` / `v0.3.1` em `validado`), após calibração direta com frames nativos `1620x1080` e comparação em `out4/`/`out5/`:
+
+- **Tipografia OFL offline em `assets/fonts/` (`@font-face`):** pareamento `"Editorial Serif"` (`Fraunces` bold romano + `Lora` regular/itálico), `"Courier Prime"` tabular no HUD e `"Inter"` nos rótulos de UI/legendas, eliminando o peso excessivo da `Playfair Display` e `Outfit`.
+- **`editorial-dot-bokeh-backdrop` (`v0.3.1`):** luminosidade editorial luminosa, grade de pontos mais fina (`26px`), orbes pré-desfocados em lente e partículas estrela/cruz em 3 planos de profundidade.
+- **`editorial-viewfinder-hud` (`v0.3.0`):** cantoneiras `2px` (`48px`), `● REC` e timecode `Courier Prime` leves (`22px`) com contraste acessível (>5:1).
+- **`editorial-serif-blur-reveal` (`v0.3.1`):** escala ampliada (`clamp(72px, 5.9vw, 108px)`) fiel ao cap-height `82px`, quebras explícitas por `\n`, ênfase progressiva na sublinha e bokeh em primeiro plano sobre a tinta.
+- **`protruding-donut-callout` (`v0.3.0`):** diâmetro visual ampliado (`~480px`), sombra ambiente verde-petróleo na fatia saliente, rótulo reto e partículas satélite opticamente desfocadas (`feGaussianBlur`).
+- **`editorial-certificate-stamp` (`v0.3.0`):** contorno duplo justo, assinatura orgânica espessa, `certificado`/`assinatura` em itálico editorial e botão `"Publicar"` em serifa bold tracejada.
+- **`editorial-calendar-stack` (`v0.3.0`):** divisão automática romano + itálico no título (`Agenda lotada`), ritmo acelerado na grade 5×7 e pílula inclinada `até 2028` com aura branca + confete.
+- **`mobile-search-profile-flow` (`v0.3.0`):** máquina de 3 estados sincronizada populando integralmente os 9 cards do grid 3×3 até `3.55s` com acabamento gradiente suave.
+- **`thermal-drop-frost-gauge` (`v0.3.1`):** cartão em branco puro (`4.5px` de contorno) com névoa fria progressiva, retenção térmica até `2.45s` antes da queda para cinza gelo e flocos ramificados com desfoque ótico em 3 planos.
+- **`split-talking-head-card` (`v0.3.0`):** correção de `box-sizing: border-box` mantendo o cartão branco arredondado com respiro nas 4 bordas, anel de scanner amplo, selo inferior opcional oculto por padrão e legenda branca contornada.
+
 ## [1.1.0] - 2026-12-08
 
 ### Adicionado — Estudo de Engenharia Reversa Audiovisual (Ref. Instagram `DfhqrG1sd4M`)

@@ -11,3 +11,6 @@
 
 ## [0.2.2] - 2026-12-08
 - Estado: `validado` — Remoção de data-width/data-height fixos do template raiz para herdar dimensões do contêiner hospedeiro
+
+## [0.3.0] - 2026-12-08
+- Estado: `validado` — Refatoração v0.3.0 para máxima fidelidade visual à referência: tipografia editorial Fraunces/Lora/Courier Prime em assets offline, proporções, bokeh ótico em profundidade e box-sizing

@@ -5,23 +5,28 @@
     data-duration="4.0"
     data-composition-variables='[
       {"id":"seed","type":"number","label":"Semente PRNG","default":4207,"min":1,"max":999999,"step":1},
-      {"id":"dotPitch","type":"number","label":"Espaçamento da grade (px)","default":34,"min":18,"max":72,"step":2},
-      {"id":"bokehCount","type":"number","label":"Quantidade de orbes bokeh","default":22,"min":4,"max":48,"step":1},
-      {"id":"sparkleCount","type":"number","label":"Partículas estrela 4-pontas","default":8,"min":0,"max":24,"step":1}
+      {"id":"dotPitch","type":"number","label":"Espaçamento da grade (px)","default":26,"min":16,"max":64,"step":2},
+      {"id":"bokehCount","type":"number","label":"Quantidade de orbes bokeh","default":24,"min":6,"max":48,"step":1},
+      {"id":"sparkleCount","type":"number","label":"Partículas estrela e cruz","default":9,"min":0,"max":24,"step":1}
     ]'
   >
     <style>
       #root {
-        --bg-center: #faf9fa;
-        --bg-edge: #e9ecec;
-        --dot-color: rgba(26, 53, 52, 0.14);
-        --bokeh-color: #1a3534;
-        --sparkle-color: #1a3534;
+        --bg-center: #fbfafa;
+        --bg-mid: #f7f7f7;
+        --bg-edge: #eff1f1;
+        --vignette-tint: rgba(26, 54, 53, 0.036);
+        --dot-color: rgba(26, 54, 53, 0.095);
+        --bokeh-color: #1a3635;
+        --bokeh-warm: #7b8483;
+        --sparkle-color: #1a3635;
         --drift-speed: 1;
         position: absolute;
         inset: 0;
         overflow: hidden;
-        background: radial-gradient(circle at 52% 48%, var(--bg-center) 0%, var(--bg-edge) 100%);
+        background:
+          radial-gradient(ellipse at 50% 48%, rgba(251, 250, 250, 0) 60%, var(--vignette-tint) 100%),
+          radial-gradient(circle at 52% 46%, var(--bg-center) 0%, var(--bg-mid) 62%, var(--bg-edge) 100%);
       }
 
       #edbb-canvas {
@@ -60,9 +65,9 @@
         }
 
         const seed = Math.round(numVar(vars.seed, 4207, 1, 999999));
-        const dotPitch = numVar(vars.dotPitch, 34, 18, 72);
-        const bokehCount = Math.round(numVar(vars.bokehCount, 22, 4, 48));
-        const sparkleCount = Math.round(numVar(vars.sparkleCount, 8, 0, 24));
+        const dotPitch = numVar(vars.dotPitch, 26, 16, 64);
+        const bokehCount = Math.round(numVar(vars.bokehCount, 24, 6, 48));
+        const sparkleCount = Math.round(numVar(vars.sparkleCount, 9, 0, 24));
         const duration = Number(root.getAttribute("data-duration")) || 4.0;
 
         function mulberry32(s) {
@@ -91,107 +96,178 @@
           return fallback;
         }
 
+        const csInit = getComputedStyle(root);
+        const dotCol = csInit.getPropertyValue("--dot-color").trim() || "rgba(26, 54, 53, 0.11)";
+        const bokehRgb = parseColorRgb(csInit.getPropertyValue("--bokeh-color"), [26, 54, 53]);
+        const warmRgb = parseColorRgb(csInit.getPropertyValue("--bokeh-warm"), [123, 132, 131]);
+        const sparkleRgb = parseColorRgb(csInit.getPropertyValue("--sparkle-color"), [26, 54, 53]);
+        const speed = numVar(csInit.getPropertyValue("--drift-speed"), 1, 0.1, 4);
+
         const rand = mulberry32(seed);
 
-        const orbs = Array.from({ length: bokehCount }, (_, idx) => {
-          const depth = rand();
-          const isLargeWash = idx < Math.max(3, Math.floor(bokehCount * 0.22));
-          return {
-            x: rand() * W,
-            y: rand() * H,
-            r: isLargeWash ? 130 + rand() * 190 : 10 + depth * depth * 42,
-            alpha: isLargeWash ? 0.045 + rand() * 0.04 : 0.06 + (1 - depth) * 0.12,
-            softness: isLargeWash ? 0.12 : 0.38 + (1 - depth) * 0.35,
-            ampX: (isLargeWash ? 38 : 18 + depth * 32) * (rand() > 0.5 ? 1 : -1),
-            ampY: (isLargeWash ? 26 : 14 + depth * 26) * (rand() > 0.5 ? 1 : -1),
-            phase: rand() * Math.PI * 2,
-            cycles: 1 + Math.floor(rand() * 2),
-          };
-        });
-
-        const padX = Math.min(160, W * 0.1);
-        const padY = Math.min(120, H * 0.1);
-        const sparkles = Array.from({ length: sparkleCount }, () => ({
-          x: padX + rand() * Math.max(40, W - padX * 2),
-          y: padY + rand() * Math.max(40, H - padY * 2),
-          size: 7 + rand() * 11,
-          phase: rand() * Math.PI * 2,
-          driftY: (rand() - 0.5) * 28,
-          rotBase: rand() * Math.PI * 0.5,
-        }));
-
-        // Pre-render static dot-matrix lattice to offscreen canvas for fast deterministic seek
+        // Pre-render static fine dot-matrix paper lattice
         const dotLayer = document.createElement("canvas");
         dotLayer.width = W;
         dotLayer.height = H;
         const dCtx = dotLayer.getContext("2d");
-
-        function buildDotMatrix() {
-          const cs = getComputedStyle(root);
-          const dotCol = cs.getPropertyValue("--dot-color").trim() || "rgba(26, 53, 52, 0.14)";
-          dCtx.clearRect(0, 0, W, H);
-          dCtx.fillStyle = dotCol;
-          for (let y = dotPitch * 0.5; y < H; y += dotPitch) {
-            for (let x = dotPitch * 0.5; x < W; x += dotPitch) {
-              dCtx.beginPath();
-              dCtx.arc(x, y, 1.45, 0, Math.PI * 2);
-              dCtx.fill();
-            }
+        dCtx.fillStyle = dotCol;
+        for (let y = dotPitch * 0.5; y < H; y += dotPitch) {
+          for (let x = dotPitch * 0.5; x < W; x += dotPitch) {
+            dCtx.beginPath();
+            dCtx.arc(x, y, 1.15, 0, Math.PI * 2);
+            dCtx.fill();
           }
         }
-        buildDotMatrix();
 
-        function drawFourPointStar(cx, cy, r, rot, alpha, rgb) {
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(rot);
-          ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          const inner = r * 0.24;
-          ctx.moveTo(0, -r);
-          ctx.quadraticCurveTo(inner * 0.6, -inner * 0.6, r, 0);
-          ctx.quadraticCurveTo(inner * 0.6, inner * 0.6, 0, r);
-          ctx.quadraticCurveTo(-inner * 0.6, inner * 0.6, -r, 0);
-          ctx.quadraticCurveTo(-inner * 0.6, -inner * 0.6, 0, -r);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
+        // Pre-bake softly blurred lens-bokeh sprites (0 per-frame filter overhead)
+        function makeBokehSprite(rgb, blurPx) {
+          const c = document.createElement("canvas");
+          const sz = 140;
+          c.width = sz;
+          c.height = sz;
+          const sc = c.getContext("2d");
+          sc.filter = `blur(${blurPx}px)`;
+          sc.fillStyle = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+          sc.beginPath();
+          sc.arc(sz / 2, sz / 2, 34, 0, Math.PI * 2);
+          sc.fill();
+          return c;
         }
 
-        const csInit = getComputedStyle(root);
-        const bokehRgb = parseColorRgb(csInit.getPropertyValue("--bokeh-color"), [26, 53, 52]);
-        const sparkleRgb = parseColorRgb(csInit.getPropertyValue("--sparkle-color"), [26, 53, 52]);
-        const speed = numVar(csInit.getPropertyValue("--drift-speed"), 1, 0.1, 4);
+        function makeStarSprite(rgb, isCross, blurPx) {
+          const c = document.createElement("canvas");
+          const sz = 72;
+          c.width = sz;
+          c.height = sz;
+          const sc = c.getContext("2d");
+          sc.translate(sz / 2, sz / 2);
+          sc.filter = `blur(${blurPx}px)`;
+          sc.fillStyle = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+          if (isCross) {
+            const len = 14;
+            const thick = 4.2;
+            sc.beginPath();
+            sc.roundRect(-len, -thick / 2, len * 2, thick, 2);
+            sc.roundRect(-thick / 2, -len, thick, len * 2, 2);
+            sc.fill();
+          } else {
+            const r = 16;
+            const inner = 3.8;
+            sc.beginPath();
+            sc.moveTo(0, -r);
+            sc.quadraticCurveTo(inner, -inner, r, 0);
+            sc.quadraticCurveTo(inner, inner, 0, r);
+            sc.quadraticCurveTo(-inner, inner, -r, 0);
+            sc.quadraticCurveTo(-inner, -inner, 0, -r);
+            sc.closePath();
+            sc.fill();
+          }
+          return c;
+        }
+
+        const tealDiscSoft = makeBokehSprite(bokehRgb, 8);
+        const warmDiscSoft = makeBokehSprite(warmRgb, 6);
+        const tealDiscFar = makeBokehSprite(bokehRgb, 16);
+        const starSoft = makeStarSprite(sparkleRgb, false, 1.4);
+        const crossSoft = makeStarSprite(sparkleRgb, true, 1.8);
+
+        // Large atmospheric peripheral clouds matching reference perimeter softness
+        const washes = Array.from({ length: 6 }, (_, i) => {
+          const corner = [
+            [W * 0.86, H * 0.1],
+            [W * 0.14, H * 0.88],
+            [W * 0.92, H * 0.78],
+            [W * 0.48, H * 0.06],
+            [W * 0.08, H * 0.24],
+            [W * 0.62, H * 0.92],
+          ][i];
+          return {
+            x: corner[0] + (rand() - 0.5) * 90,
+            y: corner[1] + (rand() - 0.5) * 70,
+            r: 220 + rand() * 190,
+            alpha: 0.048 + rand() * 0.042,
+            ampX: (28 + rand() * 26) * (rand() > 0.5 ? 1 : -1),
+            ampY: (22 + rand() * 20) * (rand() > 0.5 ? 1 : -1),
+            phase: rand() * Math.PI * 2,
+          };
+        });
+
+        const orbs = Array.from({ length: bokehCount }, (_, idx) => {
+          const depth = rand();
+          const useWarm = idx % 3 !== 0;
+          return {
+            x: rand() * W,
+            y: rand() * H,
+            size: (0.28 + depth * depth * 0.68) * (W / 1920),
+            alpha: 0.075 + (1 - depth) * 0.125,
+            ampX: (18 + depth * 32) * (rand() > 0.5 ? 1 : -1),
+            ampY: (14 + depth * 26) * (rand() > 0.5 ? 1 : -1),
+            phase: rand() * Math.PI * 2,
+            cycles: 1 + Math.floor(rand() * 2),
+            sprite: useWarm ? warmDiscSoft : depth > 0.65 ? tealDiscFar : tealDiscSoft,
+          };
+        });
+
+        const padX = Math.min(150, W * 0.09);
+        const padY = Math.min(110, H * 0.1);
+        const sparkles = Array.from({ length: sparkleCount }, (_, i) => ({
+          x: padX + rand() * Math.max(40, W - padX * 2),
+          y: padY + rand() * Math.max(40, H - padY * 2),
+          scale: 0.58 + rand() * 0.52,
+          alpha: 0.28 + rand() * 0.34,
+          phase: rand() * Math.PI * 2,
+          driftY: (rand() - 0.5) * 24,
+          rotBase: rand() * Math.PI * 0.5,
+          sprite: i % 2 === 0 ? starSoft : crossSoft,
+        }));
 
         function renderAt(tSec) {
           const t = Math.max(0, Math.min(duration, tSec));
           const p = t / duration;
 
           ctx.clearRect(0, 0, W, H);
+
+          // 1. Large ambient peripheral washes behind dot lattice
+          for (const w of washes) {
+            const ang = Math.PI * 2 * p * speed + w.phase;
+            const wx = w.x + Math.sin(ang) * w.ampX;
+            const wy = w.y + Math.cos(ang * 0.85) * w.ampY;
+            const grad = ctx.createRadialGradient(wx, wy, 0, wx, wy, w.r);
+            grad.addColorStop(0, `rgba(${bokehRgb[0]},${bokehRgb[1]},${bokehRgb[2]},${w.alpha.toFixed(3)})`);
+            grad.addColorStop(0.55, `rgba(${bokehRgb[0]},${bokehRgb[1]},${bokehRgb[2]},${(w.alpha * 0.42).toFixed(3)})`);
+            grad.addColorStop(1, `rgba(${bokehRgb[0]},${bokehRgb[1]},${bokehRgb[2]},0)`);
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(wx, wy, w.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 2. Fine tactical paper dot matrix
           ctx.drawImage(dotLayer, 0, 0);
 
+          // 3. Soft-focus camera bokeh orbs
           for (const orb of orbs) {
             const ang = Math.PI * 2 * orb.cycles * p * speed + orb.phase;
             const ox = orb.x + Math.sin(ang) * orb.ampX;
             const oy = orb.y + Math.cos(ang * 0.85) * orb.ampY;
-            const grad = ctx.createRadialGradient(ox, oy, 0, ox, oy, orb.r);
-            grad.addColorStop(0, `rgba(${bokehRgb[0]},${bokehRgb[1]},${bokehRgb[2]},${orb.alpha.toFixed(3)})`);
-            grad.addColorStop(
-              orb.softness,
-              `rgba(${bokehRgb[0]},${bokehRgb[1]},${bokehRgb[2]},${(orb.alpha * 0.72).toFixed(3)})`,
-            );
-            grad.addColorStop(1, `rgba(${bokehRgb[0]},${bokehRgb[1]},${bokehRgb[2]},0)`);
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(ox, oy, orb.r, 0, Math.PI * 2);
-            ctx.fill();
+            const drawSz = orb.sprite.width * orb.size;
+            ctx.save();
+            ctx.globalAlpha = orb.alpha;
+            ctx.drawImage(orb.sprite, ox - drawSz / 2, oy - drawSz / 2, drawSz, drawSz);
+            ctx.restore();
           }
 
+          // 4. Out-of-focus editorial sparkle stars & crosses
           for (const sp of sparkles) {
-            const wave = 0.5 + 0.5 * Math.sin(Math.PI * 2 * p * 2 + sp.phase);
+            const wave = 0.5 + 0.5 * Math.sin(Math.PI * 2 * p * 1.5 + sp.phase);
             const sy = sp.y + Math.sin(Math.PI * 2 * p + sp.phase) * sp.driftY;
-            const sScale = 0.6 + 0.5 * wave;
-            drawFourPointStar(sp.x, sy, sp.size * sScale, sp.rotBase + wave * 0.25, 0.35 + 0.45 * wave, sparkleRgb);
+            const drawSz = sp.sprite.width * sp.scale * (0.88 + 0.22 * wave);
+            ctx.save();
+            ctx.globalAlpha = sp.alpha * (0.72 + 0.28 * wave);
+            ctx.translate(sp.x, sy);
+            ctx.rotate(sp.rotBase + wave * 0.22);
+            ctx.drawImage(sp.sprite, -drawSz / 2, -drawSz / 2, drawSz, drawSz);
+            ctx.restore();
           }
         }
 

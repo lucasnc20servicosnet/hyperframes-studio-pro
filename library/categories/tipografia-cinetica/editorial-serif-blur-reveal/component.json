@@ -12,7 +12,7 @@
     "italic-accent"
   ],
   "source": "categories/tipografia-cinetica/editorial-serif-blur-reveal/src/editorial-serif-blur-reveal.html",
-  "sourceHash": "c39ed64d02c6b92c174aaa8caf93b997b2dcfdd6ec6be21297267f6cd6c2925f",
+  "sourceHash": "010f03cf730ed8854bcb5fa3b5330d5ea3588c9739b57554568dffb6a77a9c99",
   "parameters": [
     {
       "name": "--bg",
@@ -103,7 +103,7 @@
     "Usa Playfair Display / EB Garamond embarcadas; fontes alternativas exigem @font-face em assets/fonts/.",
     "Duração padrão de 3.6s; cada palavra cria um filtro SVG <feGaussianBlur> dedicado na inicialização."
   ],
-  "version": "0.2.2",
+  "version": "0.3.1",
   "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T19:00:24.590Z"
+  "lastValidatedAt": "2026-12-08T20:52:01.469Z"
 }

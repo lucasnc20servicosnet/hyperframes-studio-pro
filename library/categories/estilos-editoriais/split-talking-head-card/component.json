@@ -12,7 +12,7 @@
     "a-roll"
   ],
   "source": "categories/estilos-editoriais/split-talking-head-card/src/split-talking-head-card.html",
-  "sourceHash": "5c7482a1911a1a5b4069062d15389e009a6fd501f19aebb009addc9fe3498138",
+  "sourceHash": "a4802cb0f8eaff2004a8ef50c454a9211880bc08e391468afbc70b0c83265e14",
   "parameters": [
     {
       "name": "--bg",
@@ -90,7 +90,7 @@
   "knownLimitations": [
     "Inclui silhueta/fundo de demonstração na esquerda; em produção com <video> A-roll real, defina --bg: transparent e oculte #sthc-aroll-stage."
   ],
-  "version": "0.2.2",
+  "version": "0.3.0",
   "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T19:01:43.235Z"
+  "lastValidatedAt": "2026-12-08T20:48:14.645Z"
 }

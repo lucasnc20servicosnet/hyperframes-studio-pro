@@ -13,15 +13,33 @@
     ]'
   >
     <style>
+      @font-face {
+        font-family: "Editorial Serif";
+        font-style: normal;
+        font-weight: 600 800;
+        src: url("assets/fonts/editorial-roman-bold.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Editorial Serif";
+        font-style: normal;
+        font-weight: 400 500;
+        src: url("assets/fonts/editorial-roman-reg.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Editorial Serif";
+        font-style: italic;
+        font-weight: 400 700;
+        src: url("assets/fonts/editorial-italic.woff2") format("woff2");
+      }
+
       #root {
         --bg: transparent;
         --card-bg: #ffffff;
-        --ink: #191718;
-        --accent: #1a3534;
-        --muted: #4a5756;
-        --line-skeleton: #e4e7e6;
-        --font-display: "Playfair Display", "EB Garamond", Georgia, serif;
-        --font-mono: "JetBrains Mono", monospace;
+        --ink: #181a1a;
+        --accent: #1a3635;
+        --muted: #626a69;
+        --line-skeleton: #eaeceb;
+        --font-display: "Editorial Serif", "EB Garamond", Georgia, serif;
         position: absolute;
         inset: 0;
         overflow: hidden;
@@ -31,33 +49,33 @@
 
       #ecs-stage {
         position: absolute;
-        left: 10%;
-        top: 10%;
-        width: 80%;
-        height: 80%;
+        left: 6%;
+        top: 6%;
+        width: 88%;
+        height: 88%;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 44px;
+        gap: 38px;
       }
 
       #ecs-card-wrap {
         position: relative;
-        width: 720px;
-        padding: 12px;
-        border-radius: 34px;
-        border: 2px dashed rgba(25, 23, 24, 0.24);
-        background: rgba(255, 255, 255, 0.55);
+        width: min(620px, 88%);
+        padding: 9px;
+        border-radius: 32px;
+        border: 2px dashed rgba(24, 26, 26, 0.2);
+        background: rgba(255, 255, 255, 0.35);
       }
 
       #ecs-card {
         position: relative;
         background: var(--card-bg);
-        border: 3.5px solid var(--ink);
-        border-radius: 26px;
-        padding: 46px 56px 42px;
-        box-shadow: 0 24px 60px rgba(26, 53, 52, 0.14);
+        border: 3.8px solid var(--ink);
+        border-radius: 25px;
+        padding: 40px 52px 36px;
+        box-shadow: 0 24px 62px rgba(26, 54, 53, 0.14);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -65,27 +83,33 @@
       }
 
       #ecs-kicker {
-        font-family: var(--font-mono);
+        font-family: var(--font-display);
         font-size: 28px;
-        letter-spacing: 0.14em;
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: 0.08em;
         color: var(--muted);
-        margin: 0 0 12px 0;
+        margin: 0 0 10px 0;
       }
 
       #ecs-title {
-        font-size: 56px;
-        font-weight: 800;
-        line-height: 1.08;
+        font-family: var(--font-display);
+        font-size: clamp(42px, 3vw, 56px);
+        font-weight: 700;
+        font-variation-settings: "SOFT" 18, "WONK" 0, "opsz" 60;
+        line-height: 1.06;
+        letter-spacing: -0.02em;
         color: var(--ink);
         margin: 0 0 8px 0;
       }
 
       #ecs-subtitle {
-        font-size: 36px;
+        font-family: var(--font-display);
+        font-size: clamp(28px, 2vw, 34px);
         font-style: italic;
-        font-weight: 500;
-        color: var(--accent);
-        margin: 0 0 32px 0;
+        font-weight: 400;
+        color: var(--ink);
+        margin: 0 0 28px 0;
       }
 
       .ecs-skel {
@@ -101,7 +125,7 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        margin-bottom: 24px;
+        margin-bottom: 18px;
       }
 
       #ecs-sign-row {
@@ -113,28 +137,29 @@
       }
 
       #ecs-sign-svg {
-        width: 240px;
+        width: 246px;
         height: 54px;
         overflow: visible;
       }
 
       #ecs-sign-label {
-        font-family: var(--font-mono);
+        font-family: var(--font-display);
         font-size: 28px;
+        font-style: italic;
         color: var(--muted);
         margin: 0;
       }
 
       #ecs-stamp {
         position: absolute;
-        right: -34px;
-        bottom: -28px;
-        width: 176px;
-        height: 176px;
+        right: -30px;
+        bottom: -26px;
+        width: 174px;
+        height: 174px;
         border-radius: 50%;
         background: var(--card-bg);
-        border: 5px solid var(--accent);
-        box-shadow: 0 14px 32px rgba(26, 53, 52, 0.25);
+        border: 5.5px solid var(--accent);
+        box-shadow: 0 18px 46px rgba(26, 54, 53, 0.34);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -145,17 +170,18 @@
         width: 152px;
         height: 152px;
         border-radius: 50%;
-        border: 2px solid rgba(26, 53, 52, 0.35);
+        border: 1.5px solid rgba(26, 54, 53, 0.32);
         display: flex;
         align-items: center;
         justify-content: center;
       }
 
       #ecs-stamp-text {
+        font-family: var(--font-display);
         font-size: 30px;
-        font-weight: 800;
-        font-style: italic;
-        color: var(--accent);
+        font-weight: 700;
+        font-style: normal;
+        color: var(--ink);
         margin: 0;
       }
 
@@ -167,14 +193,15 @@
       }
 
       #ecs-cta-btn {
-        padding: 18px 56px;
+        padding: 18px 76px;
         border-radius: 999px;
-        border: 3px dashed rgba(26, 53, 52, 0.45);
-        background: rgba(255, 255, 255, 0.85);
+        border: 3px dashed #8a9190;
+        background: rgba(255, 255, 255, 0.88);
         font-family: var(--font-display);
-        font-size: 34px;
+        font-size: 36px;
         font-weight: 700;
-        color: var(--ink);
+        font-variation-settings: "SOFT" 15, "WONK" 0, "opsz" 48;
+        color: #5b6362;
       }
 
       #ecs-click-ring {
@@ -194,20 +221,20 @@
         width: 56px;
         height: 56px;
         pointer-events: none;
-        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.24));
       }
     </style>
 
-    <svg width="0" height="0" style="position:absolute" data-layout-ignore>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" data-layout-ignore>
       <defs>
-        <filter id="ecs-vblur-filter" x="-20%" y="-40%" width="140%" height="180%">
-          <feGaussianBlur id="ecs-vblur-node" in="SourceGraphic" stdDeviation="0 0" />
+        <filter id="ecs-card-blur" x="-20%" y="-40%" width="140%" height="180%">
+          <feGaussianBlur id="ecs-blur-node" in="SourceGraphic" stdDeviation="0 0" />
         </filter>
       </defs>
     </svg>
 
     <div id="ecs-stage">
-      <div id="ecs-card-wrap" style="filter: url(#ecs-vblur-filter)">
+      <div id="ecs-card-wrap" style="filter: url(#ecs-card-blur)">
         <div id="ecs-card">
           <p id="ecs-kicker" data-var-text="kicker">certificado</p>
           <h2 id="ecs-title" data-var-text="docTitle">Registro Oficial</h2>
@@ -216,20 +243,20 @@
           <div id="ecs-skel-wrap" data-layout-ignore>
             <div class="ecs-skel" style="width: 96%"></div>
             <div class="ecs-skel" style="width: 84%"></div>
-            <div class="ecs-skel" style="width: 68%"></div>
+            <div class="ecs-skel" style="width: 72%"></div>
           </div>
 
           <div id="ecs-sign-row">
-            <svg id="ecs-sign-svg" viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+            <svg id="ecs-sign-svg" viewBox="0 0 260 60" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
               <path
                 id="ecs-sign-path"
-                d="M 8 34 Q 26 12 42 32 T 78 26 Q 94 14 114 30 T 156 24 Q 178 16 206 28"
+                d="M 10 32 C 26 8, 42 42, 62 24 C 82 6, 98 40, 118 22 C 142 6, 156 38, 178 24 C 198 14, 214 34, 232 22"
                 fill="none"
                 stroke="var(--ink)"
-                stroke-width="3.5"
+                stroke-width="3.8"
                 stroke-linecap="round"
               />
-              <line x1="6" y1="46" x2="218" y2="46" stroke="var(--ink)" stroke-width="2.5" />
+              <line x1="8" y1="48" x2="236" y2="48" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" />
             </svg>
             <p id="ecs-sign-label" data-var-text="signLabel">assinatura</p>
           </div>
@@ -245,8 +272,14 @@
       <div id="ecs-cta-wrap">
         <div id="ecs-cta-btn" data-var-text="ctaText">Publicar</div>
         <div id="ecs-click-ring" data-layout-ignore></div>
-        <svg id="ecs-cursor" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
-          <path d="M 5 3 L 5 25 L 11 19.5 L 15.5 28.5 L 19.5 26.5 L 15 17.5 L 23.5 17.5 Z" fill="#ffffff" stroke="#191718" stroke-width="2.2" stroke-linejoin="round" />
+        <svg id="ecs-cursor" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+          <path
+            d="M 8 5 L 8 33 L 16 25 L 22 36 L 27 33 L 21 22 L 32 22 Z"
+            fill="#ffffff"
+            stroke="#181a1a"
+            stroke-width="2.8"
+            stroke-linejoin="round"
+          />
         </svg>
       </div>
     </div>
@@ -256,26 +289,39 @@
       (function () {
         const root = document.querySelector('[data-composition-id="editorial-certificate-stamp"]');
         const cardWrap = root.querySelector("#ecs-card-wrap");
-        const blurNode = root.querySelector("#ecs-vblur-node");
+        const blurNode = root.querySelector("#ecs-blur-node");
         const skels = Array.from(root.querySelectorAll(".ecs-skel"));
         const signPath = root.querySelector("#ecs-sign-path");
         const stamp = root.querySelector("#ecs-stamp");
+        const ctaWrap = root.querySelector("#ecs-cta-wrap");
         const ctaBtn = root.querySelector("#ecs-cta-btn");
-        const clickRing = root.querySelector("#ecs-click-ring");
         const cursor = root.querySelector("#ecs-cursor");
+        const ring = root.querySelector("#ecs-click-ring");
+
+        const vars =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables() || {}
+            : {};
+
+        if (vars.kicker) root.querySelector("#ecs-kicker").textContent = String(vars.kicker);
+        if (vars.docTitle) root.querySelector("#ecs-title").textContent = String(vars.docTitle);
+        if (vars.docSubtitle) root.querySelector("#ecs-subtitle").textContent = String(vars.docSubtitle);
+        if (vars.signLabel) root.querySelector("#ecs-sign-label").textContent = String(vars.signLabel);
+        if (vars.stampText) root.querySelector("#ecs-stamp-text").textContent = String(vars.stampText);
+        if (vars.ctaText) ctaBtn.textContent = String(vars.ctaText);
 
         const signLen = signPath.getTotalLength();
-        signPath.style.strokeDasharray = `${signLen} ${signLen}`;
+        signPath.style.strokeDasharray = `${signLen}`;
         signPath.style.strokeDashoffset = `${signLen}`;
 
-        const blurState = { y: 18 };
         const tl = gsap.timeline({ paused: true });
+        const blurState = { y: 18 };
 
-        // 1. Card slides up with directional vertical blur + slight editorial tilt
+        // 1. Certificate document slides in with vertical blur + gentle tilt
         tl.fromTo(
           cardWrap,
-          { y: 380, rotate: -4.5, opacity: 0 },
-          { y: 0, rotate: -1.8, opacity: 1, duration: 0.56, ease: "power3.out" },
+          { y: 54, rotation: -3.2, opacity: 0 },
+          { y: 0, rotation: -1.8, opacity: 1, duration: 0.44, ease: "power3.out" },
           0,
         );
         tl.fromTo(
@@ -283,54 +329,58 @@
           { y: 18 },
           {
             y: 0,
-            duration: 0.5,
+            duration: 0.42,
             ease: "power2.out",
             onUpdate: () => blurNode.setAttribute("stdDeviation", `0 ${blurState.y.toFixed(2)}`),
           },
           0,
         );
 
-        // 2. Skeleton lines + SVG signature draw-on
+        // 2. Staggered skeleton text bars + hand-drawn ink signature
+        skels.forEach((bar, i) => {
+          tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power2.out" }, 0.32 + i * 0.08);
+        });
         tl.fromTo(
-          skels,
-          { scaleX: 0, opacity: 0 },
-          { scaleX: 1, opacity: 1, duration: 0.35, stagger: 0.08, ease: "power2.out" },
-          0.42,
+          signPath,
+          { strokeDashoffset: signLen },
+          { strokeDashoffset: 0, duration: 0.56, ease: "power2.inOut" },
+          0.62,
         );
-        tl.to(signPath, { strokeDashoffset: 0, duration: 0.65, ease: "power2.inOut" }, 0.65);
 
-        // 3. Circular stamp seal slams down with overshoot
+        // 3. Circular stamp slam with authentic oversized impact overshoot & teal shadow
         tl.fromTo(
           stamp,
-          { scale: 2.35, rotate: -34, opacity: 0 },
-          { scale: 1, rotate: -12, opacity: 1, duration: 0.42, ease: "back.out(1.6)" },
-          1.38,
+          { scale: 1.9, rotation: -26, opacity: 0 },
+          { scale: 1, rotation: -14, opacity: 1, duration: 0.4, ease: "back.out(1.7)" },
+          1.34,
         );
-        // Subtle card recoil on stamp impact
-        tl.to(cardWrap, { scale: 0.985, duration: 0.09, ease: "power2.out" }, 1.48);
-        tl.to(cardWrap, { scale: 1, duration: 0.22, ease: "back.out(2)" }, 1.57);
 
-        // 4. Dashed CTA pill + vector cursor click
-        tl.fromTo(ctaBtn, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 1.85);
+        // 4. Wide dashed pill button reveal
+        tl.fromTo(
+          ctaWrap,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.36, ease: "power2.out" },
+          1.82,
+        );
+
+        // 5. Cursor glides in, hovers and clicks button
         tl.fromTo(
           cursor,
-          { x: 160, y: 120, opacity: 0, scale: 1 },
-          { x: 0, y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-          2.15,
+          { x: 140, y: 110, opacity: 0 },
+          { x: 0, y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+          2.38,
         );
-        tl.to(cursor, { scale: 0.84, duration: 0.09, ease: "power2.in" }, 2.66);
-        tl.to(cursor, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 2.75);
-        tl.to(ctaBtn, { scale: 0.94, borderColor: "var(--accent)", duration: 0.09, ease: "power2.in" }, 2.66);
-        tl.to(ctaBtn, { scale: 1, duration: 0.18, ease: "back.out(2)" }, 2.75);
+        tl.to(ctaBtn, { scale: 0.94, color: "#181a1a", borderColor: "#1a3635", duration: 0.09, ease: "power2.in" }, 2.74);
+        tl.to(ctaBtn, { scale: 1, duration: 0.16, ease: "back.out(2.2)" }, 2.83);
         tl.fromTo(
-          clickRing,
-          { scale: 0.4, opacity: 0.85 },
-          { scale: 2.1, opacity: 0, duration: 0.42, ease: "power2.out" },
-          2.68,
+          ring,
+          { scale: 0.35, opacity: 0.72 },
+          { scale: 1.85, opacity: 0, duration: 0.42, ease: "power2.out" },
+          2.76,
         );
 
-        // 5. Clean exit
-        tl.to([cardWrap, ctaBtn, cursor], { opacity: 0, duration: 0.25, ease: "power2.in" }, 3.3);
+        // 6. Clean exit
+        tl.to([cardWrap, ctaWrap], { opacity: 0, duration: 0.25, ease: "power2.in" }, 3.3);
 
         window.__timelines = window.__timelines || {};
         window.__timelines["editorial-certificate-stamp"] = tl;

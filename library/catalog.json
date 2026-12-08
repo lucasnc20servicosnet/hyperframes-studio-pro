@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "repository": "lucasnc20servicosnet/hyperframes-studio-pro",
+  "updatedAt": "2026-12-08T09:29:00-08:00",
+  "policy": {
+    "clientIsolation": true,
+    "allowConfidentialMedia": false,
+    "promotionRequiresApproval": true
+  },
+  "items": [
+    {
+      "id": "kinetic-lockup-wipe",
+      "category": "component",
+      "version": "1.0.0",
+      "title": "Kinetic Lockup Wipe",
+      "description": "Bloco de título cinético parametrizado com máscara clip-path, overshoot controlado e micro-deriva contínua.",
+      "path": "library/components/kinetic-lockup-wipe.html",
+      "engines": ["gsap"],
+      "tags": ["kinetic-type", "mask", "title", "lower-third", "outro"],
+      "params": {
+        "cssVars": ["--bg", "--surface", "--fg", "--accent", "--font-display", "--font-mono"],
+        "dataVars": ["kicker", "headline", "subline"],
+        "defaultDurationSec": 3.0,
+        "dimensions": "1920x1080"
+      },
+      "validated": true
+    }
+  ]
+}

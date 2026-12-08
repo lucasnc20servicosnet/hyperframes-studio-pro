@@ -1,0 +1,33 @@
+{
+  "clientId": "example-brand-isolated",
+  "palette": {
+    "background": "#070b14",
+    "surface": "#0f172a",
+    "textPrimary": "#f8fafc",
+    "textSecondary": "#cbd5e1",
+    "accent": "#38bdf8",
+    "highlight": "#f59e0b"
+  },
+  "typography": {
+    "display": "Archivo Black",
+    "body": "Outfit",
+    "mono": "JetBrains Mono",
+    "minReadingPx1080p": 28
+  },
+  "motion": {
+    "signature": "editorial-crisp",
+    "enterEase": "power3.out",
+    "emphasisEase": "back.out(1.4)",
+    "exitEase": "power2.in",
+    "maxTransitionFamilies": 2
+  },
+  "audio": {
+    "voiceTargetLufs": -16,
+    "bgmUnderVoiceDuckDb": -14,
+    "maxPeakDbfs": -1.5
+  },
+  "safeMargins1080p": {
+    "actionSafeInsetPx": { "x": 96, "y": 54 },
+    "titleSafeInsetPx": { "x": 192, "y": 108 }
+  }
+}

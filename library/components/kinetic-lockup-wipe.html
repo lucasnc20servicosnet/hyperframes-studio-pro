@@ -1,0 +1,108 @@
+<template id="kinetic-lockup-wipe-template">
+  <div id="root" data-composition-id="kinetic-lockup-wipe" data-width="1920" data-height="1080" data-duration="3.0">
+    <style>
+      #root {
+        --bg: transparent;
+        --surface: rgba(15, 23, 42, 0.92);
+        --fg: #f8fafc;
+        --accent: #38bdf8;
+        --font-display: "Archivo Black", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: "Outfit", sans-serif;
+      }
+
+      #safe-frame {
+        position: absolute;
+        left: 192px;
+        top: 108px;
+        width: 1536px;
+        height: 864px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+      }
+
+      #kicker-pill {
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 2px solid var(--accent);
+        font-family: var(--font-mono);
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      #lockup-card {
+        padding: 48px 72px;
+        border-radius: 28px;
+        background: var(--surface);
+        border: 2px solid rgba(255, 255, 255, 0.16);
+        text-align: center;
+        max-width: 1400px;
+      }
+
+      #headline {
+        font-family: var(--font-display);
+        font-size: 84px;
+        line-height: 1.04;
+        margin: 0 0 16px 0;
+        color: var(--fg);
+      }
+
+      #subline {
+        font-size: 32px;
+        line-height: 1.3;
+        margin: 0;
+        color: #cbd5e1;
+      }
+    </style>
+
+    <div id="safe-frame">
+      <div id="kicker-pill" data-var-text="kicker">CAPÍTULO 01</div>
+      <div id="lockup-card">
+        <h1 id="headline" data-var-text="headline">TÍTULO CINÉTICO</h1>
+        <p id="subline" data-var-text="subline">Subtítulo parametrizado para composição modular</p>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="kinetic-lockup-wipe"]');
+        const pill = root.querySelector("#kicker-pill");
+        const card = root.querySelector("#lockup-card");
+        const headline = root.querySelector("#headline");
+        const subline = root.querySelector("#subline");
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(pill, { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.05);
+        tl.fromTo(
+          card,
+          { clipPath: "inset(0% 50% 0% 50%)", opacity: 0 },
+          { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.65, ease: "power3.out" },
+          0.15,
+        );
+        tl.fromTo(
+          [headline, subline],
+          { y: 26, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: "back.out(1.3)" },
+          0.3,
+        );
+        tl.to(card, { scale: 1.015, duration: 1.6, ease: "sine.inOut" }, 0.9);
+        tl.to([pill, card], { opacity: 0, duration: 0.35, ease: "power2.in" }, 2.6);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["kinetic-lockup-wipe"] = tl;
+      })();
+    </script>
+  </div>
+</template>

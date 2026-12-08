@@ -5,6 +5,8 @@ Estúdio audiovisual profissional configurado para **Google Antigravity Remote A
 ## O que está configurado
 
 - **Setup Reproduzível (`/env-setup`):** [`.agents/environment.json`](.agents/environment.json) + [`scripts/setup-studio.sh`](scripts/setup-studio.sh) (e `/home/antigravity/env-setup.sh`) restauram todas as dependências de sistema, FFmpeg `8.0.1`, Chrome Headless Shell, Python e pacotes npm de forma idempotente em qualquer nova sessão remota.
+- **Skill Global Pessoal (`hyperframes-studio-pro`):** Direção criativa, direção de arte, edição sênior, motion 2D/3D, color grading, sound design e engenharia reversa empacotados em [`skills/hyperframes-studio-pro/`](skills/hyperframes-studio-pro) e [`dist/hyperframes-studio-pro.zip`](dist/hyperframes-studio-pro.zip) (compatível com **Customizations > Skills**; veja [`docs/SKILL-INSTALLATION.md`](docs/SKILL-INSTALLATION.md)).
+- **Biblioteca Criativa Privada ([`library/`](library)):** Catálogo versionado ([`library/catalog.json`](library/catalog.json)) de componentes, estilos e técnicas parametrizadas sem dados confidenciais de clientes.
 - **9 Skills Oficiais no Repositório ([`.agents/skills/`](.agents/skills)):**
   - **Core (6):** `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`
   - **On-demand (3):** `figma`, `remotion-to-hyperframes`, `slideshow`

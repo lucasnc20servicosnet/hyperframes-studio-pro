@@ -11,7 +11,9 @@
     "verify:libs": "node scripts/verify-libraries.mjs",
     "showcase:check": "node .agents/skills/hyperframes/scripts/plugin-cli.mjs check projects/studio-showcase --json",
     "showcase:snapshot": "node .agents/skills/hyperframes/scripts/plugin-cli.mjs snapshot projects/studio-showcase --at 0.4,1.6,3.5,5.0,6.8,8.8 --output projects/studio-showcase/out/snapshots --json",
-    "showcase:render": "node .agents/skills/hyperframes/scripts/plugin-cli.mjs render projects/studio-showcase --output projects/studio-showcase/out/studio-showcase.mp4"
+    "showcase:render": "node .agents/skills/hyperframes/scripts/plugin-cli.mjs render projects/studio-showcase --output projects/studio-showcase/out/studio-showcase.mp4",
+    "skill:validate": "node skills/hyperframes-studio-pro/scripts/validate-skill.mjs --json",
+    "skill:package": "node skills/hyperframes-studio-pro/scripts/validate-skill.mjs --zip-out dist/hyperframes-studio-pro.zip --json"
   },
   "dependencies": {
     "@lottiefiles/dotlottie-web": "0.83.2",

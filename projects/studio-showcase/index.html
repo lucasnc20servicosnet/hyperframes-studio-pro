@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+    <title>HyperFrames Studio Pro — Showcase</title>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #060a14;
+        font-family: "Outfit", sans-serif;
+        color: #f8fafc;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #060a14;
+      }
+
+      #studio-backdrop {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 45%, #111c38 0%, #070b14 68%, #04070e 100%);
+        z-index: 0;
+      }
+
+      #studio-broll {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        z-index: 1;
+      }
+
+      .scene-host {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="studio-showcase"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="10"
+    >
+      <div id="studio-backdrop" data-layout-ignore></div>
+
+      <!-- Procedural 1080p MP4 B-Roll Video Layer -->
+      <video
+        id="studio-broll"
+        class="clip"
+        src="assets/video/studio-broll.mp4"
+        muted
+        playsinline
+        data-start="0"
+        data-duration="10"
+        data-track-index="0"
+      ></video>
+
+      <!-- Scene 1: Kinetic Typography + SVG Vector Draw + Anime.js v4 + CSS Clip-Path Mask -->
+      <div
+        id="scene-intro-host"
+        class="clip scene-host"
+        style="z-index: 2"
+        data-track-kind="graphics"
+        data-composition-id="scene-intro"
+        data-composition-src="compositions/scene-intro.html"
+        data-start="0"
+        data-duration="3.5"
+        data-track-index="1"
+      ></div>
+
+      <!-- Scene 2: Three.js WebGL2 + SVG Mask Aperture + D3 Telemetry + Lottie Vector -->
+      <div
+        id="scene-stage-host"
+        class="clip scene-host"
+        style="z-index: 3"
+        data-track-kind="graphics"
+        data-composition-id="scene-stage"
+        data-composition-src="compositions/scene-stage.html"
+        data-start="3.0"
+        data-duration="3.6"
+        data-track-index="2"
+      ></div>
+
+      <!-- Scene 3: Seeded Canvas Particles + Masked Lockup + Stack Badges -->
+      <div
+        id="scene-outro-host"
+        class="clip scene-host"
+        style="z-index: 4"
+        data-track-kind="graphics"
+        data-composition-id="scene-outro"
+        data-composition-src="compositions/scene-outro.html"
+        data-start="6.5"
+        data-duration="3.5"
+        data-track-index="3"
+      ></div>
+
+      <!-- Audio Tracks (separate <audio> with stable ids) -->
+      <audio
+        id="bgm-score"
+        class="clip"
+        src="assets/audio/studio-score.wav"
+        data-start="0"
+        data-duration="10"
+        data-volume="0.82"
+        data-track-index="4"
+      ></audio>
+
+      <audio
+        id="sfx-cues"
+        class="clip"
+        src="assets/audio/studio-sfx.wav"
+        data-start="0"
+        data-duration="10"
+        data-volume="0.90"
+        data-track-index="5"
+      ></audio>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          // Subtle studio grade pulse across the 10s master timeline
+          tl.fromTo(
+            "#studio-broll",
+            { opacity: 0.72 },
+            { opacity: 0.96, duration: 2.0, ease: "sine.inOut" },
+            0,
+          );
+          tl.to("#studio-broll", { opacity: 0.55, duration: 1.5, ease: "sine.inOut" }, 8.4);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["studio-showcase"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

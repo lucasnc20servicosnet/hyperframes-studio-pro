@@ -1,0 +1,338 @@
+<template id="scene-intro-template">
+  <div id="root" data-composition-id="scene-intro" data-width="1920" data-height="1080" data-duration="3.5">
+    <style>
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        font-family: "Outfit", sans-serif;
+        color: #f8fafc;
+      }
+
+      #intro-curtain {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(6, 10, 20, 0.92) 0%, rgba(13, 24, 48, 0.84) 55%, rgba(6, 10, 20, 0.90) 100%);
+      }
+
+      #intro-stage {
+        position: absolute;
+        left: 192px;
+        top: 120px;
+        width: 1536px;
+        height: 840px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      #intro-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .eyebrow-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 28px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.92);
+        border: 2px solid rgba(56, 189, 248, 0.55);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #7dd3fc;
+      }
+
+      .eyebrow-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #38bdf8;
+      }
+
+      #intro-center {
+        display: flex;
+        align-items: center;
+        gap: 64px;
+      }
+
+      #vector-emblem {
+        width: 240px;
+        height: 240px;
+        flex: 0 0 240px;
+      }
+
+      #title-lockup {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .word-mask {
+        overflow: hidden;
+        padding: 4px 0;
+      }
+
+      .kinetic-word {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 118px;
+        line-height: 0.96;
+        letter-spacing: -0.03em;
+        margin: 0;
+        color: #ffffff;
+      }
+
+      .kinetic-accent {
+        color: #38bdf8;
+      }
+
+      #intro-rule {
+        width: 720px;
+        height: 6px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #38bdf8 0%, #f59e0b 100%);
+        transform-origin: left center;
+      }
+
+      #intro-subtitle {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 32px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: #e2e8f0;
+        margin: 0;
+      }
+
+      #eq-strip {
+        display: flex;
+        align-items: flex-end;
+        gap: 16px;
+        height: 88px;
+        padding: 16px 28px;
+        border-radius: 20px;
+        background: rgba(15, 23, 42, 0.88);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        width: fit-content;
+      }
+
+      .eq-bar {
+        width: 20px;
+        height: 54px;
+        border-radius: 6px;
+        background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+        transform-origin: bottom center;
+      }
+
+      #eq-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        color: #cbd5e1;
+        margin-left: 18px;
+        align-self: center;
+      }
+    </style>
+
+    <div id="intro-curtain">
+      <div id="intro-stage">
+        <div id="intro-header">
+          <div class="eyebrow-pill" id="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span>REMOTE STUDIO // HYPERFRAMES</span>
+          </div>
+          <div class="eyebrow-pill" id="fps-pill">
+            <span>1080P · 30 FPS · DETERMINÍSTICO</span>
+          </div>
+        </div>
+
+        <div id="intro-center">
+          <svg id="vector-emblem" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+            <polygon
+              id="hex-outer"
+              points="120,16 210,68 210,172 120,224 30,172 30,68"
+              fill="rgba(15,23,42,0.8)"
+              stroke="url(#hexGrad)"
+              stroke-width="6"
+              stroke-linejoin="round"
+            />
+            <circle
+              id="hex-ring"
+              cx="120"
+              cy="120"
+              r="58"
+              fill="none"
+              stroke="#38bdf8"
+              stroke-width="4"
+            />
+            <polygon
+              id="play-tri"
+              points="102,88 158,120 102,152"
+              fill="#f8fafc"
+            />
+          </svg>
+
+          <div id="title-lockup">
+            <div class="word-mask" data-layout-allow-overflow>
+              <h1 id="word-1" class="kinetic-word">HYPERFRAMES</h1>
+            </div>
+            <div class="word-mask" data-layout-allow-overflow>
+              <h1 id="word-2" class="kinetic-word kinetic-accent">STUDIO PRO</h1>
+            </div>
+            <div id="intro-rule"></div>
+            <div class="word-mask" data-layout-allow-overflow>
+              <p id="intro-subtitle">HTML · GSAP · WEBGL · VETORES · ÁUDIO MIX</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="eq-strip" data-layout-ignore>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <span id="eq-label">ANIME.JS V4 + SVG STROKE + CLIP-PATH MASK</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/animejs/anime.umd.min.js"></script>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="scene-intro"]');
+        const curtain = root.querySelector("#intro-curtain");
+        const hexOuter = root.querySelector("#hex-outer");
+        const hexRing = root.querySelector("#hex-ring");
+        const playTri = root.querySelector("#play-tri");
+        const word1 = root.querySelector("#word-1");
+        const word2 = root.querySelector("#word-2");
+        const rule = root.querySelector("#intro-rule");
+        const sub = root.querySelector("#intro-subtitle");
+        const eyebrow = root.querySelector("#eyebrow-pill");
+        const fpsPill = root.querySelector("#fps-pill");
+        const eqStrip = root.querySelector("#eq-strip");
+
+        const hexLen = hexOuter.getTotalLength();
+        const ringLen = hexRing.getTotalLength();
+        hexOuter.style.strokeDasharray = String(hexLen);
+        hexRing.style.strokeDasharray = String(ringLen);
+
+        // Anime.js v4 staggered kinetic bars (seek-driven via window.__hfAnime)
+        const bars = Array.from(root.querySelectorAll(".eq-bar"));
+        const rng = anime.createSeededRandom(2026);
+        const animeTl = anime.createTimeline({ autoplay: false });
+        bars.forEach((bar, i) => {
+          const targetScale = 0.35 + (rng() * 0.65);
+          animeTl.add(
+            bar,
+            {
+              scaleY: [0.2, targetScale, 0.3 + (i % 3) * 0.22, 0.92, 0.25],
+              duration: 3200,
+              ease: "inOutSine",
+            },
+            i * 60,
+          );
+        });
+        window.__hfAnime = window.__hfAnime || [];
+        window.__hfAnime.push(animeTl);
+
+        // Paused GSAP master timeline for scene-intro
+        const tl = gsap.timeline({ paused: true });
+
+        // Curtain mask opening wipe (0s -> 0.55s)
+        tl.fromTo(
+          curtain,
+          { clipPath: "inset(0% 100% 0% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.out" },
+          0,
+        );
+
+        // Header pills
+        tl.fromTo(
+          [eyebrow, fpsPill],
+          { y: -24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "power2.out" },
+          0.15,
+        );
+
+        // Vector emblem stroke drawing
+        tl.fromTo(
+          hexOuter,
+          { strokeDashoffset: hexLen },
+          { strokeDashoffset: 0, duration: 0.95, ease: "power2.inOut" },
+          0.1,
+        );
+        tl.fromTo(
+          hexRing,
+          { strokeDashoffset: ringLen },
+          { strokeDashoffset: 0, duration: 0.85, ease: "power2.out" },
+          0.28,
+        );
+        tl.fromTo(
+          playTri,
+          { scale: 0.2, opacity: 0, transformOrigin: "120px 120px" },
+          { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" },
+          0.55,
+        );
+
+        // Kinetic typography words
+        tl.fromTo(
+          word1,
+          { y: 120, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
+          0.25,
+        );
+        tl.fromTo(
+          word2,
+          { y: 120, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65, ease: "back.out(1.3)" },
+          0.42,
+        );
+        tl.fromTo(
+          rule,
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.55, ease: "power2.out" },
+          0.6,
+        );
+        tl.fromTo(
+          sub,
+          { y: 40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+          0.72,
+        );
+        tl.fromTo(
+          eqStrip,
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+          0.85,
+        );
+
+        // Scene exit wipe (2.95s -> 3.45s) revealing Scene 2 beneath
+        tl.to(
+          curtain,
+          { clipPath: "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)", duration: 0.5, ease: "power3.in" },
+          2.95,
+        );
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-intro"] = tl;
+      })();
+    </script>
+  </div>
+</template>

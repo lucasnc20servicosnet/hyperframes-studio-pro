@@ -1,0 +1,61 @@
+{
+  "verifiedAt": "2026-12-08T17:02:00Z",
+  "environment": {
+    "os": "Ubuntu 24.04.5 LTS (Noble Numbat)",
+    "kernel": "Linux 6.18.65 x86_64",
+    "cpu": "2 cores (Intel Xeon @ 2.30GHz)",
+    "memory": "7.8 GiB RAM + 8.0 GiB Swap",
+    "shmSizeMb": 3979,
+    "gpuHardware": false,
+    "webglBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgpuAvailable": false
+  },
+  "runtimes": {
+    "node": "v22.23.5",
+    "npm": "12.2.2",
+    "bun": "1.2.14",
+    "python": "3.12.16",
+    "docker": "29.10.0"
+  },
+  "hyperframes": {
+    "cli": "0.10.23",
+    "ffmpeg": "n8.0.1-66-g27b8d1a017-20260228",
+    "ffprobe": "n8.0.1-66-g27b8d1a017-20260228",
+    "chromeHeadlessShell": "158.0.8127.88",
+    "googleChrome": "158.0.8127.36"
+  },
+  "npmLibraries": {
+    "hyperframes": "0.10.23",
+    "gsap": "3.15.0",
+    "three": "0.187.0",
+    "animejs": "4.5.0",
+    "@lottiefiles/dotlottie-web": "0.83.2",
+    "lottie-web": "5.13.0",
+    "d3": "7.9.0",
+    "sharp": "0.35.6"
+  },
+  "pythonLibraries": {
+    "kokoro-onnx": "0.6.1",
+    "soundfile": "0.14.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0"
+  },
+  "skills": {
+    "location": ".agents/skills",
+    "source": "heygen-com/hyperframes",
+    "ref": "v0.10.23",
+    "installed": [
+      { "name": "hyperframes", "tier": "core", "hash": "7487d3510dcabaeb" },
+      { "name": "hyperframes-cli", "tier": "core", "hash": "f9a9681c4383972e" },
+      { "name": "hyperframes-registry", "tier": "core", "hash": "ccb2b07f786324e2" },
+      { "name": "media-use", "tier": "core", "hash": "a7e691e9b95a1e3c" },
+      { "name": "reverse-any-video", "tier": "core", "hash": "97827284e7c400e3" },
+      { "name": "style-sampling", "tier": "core", "hash": "7d9015c3b18672a5" },
+      { "name": "figma", "tier": "on-demand", "hash": "09d532370df2e133" },
+      { "name": "remotion-to-hyperframes", "tier": "on-demand", "hash": "016527ac43c8e2d7" },
+      { "name": "slideshow", "tier": "on-demand", "hash": "7a5c7ecc36ba231c" }
+    ]
+  }
+}

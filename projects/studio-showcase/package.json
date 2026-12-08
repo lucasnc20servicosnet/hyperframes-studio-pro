@@ -1,0 +1,12 @@
+{
+  "name": "studio-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.23 preview",
+    "lint": "npx --yes hyperframes@0.10.23 lint --json",
+    "check": "npx --yes hyperframes@0.10.23 check --json",
+    "snapshot": "npx --yes hyperframes@0.10.23 snapshot --at 0.4,1.6,3.5,5.0,6.8,8.8",
+    "render": "npx --yes hyperframes@0.10.23 render --output out/studio-showcase.mp4"
+  }
+}

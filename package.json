@@ -1,0 +1,26 @@
+{
+  "name": "hyperframes-studio-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remote Antigravity audiovisual studio powered exclusively by HyperFrames",
+  "type": "module",
+  "scripts": {
+    "setup": "bash scripts/setup-studio.sh",
+    "doctor": "hyperframes doctor --json",
+    "skills:check": "hyperframes skills check --json",
+    "verify:libs": "node scripts/verify-libraries.mjs",
+    "showcase:check": "node .agents/skills/hyperframes/scripts/plugin-cli.mjs check --project projects/studio-showcase --json",
+    "showcase:snapshot": "node .agents/skills/hyperframes/scripts/plugin-cli.mjs snapshot --project projects/studio-showcase --at 0,1.5,3.5,5.5,7.5,9.5",
+    "showcase:render": "node .agents/skills/hyperframes/scripts/plugin-cli.mjs render projects/studio-showcase --output projects/studio-showcase/out/studio-showcase.mp4"
+  },
+  "dependencies": {
+    "@lottiefiles/dotlottie-web": "0.83.2",
+    "animejs": "4.5.0",
+    "d3": "7.9.0",
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.23",
+    "lottie-web": "5.13.0",
+    "sharp": "0.35.6",
+    "three": "0.187.0"
+  }
+}

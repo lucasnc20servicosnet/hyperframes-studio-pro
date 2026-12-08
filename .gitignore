@@ -1,0 +1,9 @@
+node_modules/
+.hyperframes/
+.cache/
+*.log
+.DS_Store
+projects/*/out/frames/
+projects/*/.hyperframes/
+projects/*/node_modules/
+tmp/

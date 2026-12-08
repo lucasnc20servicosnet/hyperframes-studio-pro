@@ -14,6 +14,8 @@
     "showcase:render": "node .agents/skills/hyperframes/scripts/plugin-cli.mjs render projects/studio-showcase --output projects/studio-showcase/out/studio-showcase.mp4",
     "skill:validate": "node skills/hyperframes-studio-pro/scripts/validate-skill.mjs --json",
     "skill:package": "node skills/hyperframes-studio-pro/scripts/validate-skill.mjs --zip-out dist/hyperframes-studio-pro.zip --json",
+    "skill:hugouss:validate": "node skills/hyperframes-studio-pro/scripts/validate-skill.mjs --skill-dir skills/estilo-hugouss --json",
+    "skill:hugouss:package": "node skills/hyperframes-studio-pro/scripts/validate-skill.mjs --skill-dir skills/estilo-hugouss --zip-out dist/estilo-hugouss.zip --json",
     "lib:search": "node library/scripts/search-library.mjs",
     "lib:validate": "node library/scripts/validate-library.mjs --test-components --json",
     "lib:dedupe": "node library/scripts/check-duplicates.mjs --json"

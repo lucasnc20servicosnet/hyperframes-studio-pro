@@ -1,0 +1,209 @@
+<template id="editorial-dot-bokeh-backdrop-template">
+  <div
+    id="root"
+    data-composition-id="editorial-dot-bokeh-backdrop"
+    data-duration="4.0"
+    data-composition-variables='[
+      {"id":"seed","type":"number","label":"Semente PRNG","default":4207,"min":1,"max":999999,"step":1},
+      {"id":"dotPitch","type":"number","label":"Espaçamento da grade (px)","default":34,"min":18,"max":72,"step":2},
+      {"id":"bokehCount","type":"number","label":"Quantidade de orbes bokeh","default":22,"min":4,"max":48,"step":1},
+      {"id":"sparkleCount","type":"number","label":"Partículas estrela 4-pontas","default":8,"min":0,"max":24,"step":1}
+    ]'
+  >
+    <style>
+      #root {
+        --bg-center: #faf9fa;
+        --bg-edge: #e9ecec;
+        --dot-color: rgba(26, 53, 52, 0.14);
+        --bokeh-color: #1a3534;
+        --sparkle-color: #1a3534;
+        --drift-speed: 1;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: radial-gradient(circle at 52% 48%, var(--bg-center) 0%, var(--bg-edge) 100%);
+      }
+
+      #edbb-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        pointer-events: none;
+      }
+    </style>
+
+    <canvas id="edbb-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="editorial-dot-bokeh-backdrop"]');
+        const canvas = root.querySelector("#edbb-canvas");
+        const ctx = canvas.getContext("2d");
+        const rect = root.getBoundingClientRect();
+        const W = Math.max(320, Math.round(rect.width || root.clientWidth || 1920));
+        const H = Math.max(240, Math.round(rect.height || root.clientHeight || 1080));
+        canvas.width = W;
+        canvas.height = H;
+
+        const vars =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables() || {}
+            : {};
+
+        function numVar(val, fallback, min, max) {
+          const n = Number(val);
+          if (!Number.isFinite(n)) return fallback;
+          return Math.min(max, Math.max(min, n));
+        }
+
+        const seed = Math.round(numVar(vars.seed, 4207, 1, 999999));
+        const dotPitch = numVar(vars.dotPitch, 34, 18, 72);
+        const bokehCount = Math.round(numVar(vars.bokehCount, 22, 4, 48));
+        const sparkleCount = Math.round(numVar(vars.sparkleCount, 8, 0, 24));
+        const duration = Number(root.getAttribute("data-duration")) || 4.0;
+
+        function mulberry32(s) {
+          let a = s >>> 0;
+          return function () {
+            a |= 0;
+            a = (a + 0x6d2b79f5) | 0;
+            let t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+
+        function parseColorRgb(str, fallback) {
+          const s = (str || "").trim();
+          const hex = s.replace("#", "");
+          if (/^[0-9a-fA-F]{6}$/.test(hex)) {
+            return [
+              parseInt(hex.slice(0, 2), 16),
+              parseInt(hex.slice(2, 4), 16),
+              parseInt(hex.slice(4, 6), 16),
+            ];
+          }
+          const m = s.match(/rgba?\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+          if (m) return [Number(m[1]), Number(m[2]), Number(m[3])];
+          return fallback;
+        }
+
+        const rand = mulberry32(seed);
+
+        const orbs = Array.from({ length: bokehCount }, (_, idx) => {
+          const depth = rand();
+          const isLargeWash = idx < Math.max(3, Math.floor(bokehCount * 0.22));
+          return {
+            x: rand() * W,
+            y: rand() * H,
+            r: isLargeWash ? 130 + rand() * 190 : 10 + depth * depth * 42,
+            alpha: isLargeWash ? 0.045 + rand() * 0.04 : 0.06 + (1 - depth) * 0.12,
+            softness: isLargeWash ? 0.12 : 0.38 + (1 - depth) * 0.35,
+            ampX: (isLargeWash ? 38 : 18 + depth * 32) * (rand() > 0.5 ? 1 : -1),
+            ampY: (isLargeWash ? 26 : 14 + depth * 26) * (rand() > 0.5 ? 1 : -1),
+            phase: rand() * Math.PI * 2,
+            cycles: 1 + Math.floor(rand() * 2),
+          };
+        });
+
+        const padX = Math.min(160, W * 0.1);
+        const padY = Math.min(120, H * 0.1);
+        const sparkles = Array.from({ length: sparkleCount }, () => ({
+          x: padX + rand() * Math.max(40, W - padX * 2),
+          y: padY + rand() * Math.max(40, H - padY * 2),
+          size: 7 + rand() * 11,
+          phase: rand() * Math.PI * 2,
+          driftY: (rand() - 0.5) * 28,
+          rotBase: rand() * Math.PI * 0.5,
+        }));
+
+        // Pre-render static dot-matrix lattice to offscreen canvas for fast deterministic seek
+        const dotLayer = document.createElement("canvas");
+        dotLayer.width = W;
+        dotLayer.height = H;
+        const dCtx = dotLayer.getContext("2d");
+
+        function buildDotMatrix() {
+          const cs = getComputedStyle(root);
+          const dotCol = cs.getPropertyValue("--dot-color").trim() || "rgba(26, 53, 52, 0.14)";
+          dCtx.clearRect(0, 0, W, H);
+          dCtx.fillStyle = dotCol;
+          for (let y = dotPitch * 0.5; y < H; y += dotPitch) {
+            for (let x = dotPitch * 0.5; x < W; x += dotPitch) {
+              dCtx.beginPath();
+              dCtx.arc(x, y, 1.45, 0, Math.PI * 2);
+              dCtx.fill();
+            }
+          }
+        }
+        buildDotMatrix();
+
+        function drawFourPointStar(cx, cy, r, rot, alpha, rgb) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rot);
+          ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          const inner = r * 0.24;
+          ctx.moveTo(0, -r);
+          ctx.quadraticCurveTo(inner * 0.6, -inner * 0.6, r, 0);
+          ctx.quadraticCurveTo(inner * 0.6, inner * 0.6, 0, r);
+          ctx.quadraticCurveTo(-inner * 0.6, inner * 0.6, -r, 0);
+          ctx.quadraticCurveTo(-inner * 0.6, -inner * 0.6, 0, -r);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        const csInit = getComputedStyle(root);
+        const bokehRgb = parseColorRgb(csInit.getPropertyValue("--bokeh-color"), [26, 53, 52]);
+        const sparkleRgb = parseColorRgb(csInit.getPropertyValue("--sparkle-color"), [26, 53, 52]);
+        const speed = numVar(csInit.getPropertyValue("--drift-speed"), 1, 0.1, 4);
+
+        function renderAt(tSec) {
+          const t = Math.max(0, Math.min(duration, tSec));
+          const p = t / duration;
+
+          ctx.clearRect(0, 0, W, H);
+          ctx.drawImage(dotLayer, 0, 0);
+
+          for (const orb of orbs) {
+            const ang = Math.PI * 2 * orb.cycles * p * speed + orb.phase;
+            const ox = orb.x + Math.sin(ang) * orb.ampX;
+            const oy = orb.y + Math.cos(ang * 0.85) * orb.ampY;
+            const grad = ctx.createRadialGradient(ox, oy, 0, ox, oy, orb.r);
+            grad.addColorStop(0, `rgba(${bokehRgb[0]},${bokehRgb[1]},${bokehRgb[2]},${orb.alpha.toFixed(3)})`);
+            grad.addColorStop(
+              orb.softness,
+              `rgba(${bokehRgb[0]},${bokehRgb[1]},${bokehRgb[2]},${(orb.alpha * 0.72).toFixed(3)})`,
+            );
+            grad.addColorStop(1, `rgba(${bokehRgb[0]},${bokehRgb[1]},${bokehRgb[2]},0)`);
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(ox, oy, orb.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          for (const sp of sparkles) {
+            const wave = 0.5 + 0.5 * Math.sin(Math.PI * 2 * p * 2 + sp.phase);
+            const sy = sp.y + Math.sin(Math.PI * 2 * p + sp.phase) * sp.driftY;
+            const sScale = 0.6 + 0.5 * wave;
+            drawFourPointStar(sp.x, sy, sp.size * sScale, sp.rotBase + wave * 0.25, 0.35 + 0.45 * wave, sparkleRgb);
+          }
+        }
+
+        const clock = { t: 0 };
+        const tl = gsap.timeline({ paused: true });
+        tl.to(clock, { t: duration, duration, ease: "none", onUpdate: () => renderAt(clock.t) }, 0);
+        renderAt(0);
+        tl.seek(0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["editorial-dot-bokeh-backdrop"] = tl;
+      })();
+    </script>
+  </div>
+</template>

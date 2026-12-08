@@ -1,0 +1,322 @@
+<template id="editorial-calendar-stack-template">
+  <div
+    id="root"
+    data-composition-id="editorial-calendar-stack"
+    data-duration="4.0"
+    data-composition-variables='[
+      {"id":"headerTitle","type":"string","label":"Título superior","default":"Agenda lotada"},
+      {"id":"monthLabel","type":"string","label":"Mês exibido","default":"dez"},
+      {"id":"yearLabel","type":"string","label":"Ano exibido","default":"2028"},
+      {"id":"badgeText","type":"string","label":"Texto da pílula","default":"até 2028"},
+      {"id":"seed","type":"number","label":"Semente das partículas","default":2028,"min":1,"max":999999,"step":1}
+    ]'
+  >
+    <style>
+      #root {
+        --bg: transparent;
+        --card-bg: #ffffff;
+        --ink: #191718;
+        --accent: #1a3534;
+        --cell-empty: #e4e7e6;
+        --muted: #4a5756;
+        --font-display: "Playfair Display", "EB Garamond", Georgia, serif;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-display);
+      }
+
+      #ecs2-stage {
+        position: absolute;
+        left: 10%;
+        top: 10%;
+        width: 80%;
+        height: 80%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 36px;
+      }
+
+      #ecs2-header {
+        font-size: 62px;
+        font-weight: 800;
+        color: var(--ink);
+        margin: 0;
+        opacity: 0;
+      }
+
+      #ecs2-deck {
+        position: relative;
+        width: 580px;
+        height: 540px;
+      }
+
+      .ecs2-ghost-sheet {
+        position: absolute;
+        inset: 0;
+        border-radius: 36px;
+        background: var(--card-bg);
+        border: 3px solid rgba(25, 23, 24, 0.36);
+        box-shadow: 0 18px 40px rgba(26, 53, 52, 0.08);
+        opacity: 0;
+      }
+
+      #ecs2-main-sheet {
+        position: absolute;
+        inset: 0;
+        border-radius: 36px;
+        background: var(--card-bg);
+        border: 3.5px solid var(--ink);
+        padding: 36px 40px 44px;
+        box-shadow: 0 26px 56px rgba(26, 53, 52, 0.14);
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+      }
+
+      #ecs2-sheet-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 18px;
+      }
+
+      #ecs2-month {
+        font-size: 46px;
+        font-weight: 800;
+        color: var(--ink);
+        margin: 0;
+      }
+
+      #ecs2-year {
+        font-size: 44px;
+        font-weight: 500;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        margin: 0;
+      }
+
+      #ecs2-weekdays {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .ecs2-wday {
+        font-size: 28px;
+        font-style: italic;
+        color: var(--muted);
+        line-height: 1;
+      }
+
+      #ecs2-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        flex: 1;
+      }
+
+      .ecs2-cell {
+        border-radius: 10px;
+        background: var(--cell-empty);
+        position: relative;
+      }
+
+      #ecs2-badge {
+        position: absolute;
+        left: 50%;
+        bottom: -24px;
+        padding: 14px 44px;
+        border-radius: 999px;
+        background: var(--accent);
+        border: 4px solid var(--card-bg);
+        box-shadow: 0 18px 38px rgba(26, 53, 52, 0.34);
+        white-space: nowrap;
+        opacity: 0;
+      }
+
+      #ecs2-badge-text {
+        font-size: 46px;
+        font-style: italic;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0;
+      }
+
+      #ecs2-burst {
+        position: absolute;
+        left: 50%;
+        bottom: 6px;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+      }
+
+      .ecs2-sq {
+        position: absolute;
+        left: 0;
+        top: 0;
+        border-radius: 3px;
+        background: var(--accent);
+      }
+    </style>
+
+    <div id="ecs2-stage">
+      <h2 id="ecs2-header" data-var-text="headerTitle">Agenda lotada</h2>
+
+      <div id="ecs2-deck">
+        <div class="ecs2-ghost-sheet" id="ecs2-ghost-1" data-layout-ignore></div>
+        <div class="ecs2-ghost-sheet" id="ecs2-ghost-2" data-layout-ignore></div>
+
+        <div id="ecs2-main-sheet">
+          <div id="ecs2-sheet-top">
+            <p id="ecs2-month" data-var-text="monthLabel">dez</p>
+            <p id="ecs2-year" data-var-text="yearLabel">2028</p>
+          </div>
+          <div id="ecs2-weekdays">
+            <span class="ecs2-wday">d</span>
+            <span class="ecs2-wday">s</span>
+            <span class="ecs2-wday">t</span>
+            <span class="ecs2-wday">q</span>
+            <span class="ecs2-wday">q</span>
+            <span class="ecs2-wday">s</span>
+            <span class="ecs2-wday">s</span>
+          </div>
+          <div id="ecs2-grid" data-layout-ignore></div>
+
+          <div id="ecs2-burst" data-layout-ignore></div>
+
+          <div id="ecs2-badge">
+            <p id="ecs2-badge-text" data-var-text="badgeText">até 2028</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="editorial-calendar-stack"]');
+        const header = root.querySelector("#ecs2-header");
+        const ghost1 = root.querySelector("#ecs2-ghost-1");
+        const ghost2 = root.querySelector("#ecs2-ghost-2");
+        const mainSheet = root.querySelector("#ecs2-main-sheet");
+        const gridEl = root.querySelector("#ecs2-grid");
+        const badge = root.querySelector("#ecs2-badge");
+        const burstEl = root.querySelector("#ecs2-burst");
+
+        const vars =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables() || {}
+            : {};
+
+        const seed = Number.isFinite(Number(vars.seed)) ? Math.round(Number(vars.seed)) : 2028;
+
+        function mulberry32(s) {
+          let a = s >>> 0;
+          return function () {
+            a |= 0;
+            a = (a + 0x6d2b79f5) | 0;
+            let t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+
+        // Build 5x7 calendar grid cells synchronously
+        const cells = [];
+        for (let i = 0; i < 35; i++) {
+          const cell = document.createElement("div");
+          cell.className = "ecs2-cell";
+          gridEl.appendChild(cell);
+          cells.push(cell);
+        }
+
+        // Build deterministic square burst particles
+        const rand = mulberry32(seed);
+        const squares = Array.from({ length: 18 }, (_, i) => {
+          const el = document.createElement("div");
+          el.className = "ecs2-sq";
+          const sz = 8 + rand() * 12;
+          el.style.width = `${sz.toFixed(1)}px`;
+          el.style.height = `${sz.toFixed(1)}px`;
+          el.style.opacity = "0";
+          burstEl.appendChild(el);
+          const angle = (i / 18) * Math.PI * 2 + (rand() - 0.5) * 0.4;
+          const dist = 120 + rand() * 150;
+          return {
+            el,
+            tx: Math.cos(angle) * dist,
+            ty: Math.sin(angle) * dist * 0.65,
+            rot: (rand() - 0.5) * 260,
+          };
+        });
+
+        const tl = gsap.timeline({ paused: true });
+
+        // 1. Header + stacked sheet cascade entrance
+        tl.fromTo(header, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0);
+        tl.fromTo(
+          ghost2,
+          { x: 120, y: -40, rotate: 14, opacity: 0 },
+          { x: -18, y: 12, rotate: -5.5, opacity: 0.7, duration: 0.55, ease: "power3.out" },
+          0.08,
+        );
+        tl.fromTo(
+          ghost1,
+          { x: 90, y: -24, rotate: 9, opacity: 0 },
+          { x: 14, y: -8, rotate: 3.8, opacity: 0.85, duration: 0.55, ease: "power3.out" },
+          0.16,
+        );
+        tl.fromTo(
+          mainSheet,
+          { x: 160, rotate: 8, opacity: 0 },
+          { x: 0, rotate: 0, opacity: 1, duration: 0.52, ease: "power3.out" },
+          0.22,
+        );
+
+        // Collapse ghost cards behind main sheet after stack transition
+        tl.to([ghost1, ghost2], { x: 0, y: 0, rotate: 0, opacity: 0, duration: 0.45, ease: "power2.inOut" }, 1.15);
+
+        // 2. Sequential cascade cell fill across 35 days
+        cells.forEach((cell, idx) => {
+          tl.fromTo(
+            cell,
+            { backgroundColor: "var(--cell-empty)", scale: 0.94 },
+            { backgroundColor: "var(--accent)", scale: 1, duration: 0.22, ease: "power2.out" },
+            0.78 + idx * 0.022,
+          );
+        });
+
+        // 3. Tilted pill badge slam + square particle burst
+        tl.fromTo(
+          badge,
+          { xPercent: -50, scale: 2.1, rotate: -14, opacity: 0 },
+          { xPercent: -50, scale: 1, rotate: -5.5, opacity: 1, duration: 0.42, ease: "back.out(1.7)" },
+          1.72,
+        );
+
+        squares.forEach((sq, idx) => {
+          const at = 1.85 + (idx % 4) * 0.02;
+          tl.fromTo(
+            sq.el,
+            { x: 0, y: 0, rotate: 0, scale: 0.5, opacity: 0.95 },
+            { x: sq.tx, y: sq.ty, rotate: sq.rot, scale: 1, opacity: 0, duration: 0.85, ease: "power3.out" },
+            at,
+          );
+        });
+
+        // 4. Clean exit
+        tl.to([header, mainSheet], { opacity: 0, duration: 0.28, ease: "power2.in" }, 3.65);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["editorial-calendar-stack"] = tl;
+      })();
+    </script>
+  </div>
+</template>

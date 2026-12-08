@@ -1,0 +1,251 @@
+<template id="split-talking-head-card-template">
+  <div
+    id="root"
+    data-composition-id="split-talking-head-card"
+    data-duration="4.0"
+    data-composition-variables='[
+      {"id":"cardTitle","type":"string","label":"Título do painel direito","default":"Gancho Editorial"},
+      {"id":"cardHighlight","type":"string","label":"Destaque com sublinhado","default":"em foco"},
+      {"id":"cardBadge","type":"string","label":"Selo inferior do painel","default":"MODO SPLIT 16:9"},
+      {"id":"captionLine","type":"string","label":"Legenda flutuante central","default":"Posicionamento limpo com leitura garantida."}
+    ]'
+  >
+    <style>
+      #root {
+        --bg: #0f171a;
+        --stage-left-a: #162228;
+        --stage-left-b: #0b1114;
+        --card-bg: #ffffff;
+        --ink: #191718;
+        --accent: #1a3534;
+        --caption-color: #ffffff;
+        --font-display: "Playfair Display", Georgia, serif;
+        --font-body: "Outfit", sans-serif;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-body);
+      }
+
+      /* Left A-Roll stage backdrop (placeholder silhouette/studio atmosphere when no video mounted behind) */
+      #sthc-aroll-stage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 62%;
+        height: 100%;
+        background:
+          radial-gradient(circle at 46% 36%, rgba(214, 152, 108, 0.18), transparent 46%),
+          radial-gradient(circle at 42% 52%, var(--stage-left-a) 0%, var(--stage-left-b) 100%);
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      #sthc-subject-silhouette {
+        width: 580px;
+        height: 760px;
+        opacity: 0.42;
+        pointer-events: none;
+      }
+
+      /* Right floating rounded editorial panel */
+      #sthc-card {
+        position: absolute;
+        right: 4%;
+        top: 5%;
+        width: 35%;
+        height: 90%;
+        border-radius: 44px;
+        background: var(--card-bg);
+        box-shadow: -18px 20px 64px rgba(0, 0, 0, 0.32);
+        padding: 56px 48px 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+
+      #sthc-card-dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(26, 53, 52, 0.14) 1.4px, transparent 1.4px);
+        background-size: 30px 30px;
+        pointer-events: none;
+      }
+
+      #sthc-card-title {
+        position: relative;
+        font-family: var(--font-display);
+        font-size: 52px;
+        font-weight: 800;
+        color: var(--ink);
+        text-align: center;
+        margin: 0;
+      }
+
+      #sthc-radar-wrap {
+        position: relative;
+        width: 320px;
+        height: 320px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #sthc-radar-svg {
+        width: 320px;
+        height: 320px;
+        overflow: visible;
+      }
+
+      #sthc-card-bottom {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      #sthc-card-highlight {
+        font-family: var(--font-display);
+        font-size: 50px;
+        font-style: italic;
+        font-weight: 700;
+        color: var(--accent);
+        margin: 0;
+      }
+
+      #sthc-underline-svg {
+        width: 240px;
+        height: 20px;
+        overflow: visible;
+      }
+
+      #sthc-badge-pill {
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      /* Floating centered chest-level clean caption bounded cleanly inside left A-roll zone */
+      #sthc-caption-wrap {
+        position: absolute;
+        left: 5%;
+        top: 58%;
+        width: 52%;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      #sthc-caption {
+        margin: 0;
+        font-size: 38px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-align: center;
+        color: var(--caption-color);
+        text-shadow:
+          0 2px 6px rgba(0, 0, 0, 0.94),
+          0 6px 22px rgba(0, 0, 0, 0.78);
+      }
+    </style>
+
+    <div id="sthc-aroll-stage" data-layout-ignore>
+      <svg id="sthc-subject-silhouette" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="165" r="88" fill="#2c3e42" />
+        <path d="M 40 520 C 40 320 360 320 360 520 Z" fill="#1e2c30" />
+      </svg>
+    </div>
+
+    <div id="sthc-card">
+      <div id="sthc-card-dots" data-layout-ignore></div>
+      <h2 id="sthc-card-title" data-var-text="cardTitle">Gancho Editorial</h2>
+
+      <div id="sthc-radar-wrap">
+        <svg id="sthc-radar-svg" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+          <circle cx="190" cy="190" r="168" fill="none" stroke="rgba(26,53,52,0.16)" stroke-width="5" />
+          <circle id="sthc-radar-ring" cx="190" cy="190" r="134" fill="none" stroke="rgba(26,53,52,0.34)" stroke-width="3" stroke-dasharray="18 12" />
+          <g id="sthc-sweep-arm">
+            <path d="M 190 190 L 145 36 A 160 160 0 0 1 235 36 Z" fill="rgba(26,53,52,0.08)" />
+          </g>
+          <circle cx="190" cy="190" r="88" fill="#ffffff" stroke="var(--ink)" stroke-width="4" />
+          <circle cx="190" cy="176" r="24" fill="var(--accent)" />
+          <path d="M 146 244 C 146 212 234 212 234 244" fill="var(--accent)" />
+        </svg>
+      </div>
+
+      <div id="sthc-card-bottom">
+        <p id="sthc-card-highlight" data-var-text="cardHighlight">em foco</p>
+        <svg id="sthc-underline-svg" viewBox="0 0 260 20" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+          <path id="sthc-underline-path" d="M 10 12 Q 130 2 250 10" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" />
+        </svg>
+        <div id="sthc-badge-pill" data-var-text="cardBadge">MODO SPLIT 16:9</div>
+      </div>
+    </div>
+
+    <div id="sthc-caption-wrap">
+      <p id="sthc-caption" data-var-text="captionLine">Posicionamento limpo com leitura garantida.</p>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="split-talking-head-card"]');
+        const card = root.querySelector("#sthc-card");
+        const title = root.querySelector("#sthc-card-title");
+        const radarRing = root.querySelector("#sthc-radar-ring");
+        const sweepArm = root.querySelector("#sthc-sweep-arm");
+        const highlight = root.querySelector("#sthc-card-highlight");
+        const underlinePath = root.querySelector("#sthc-underline-path");
+        const badge = root.querySelector("#sthc-badge-pill");
+        const caption = root.querySelector("#sthc-caption");
+
+        const lineLen = underlinePath.getTotalLength();
+        underlinePath.style.strokeDasharray = `${lineLen} ${lineLen}`;
+        underlinePath.style.strokeDashoffset = `${lineLen}`;
+
+        const tl = gsap.timeline({ paused: true });
+
+        // 1. Right floating split card slides in smoothly
+        tl.fromTo(card, { x: 220, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 0);
+        tl.fromTo(title, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.16);
+
+        // 2. Radar concentric rotation & sweep
+        tl.fromTo(
+          radarRing,
+          { rotation: 0, svgOrigin: "190 190" },
+          { rotation: 160, svgOrigin: "190 190", duration: 3.5, ease: "none" },
+          0.1,
+        );
+        tl.fromTo(
+          sweepArm,
+          { rotation: -30, svgOrigin: "190 190" },
+          { rotation: 330, svgOrigin: "190 190", duration: 3.5, ease: "none" },
+          0.1,
+        );
+
+        // 3. Highlight + brush underline + badge
+        tl.fromTo(highlight, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.35);
+        tl.to(underlinePath, { strokeDashoffset: 0, duration: 0.48, ease: "power2.out" }, 0.58);
+        tl.fromTo(badge, { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.8);
+
+        // 4. Clean chest-level caption arrival
+        tl.fromTo(caption, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.25);
+
+        // 5. Clean exit
+        tl.to([card, caption], { opacity: 0, duration: 0.25, ease: "power2.in" }, 3.7);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["split-talking-head-card"] = tl;
+      })();
+    </script>
+  </div>
+</template>

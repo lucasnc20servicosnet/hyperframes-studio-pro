@@ -1,0 +1,96 @@
+{
+  "id": "split-talking-head-card",
+  "name": "Split-Screen Talking-Head Card & Captions",
+  "description": "Arquitetura de tela dividida editorial com sujeito A-roll à esquerda, cartão arredondado flutuante à direita com micro-animações e legenda central limpa de alto contraste.",
+  "category": "estilos-editoriais",
+  "tags": [
+    "split-screen",
+    "talking-head",
+    "floating-card",
+    "clean-captions",
+    "editorial-layout",
+    "a-roll"
+  ],
+  "source": "categories/estilos-editoriais/split-talking-head-card/src/split-talking-head-card.html",
+  "sourceHash": "5c7482a1911a1a5b4069062d15389e009a6fd501f19aebb009addc9fe3498138",
+  "parameters": [
+    {
+      "name": "--bg",
+      "type": "color",
+      "default": "#0f171a",
+      "description": "Fundo base da área esquerda A-roll"
+    },
+    {
+      "name": "--card-bg",
+      "type": "color",
+      "default": "#ffffff",
+      "description": "Superfície do painel arredondado flutuante"
+    },
+    {
+      "name": "--ink",
+      "type": "color",
+      "default": "#191718",
+      "description": "Cor do título e traços do cartão"
+    },
+    {
+      "name": "--accent",
+      "type": "color",
+      "default": "#1a3534",
+      "description": "Cor do destaque itálico, sublinhado e selo"
+    },
+    {
+      "name": "--caption-color",
+      "type": "color",
+      "default": "#ffffff",
+      "description": "Cor da legenda limpa flutuante"
+    },
+    {
+      "name": "cardTitle",
+      "type": "data-var-text",
+      "default": "Gancho Editorial",
+      "description": "Título principal do painel direito"
+    },
+    {
+      "name": "cardHighlight",
+      "type": "data-var-text",
+      "default": "em foco",
+      "description": "Destaque itálico com traço brush animado"
+    },
+    {
+      "name": "cardBadge",
+      "type": "data-var-text",
+      "default": "MODO SPLIT 16:9",
+      "description": "Selo inferior do cartão"
+    },
+    {
+      "name": "captionLine",
+      "type": "data-var-text",
+      "default": "Posicionamento limpo com leitura garantida.",
+      "description": "Legenda flutuante centralizada com contorno escuro"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    }
+  ],
+  "implementation": "categories/estilos-editoriais/split-talking-head-card/README.md",
+  "example": "categories/estilos-editoriais/split-talking-head-card/example.html",
+  "demo": {
+    "path": "categories/estilos-editoriais/split-talking-head-card/demo/preview.png",
+    "captureAt": 1.5
+  },
+  "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, abertura split-screen em 00:00.00–00:05.27).",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+  "knownLimitations": [
+    "Inclui silhueta/fundo de demonstração na esquerda; em produção com <video> A-roll real, defina --bg: transparent e oculte #sthc-aroll-stage."
+  ],
+  "version": "0.2.2",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-08T19:01:43.235Z"
+}

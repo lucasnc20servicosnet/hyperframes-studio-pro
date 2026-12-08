@@ -1,0 +1,388 @@
+<template id="mobile-search-profile-flow-template">
+  <div
+    id="root"
+    data-composition-id="mobile-search-profile-flow"
+    data-duration="4.8"
+    data-composition-variables='[
+      {"id":"contactName","type":"string","label":"Nome no estado inicial","default":"Dr. Referência"},
+      {"id":"actionLabel","type":"string","label":"Rótulo da ação","default":"ligar"},
+      {"id":"searchQuery","type":"string","label":"Texto digitado na busca","default":"@dr.referencia"},
+      {"id":"handleText","type":"string","label":"Arroba do resultado","default":"@dr.referencia"},
+      {"id":"statusText","type":"string","label":"Subtítulo do perfil","default":"perfil verificado"}
+    ]'
+  >
+    <style>
+      #root {
+        --bg: transparent;
+        --device-bg: #ffffff;
+        --ink: #191718;
+        --accent: #1a3534;
+        --muted: #4a5756;
+        --surface-soft: #ebebea;
+        --font-display: "Playfair Display", Georgia, serif;
+        --font-body: "Outfit", sans-serif;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-body);
+      }
+
+      #mspf-stage {
+        position: absolute;
+        left: 10%;
+        top: 10%;
+        width: 80%;
+        height: 80%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #mspf-phone {
+        position: relative;
+        width: 470px;
+        height: 780px;
+        border-radius: 48px;
+        background: var(--device-bg);
+        border: 4.5px solid var(--ink);
+        box-shadow: 0 28px 64px rgba(26, 53, 52, 0.14);
+        overflow: hidden;
+      }
+
+      /* State 1: Call / Action Screen */
+      #mspf-call-view {
+        position: absolute;
+        inset: 0;
+        padding: 96px 40px 84px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      #mspf-call-top {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .mspf-avatar {
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        border: 3.5px solid var(--ink);
+        background: #f3f5f4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      #mspf-call-name {
+        font-family: var(--font-display);
+        font-size: 40px;
+        font-weight: 800;
+        color: var(--ink);
+        margin: 0;
+      }
+
+      #mspf-call-bar {
+        width: 240px;
+        height: 16px;
+        border-radius: 8px;
+        background: var(--surface-soft);
+      }
+
+      #mspf-call-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      #mspf-call-btn {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 12px 28px rgba(26, 53, 52, 0.28);
+      }
+
+      #mspf-call-label {
+        font-family: var(--font-display);
+        font-size: 30px;
+        font-style: italic;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      /* State 2: Search + Dropdown + Grid */
+      #mspf-search-view {
+        position: absolute;
+        inset: 0;
+        padding: 58px 34px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        opacity: 0;
+      }
+
+      #mspf-search-pill {
+        height: 76px;
+        border-radius: 999px;
+        background: var(--surface-soft);
+        padding: 0 26px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      #mspf-typed {
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      #mspf-caret {
+        width: 3px;
+        height: 32px;
+        background: var(--ink);
+        display: inline-block;
+      }
+
+      #mspf-dropdown {
+        border: 3px solid var(--ink);
+        border-radius: 22px;
+        padding: 16px 20px;
+        background: var(--device-bg);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        opacity: 0;
+      }
+
+      #mspf-dd-handle {
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 0;
+      }
+
+      #mspf-dd-sub {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-style: italic;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      #mspf-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        flex: 1;
+      }
+
+      .mspf-post {
+        border-radius: 12px;
+        background: var(--surface-soft);
+        border: 1.5px solid rgba(25, 23, 24, 0.08);
+        opacity: 0;
+      }
+
+      #mspf-ring {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: 3px solid var(--accent);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      #mspf-cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 54px;
+        height: 54px;
+        pointer-events: none;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+      }
+    </style>
+
+    <div id="mspf-stage">
+      <div id="mspf-phone">
+        <!-- State 1: Call UI -->
+        <div id="mspf-call-view">
+          <div id="mspf-call-top">
+            <div class="mspf-avatar" data-layout-ignore>
+              <svg width="64" height="64" viewBox="0 0 64 64">
+                <circle cx="32" cy="24" r="13" fill="var(--accent)" />
+                <path d="M 10 54 C 10 40 54 40 54 54" fill="var(--accent)" />
+              </svg>
+            </div>
+            <p id="mspf-call-name" data-var-text="contactName">Dr. Referência</p>
+            <div id="mspf-call-bar" data-layout-ignore></div>
+          </div>
+
+          <div id="mspf-call-bottom">
+            <div id="mspf-call-btn">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="#ffffff" data-layout-ignore>
+                <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
+              </svg>
+            </div>
+            <p id="mspf-call-label" data-var-text="actionLabel">ligar</p>
+          </div>
+        </div>
+
+        <!-- State 2 & 3: Search + Dropdown + 3x3 Feed Grid -->
+        <div id="mspf-search-view">
+          <div id="mspf-search-pill">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" data-layout-ignore>
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.5" y1="16.5" x2="21" y2="21" />
+            </svg>
+            <span id="mspf-typed"></span>
+            <span id="mspf-caret" data-layout-ignore></span>
+          </div>
+
+          <div id="mspf-dropdown">
+            <div class="mspf-avatar" style="width:68px;height:68px;" data-layout-ignore>
+              <svg width="40" height="40" viewBox="0 0 64 64">
+                <circle cx="32" cy="24" r="13" fill="var(--accent)" />
+                <path d="M 10 54 C 10 40 54 40 54 54" fill="var(--accent)" />
+              </svg>
+            </div>
+            <div>
+              <p id="mspf-dd-handle" data-var-text="handleText">@dr.referencia</p>
+              <p id="mspf-dd-sub" data-var-text="statusText">perfil verificado</p>
+            </div>
+          </div>
+
+          <div id="mspf-grid" data-layout-ignore>
+            <div class="mspf-post"></div>
+            <div class="mspf-post"></div>
+            <div class="mspf-post"></div>
+            <div class="mspf-post"></div>
+            <div class="mspf-post"></div>
+            <div class="mspf-post"></div>
+            <div class="mspf-post"></div>
+            <div class="mspf-post"></div>
+            <div class="mspf-post"></div>
+          </div>
+        </div>
+
+        <div id="mspf-ring" data-layout-ignore></div>
+        <svg id="mspf-cursor" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+          <path d="M 5 3 L 5 25 L 11 19.5 L 15.5 28.5 L 19.5 26.5 L 15 17.5 L 23.5 17.5 Z" fill="#ffffff" stroke="#191718" stroke-width="2.2" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="mobile-search-profile-flow"]');
+        const phone = root.querySelector("#mspf-phone");
+        const callView = root.querySelector("#mspf-call-view");
+        const callBtn = root.querySelector("#mspf-call-btn");
+        const searchView = root.querySelector("#mspf-search-view");
+        const typedEl = root.querySelector("#mspf-typed");
+        const caret = root.querySelector("#mspf-caret");
+        const dropdown = root.querySelector("#mspf-dropdown");
+        const posts = Array.from(root.querySelectorAll(".mspf-post"));
+        const ring = root.querySelector("#mspf-ring");
+        const cursor = root.querySelector("#mspf-cursor");
+
+        const vars =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables() || {}
+            : {};
+
+        const queryStr = String(vars.searchQuery || "@dr.referencia");
+        const typeState = { chars: 0 };
+
+        function syncTyped() {
+          const n = Math.round(typeState.chars);
+          typedEl.textContent = queryStr.slice(0, n);
+        }
+
+        const tl = gsap.timeline({ paused: true });
+
+        // 1. Phone slides up cleanly
+        tl.fromTo(phone, { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0);
+
+        // 2. Cursor enters & clicks Call button
+        tl.fromTo(
+          cursor,
+          { x: 480, y: 740, opacity: 0 },
+          { x: 235, y: 580, opacity: 1, duration: 0.48, ease: "power3.out" },
+          0.35,
+        );
+        tl.to(cursor, { scale: 0.84, duration: 0.08, ease: "power2.in" }, 0.92);
+        tl.to(callBtn, { scale: 0.88, duration: 0.08, ease: "power2.in" }, 0.92);
+        tl.to(cursor, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 1.0);
+        tl.to(callBtn, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 1.0);
+        tl.fromTo(
+          ring,
+          { x: 203, y: 548, scale: 0.35, opacity: 0.85 },
+          { x: 203, y: 548, scale: 2.1, opacity: 0, duration: 0.4, ease: "power2.out", immediateRender: false },
+          0.95,
+        );
+
+        // 3. Morph Call View -> Search View
+        tl.to(callView, { y: -60, opacity: 0, duration: 0.28, ease: "power2.in" }, 1.25);
+        tl.fromTo(searchView, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 1.42);
+        tl.to(cursor, { x: 340, y: 88, duration: 0.42, ease: "power2.inOut" }, 1.42);
+
+        // 4. Deterministic character-by-character typing
+        tl.fromTo(
+          typeState,
+          { chars: 0 },
+          { chars: queryStr.length, duration: 0.95, ease: "none", onUpdate: syncTyped },
+          1.72,
+        );
+        // Blink caret deterministically during typing & hold
+        for (let b = 0; b < 6; b++) {
+          tl.set(caret, { opacity: b % 2 === 0 ? 1 : 0.15 }, 1.7 + b * 0.25);
+        }
+
+        // 5. Autocomplete dropdown appears + cursor selects it
+        tl.fromTo(dropdown, { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 2.72);
+        tl.to(cursor, { x: 255, y: 208, duration: 0.36, ease: "power2.inOut" }, 2.95);
+        tl.to(cursor, { scale: 0.85, duration: 0.08, ease: "power2.in" }, 3.36);
+        tl.to(dropdown, { scale: 0.97, duration: 0.08, ease: "power2.in" }, 3.36);
+        tl.to([cursor, dropdown], { scale: 1, duration: 0.15, ease: "back.out(2)" }, 3.44);
+        tl.fromTo(
+          ring,
+          { x: 223, y: 176, scale: 0.35, opacity: 0.85 },
+          { x: 223, y: 176, scale: 1.9, opacity: 0, duration: 0.4, ease: "power2.out", immediateRender: false },
+          3.38,
+        );
+
+        // 6. Staggered 3x3 feed skeleton populate
+        tl.fromTo(
+          posts,
+          { scale: 0.84, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.36, stagger: 0.055, ease: "back.out(1.4)" },
+          3.48,
+        );
+
+        // 7. Clean exit
+        tl.to(phone, { opacity: 0, duration: 0.28, ease: "power2.in" }, 4.5);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["mobile-search-profile-flow"] = tl;
+      })();
+    </script>
+  </div>
+</template>

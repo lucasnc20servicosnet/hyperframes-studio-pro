@@ -1,0 +1,85 @@
+{
+  "id": "editorial-viewfinder-hud",
+  "name": "Editorial Viewfinder HUD",
+  "description": "Moldura viewfinder editorial minimalista com cantoneiras L finas, indicador REC pulsante e timecode tabular HH:MM:SS:FF sincronizado à timeline.",
+  "category": "composicao-digital",
+  "tags": [
+    "viewfinder",
+    "hud",
+    "timecode",
+    "brackets",
+    "rec",
+    "overlay",
+    "minimal"
+  ],
+  "source": "categories/composicao-digital/editorial-viewfinder-hud/src/editorial-viewfinder-hud.html",
+  "sourceHash": "0415cc2f81efce01e30d35887640a60683386d34d1a2399ded435fbc37af33d4",
+  "parameters": [
+    {
+      "name": "--hud-ink",
+      "type": "color",
+      "default": "#475554",
+      "description": "Cor do texto REC e do timecode tabular"
+    },
+    {
+      "name": "--hud-bracket",
+      "type": "color",
+      "default": "rgba(71, 85, 84, 0.55)",
+      "description": "Cor das cantoneiras L nos quatro cantos"
+    },
+    {
+      "name": "--rec-dot-color",
+      "type": "color",
+      "default": "#1a3534",
+      "description": "Cor do ponto pulsante indicador de gravação"
+    },
+    {
+      "name": "--hud-font-size",
+      "type": "string",
+      "default": "28px",
+      "description": "Tamanho tipográfico do HUD (piso 28px; reduzível para uso discreto)"
+    },
+    {
+      "name": "recLabel",
+      "type": "data-var-text",
+      "default": "REC",
+      "description": "Rótulo superior esquerdo"
+    },
+    {
+      "name": "startOffsetSeconds",
+      "type": "number",
+      "default": 10,
+      "description": "Offset inicial do contador de timecode em segundos"
+    },
+    {
+      "name": "fps",
+      "type": "number",
+      "default": 30,
+      "description": "Base de quadros para o campo FF do timecode"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    }
+  ],
+  "implementation": "categories/composicao-digital/editorial-viewfinder-hud/README.md",
+  "example": "categories/composicao-digital/editorial-viewfinder-hud/example.html",
+  "demo": {
+    "path": "categories/composicao-digital/editorial-viewfinder-hud/demo/preview.png",
+    "captureAt": 1.5
+  },
+  "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, 00:07.77–00:14.35 e 00:19.85–00:30.56).",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+  "knownLimitations": [
+    "Padrão calibrado para fundo claro (#f6f7f6); para fundos escuros, sobrescrever --hud-ink e --hud-bracket."
+  ],
+  "version": "0.2.1",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-08T19:00:11.750Z"
+}

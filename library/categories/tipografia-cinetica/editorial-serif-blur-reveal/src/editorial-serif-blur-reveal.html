@@ -1,0 +1,282 @@
+<template id="editorial-serif-blur-reveal-template">
+  <div
+    id="root"
+    data-composition-id="editorial-serif-blur-reveal"
+    data-duration="3.6"
+    data-composition-variables='[
+      {"id":"headlineLead","type":"string","label":"Texto principal (romano)","default":"Uma parte de"},
+      {"id":"headlineAccent","type":"string","label":"Destaque itálico","default":"você"},
+      {"id":"subline","type":"string","label":"Linha de apoio","default":"torceu para ser verdade."},
+      {"id":"align","type":"enum","label":"Alinhamento","default":"left","options":[{"value":"left","label":"Esquerda"},{"value":"center","label":"Centro"}]},
+      {"id":"blurPeak","type":"number","label":"Blur vertical inicial (px)","default":18,"min":0,"max":36,"step":2}
+    ]'
+  >
+    <style>
+      #root {
+        --bg: transparent;
+        --ink: #191718;
+        --accent: #1a3534;
+        --muted: #4a5756;
+        --bokeh-tint: rgba(215, 228, 227, 0.42);
+        --font-display: "Playfair Display", "EB Garamond", Georgia, serif;
+        --headline-size: 96px;
+        --subline-size: 46px;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-display);
+      }
+
+      #esbr-filter-defs {
+        position: absolute;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+      }
+
+      #esbr-stage {
+        position: absolute;
+        left: 10%;
+        top: 10%;
+        width: 80%;
+        height: 80%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 28px;
+      }
+
+      #esbr-stage.is-center {
+        align-items: center;
+        text-align: center;
+      }
+
+      #esbr-headline {
+        margin: 0;
+        max-width: 960px;
+        font-family: var(--font-display);
+        font-size: var(--headline-size);
+        font-weight: 800;
+        line-height: 1.06;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.24em;
+      }
+
+      #esbr-stage.is-center #esbr-headline {
+        justify-content: center;
+      }
+
+      #esbr-subline {
+        margin: 0;
+        max-width: 820px;
+        font-family: var(--font-display);
+        font-size: var(--subline-size);
+        font-weight: 500;
+        font-style: italic;
+        line-height: 1.25;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.24em;
+      }
+
+      #esbr-stage.is-center #esbr-subline {
+        justify-content: center;
+      }
+
+      .esbr-word-mask {
+        display: inline-block;
+        overflow: hidden;
+        padding: 0.14em 0.06em;
+        margin: -0.14em -0.06em;
+        vertical-align: bottom;
+      }
+
+      .esbr-word-span {
+        display: inline-block;
+        will-change: transform, opacity;
+      }
+
+      .esbr-word-span.is-accent {
+        color: var(--accent);
+        font-style: italic;
+        font-weight: 800;
+      }
+
+      .esbr-word-span.is-sub-strong {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      #esbr-fg-orb {
+        position: absolute;
+        left: 140px;
+        top: 320px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--bokeh-tint) 0%, transparent 72%);
+        pointer-events: none;
+        mix-blend-mode: screen;
+      }
+    </style>
+
+    <svg id="esbr-filter-defs" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+      <defs id="esbr-defs"></defs>
+    </svg>
+
+    <div id="esbr-stage">
+      <h1 id="esbr-headline" data-var-text="headlineLead">Uma parte de</h1>
+      <p id="esbr-subline" data-var-text="subline">torceu para ser verdade.</p>
+    </div>
+
+    <div id="esbr-fg-orb" data-layout-ignore></div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const NS = "http://www.w3.org/2000/svg";
+        const root = document.querySelector('[data-composition-id="editorial-serif-blur-reveal"]');
+        const stage = root.querySelector("#esbr-stage");
+        const defs = root.querySelector("#esbr-defs");
+        const headEl = root.querySelector("#esbr-headline");
+        const subEl = root.querySelector("#esbr-subline");
+        const fgOrb = root.querySelector("#esbr-fg-orb");
+
+        const vars =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables() || {}
+            : {};
+
+        const leadStr = String(vars.headlineLead || headEl.textContent || "Uma parte de").trim();
+        const accentStr = String(vars.headlineAccent || "você").trim();
+        const subStr = String(vars.subline || subEl.textContent || "torceu para ser verdade.").trim();
+        const align = vars.align === "center" ? "center" : "left";
+        const blurPeak = Number.isFinite(Number(vars.blurPeak))
+          ? Math.min(36, Math.max(0, Number(vars.blurPeak)))
+          : 18;
+
+        if (align === "center") stage.classList.add("is-center");
+
+        const uidPrefix = `esbr-${leadStr.length}-${accentStr.length}-${subStr.length}`;
+        let filterIdx = 0;
+
+        function createMaskedWord(text, extraClass) {
+          const idx = filterIdx++;
+          const fid = `${uidPrefix}-blur-${idx}`;
+          const filter = document.createElementNS(NS, "filter");
+          filter.setAttribute("id", fid);
+          filter.setAttribute("x", "-15%");
+          filter.setAttribute("y", "-45%");
+          filter.setAttribute("width", "130%");
+          filter.setAttribute("height", "190%");
+          const blurNode = document.createElementNS(NS, "feGaussianBlur");
+          blurNode.setAttribute("in", "SourceGraphic");
+          blurNode.setAttribute("stdDeviation", "0 0");
+          filter.appendChild(blurNode);
+          defs.appendChild(filter);
+
+          const mask = document.createElement("span");
+          mask.className = "esbr-word-mask";
+          mask.setAttribute("data-layout-allow-overflow", "");
+
+          const span = document.createElement("span");
+          span.className = "esbr-word-span" + (extraClass ? " " + extraClass : "");
+          span.textContent = text;
+          span.style.filter = `url(#${fid})`;
+          mask.appendChild(span);
+
+          return { mask, span, blurNode };
+        }
+
+        headEl.textContent = "";
+        const headWords = [];
+        for (const w of leadStr.split(/\s+/).filter(Boolean)) {
+          const item = createMaskedWord(w, "");
+          headEl.appendChild(item.mask);
+          headWords.push(item);
+        }
+        for (const w of accentStr.split(/\s+/).filter(Boolean)) {
+          const item = createMaskedWord(w, "is-accent");
+          headEl.appendChild(item.mask);
+          headWords.push(item);
+        }
+
+        subEl.textContent = "";
+        const subTokens = subStr.split(/\s+/).filter(Boolean);
+        const subWords = subTokens.map((w, i) => {
+          const item = createMaskedWord(w, i === subTokens.length - 1 ? "is-sub-strong" : "");
+          subEl.appendChild(item.mask);
+          return item;
+        });
+
+        const tl = gsap.timeline({ paused: true });
+
+        headWords.forEach((item, i) => {
+          const at = 0.06 + i * 0.085;
+          const blurState = { y: blurPeak };
+          tl.fromTo(
+            item.span,
+            { yPercent: 118, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.36, ease: "power3.out" },
+            at,
+          );
+          tl.fromTo(
+            blurState,
+            { y: blurPeak },
+            {
+              y: 0,
+              duration: 0.34,
+              ease: "power2.out",
+              onUpdate: () => item.blurNode.setAttribute("stdDeviation", `0 ${blurState.y.toFixed(2)}`),
+            },
+            at,
+          );
+        });
+
+        subWords.forEach((item, i) => {
+          const at = 1.05 + i * 0.095;
+          const subBlur = Math.round(blurPeak * 0.65);
+          const blurState = { y: subBlur };
+          tl.fromTo(
+            item.span,
+            { yPercent: 110, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.34, ease: "power3.out" },
+            at,
+          );
+          tl.fromTo(
+            blurState,
+            { y: subBlur },
+            {
+              y: 0,
+              duration: 0.32,
+              ease: "power2.out",
+              onUpdate: () => item.blurNode.setAttribute("stdDeviation", `0 ${blurState.y.toFixed(2)}`),
+            },
+            at,
+          );
+        });
+
+        // Subtle foreground depth bokeh drifting over ink
+        tl.fromTo(
+          fgOrb,
+          { x: -120, y: 20, opacity: 0 },
+          { x: 420, y: -35, opacity: 0.72, duration: 2.2, ease: "sine.inOut" },
+          0.6,
+        );
+        tl.to(fgOrb, { opacity: 0, duration: 0.5, ease: "power2.in" }, 2.9);
+
+        // Clean hold + fast directional exit
+        tl.to([headEl, subEl], { opacity: 0, y: -18, duration: 0.24, ease: "power2.in" }, 3.3);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["editorial-serif-blur-reveal"] = tl;
+      })();
+    </script>
+  </div>
+</template>

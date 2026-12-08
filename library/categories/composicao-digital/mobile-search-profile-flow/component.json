@@ -1,0 +1,96 @@
+{
+  "id": "mobile-search-profile-flow",
+  "name": "Mobile Search-to-Profile Sequence",
+  "description": "Sequência narrativa UI mobile de três estados determinísticos: botão de ação clicado, barra de busca com digitação caractere a caractere, seleção em dropdown e grade 3x3 animada.",
+  "category": "composicao-digital",
+  "tags": [
+    "mobile-ui",
+    "search-typing",
+    "cursor-interaction",
+    "profile-grid",
+    "ui-sequence",
+    "three-state"
+  ],
+  "source": "categories/composicao-digital/mobile-search-profile-flow/src/mobile-search-profile-flow.html",
+  "sourceHash": "7cd32aaa90a8e50907d4f699a89b558127f019ba52c21fb417de2b9f6a3c4262",
+  "parameters": [
+    {
+      "name": "--bg",
+      "type": "color",
+      "default": "transparent",
+      "description": "Fundo da composição"
+    },
+    {
+      "name": "--device-bg",
+      "type": "color",
+      "default": "#ffffff",
+      "description": "Superfície interna da tela mobile"
+    },
+    {
+      "name": "--ink",
+      "type": "color",
+      "default": "#191718",
+      "description": "Cor da moldura, textos principais e contorno do cursor"
+    },
+    {
+      "name": "--accent",
+      "type": "color",
+      "default": "#1a3534",
+      "description": "Cor do botão de ação, avatar e anel de clique"
+    },
+    {
+      "name": "contactName",
+      "type": "data-var-text",
+      "default": "Dr. Referência",
+      "description": "Nome exibido na tela de chamada/ação inicial"
+    },
+    {
+      "name": "actionLabel",
+      "type": "data-var-text",
+      "default": "ligar",
+      "description": "Rótulo abaixo do botão circular"
+    },
+    {
+      "name": "searchQuery",
+      "type": "string",
+      "default": "@dr.referencia",
+      "description": "Texto digitado caractere por caractere na barra de busca"
+    },
+    {
+      "name": "handleText",
+      "type": "data-var-text",
+      "default": "@dr.referencia",
+      "description": "Arroba do cartão de resultado"
+    },
+    {
+      "name": "statusText",
+      "type": "data-var-text",
+      "default": "perfil verificado",
+      "description": "Linha secundária do resultado de perfil"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    }
+  ],
+  "implementation": "categories/composicao-digital/mobile-search-profile-flow/README.md",
+  "example": "categories/composicao-digital/mobile-search-profile-flow/example.html",
+  "demo": {
+    "path": "categories/composicao-digital/mobile-search-profile-flow/demo/preview.png",
+    "captureAt": 3.65
+  },
+  "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, fluxo telefone-busca-perfil em 00:19.85–00:26.80).",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+  "knownLimitations": [
+    "Sequência de 4.8s calibrada para 3 estados sequenciais; textos de busca acima de 20 caracteres podem exceder a pílula."
+  ],
+  "version": "0.2.2",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-08T19:01:16.569Z"
+}

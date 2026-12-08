@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Exemplo — Editorial Dot-Matrix &amp; Bokeh Backdrop</title>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <style>
+      html, body, #root { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #f8f7f8; }
+      .scene { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="example-editorial-dot-bokeh-backdrop" data-width="1920" data-height="1080" data-start="0" data-duration="4.0">
+      <div
+        id="comp-host"
+        class="clip scene"
+        data-track-kind="graphics"
+        data-composition-id="editorial-dot-bokeh-backdrop"
+        data-composition-src="compositions/editorial-dot-bokeh-backdrop.html"
+        data-start="0"
+        data-duration="4.0"
+      ></div>
+      <script>
+        window.__timelines = window.__timelines || {};
+        window.__timelines["example-editorial-dot-bokeh-backdrop"] = gsap.timeline({ paused: true });
+      </script>
+    </div>
+  </body>
+</html>

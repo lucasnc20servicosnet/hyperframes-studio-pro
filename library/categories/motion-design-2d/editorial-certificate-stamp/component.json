@@ -1,0 +1,102 @@
+{
+  "id": "editorial-certificate-stamp",
+  "name": "Editorial Certificate Stamp & CTA",
+  "description": "Cartão documental inclinado com entrada com blur direcional, assinatura vetorial por stroke-dashoffset, carimbo circular com overshoot e botão tracejado acionado por cursor.",
+  "category": "motion-design-2d",
+  "tags": [
+    "certificate",
+    "stamp-slam",
+    "signature-draw",
+    "cursor-click",
+    "document-card",
+    "stroke-dashoffset"
+  ],
+  "source": "categories/motion-design-2d/editorial-certificate-stamp/src/editorial-certificate-stamp.html",
+  "sourceHash": "98f00e8835ecf7fac2af45d229f1849bac10f704ee3716f21ccc961f5a75540c",
+  "parameters": [
+    {
+      "name": "--bg",
+      "type": "color",
+      "default": "transparent",
+      "description": "Fundo da composição"
+    },
+    {
+      "name": "--card-bg",
+      "type": "color",
+      "default": "#ffffff",
+      "description": "Superfície do cartão e do carimbo"
+    },
+    {
+      "name": "--ink",
+      "type": "color",
+      "default": "#191718",
+      "description": "Cor de bordas, título, assinatura e cursor"
+    },
+    {
+      "name": "--accent",
+      "type": "color",
+      "default": "#1a3534",
+      "description": "Cor do subtítulo, selo circular e anel de clique"
+    },
+    {
+      "name": "kicker",
+      "type": "data-var-text",
+      "default": "certificado",
+      "description": "Rótulo superior monoespaçado"
+    },
+    {
+      "name": "docTitle",
+      "type": "data-var-text",
+      "default": "Registro Oficial",
+      "description": "Título principal do documento"
+    },
+    {
+      "name": "docSubtitle",
+      "type": "data-var-text",
+      "default": "protocolo validado",
+      "description": "Subtítulo itálico"
+    },
+    {
+      "name": "signLabel",
+      "type": "data-var-text",
+      "default": "assinatura",
+      "description": "Legenda abaixo da assinatura vetorial"
+    },
+    {
+      "name": "stampText",
+      "type": "data-var-text",
+      "default": "aprovada",
+      "description": "Texto dentro do carimbo circular"
+    },
+    {
+      "name": "ctaText",
+      "type": "data-var-text",
+      "default": "Publicar",
+      "description": "Rótulo do botão tracejado acionado por cursor"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    }
+  ],
+  "implementation": "categories/motion-design-2d/editorial-certificate-stamp/README.md",
+  "example": "categories/motion-design-2d/editorial-certificate-stamp/example.html",
+  "demo": {
+    "path": "categories/motion-design-2d/editorial-certificate-stamp/demo/preview.png",
+    "captureAt": 2.72
+  },
+  "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, certificado e carimbo em 00:11.48–00:14.35).",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+  "knownLimitations": [
+    "Duração fixa padrão de 3.6s sincronizada entre entrada do cartão, desenho da assinatura, carimbo e clique final."
+  ],
+  "version": "0.2.2",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-08T19:00:51.410Z"
+}

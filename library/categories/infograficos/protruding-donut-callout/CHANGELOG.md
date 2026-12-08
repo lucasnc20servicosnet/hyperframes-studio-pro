@@ -1,0 +1,13 @@
+# Changelog — protruding-donut-callout
+
+## [0.1.0] - 2026-12-08
+- Estrutura inicial criada em estado `experimental`.
+
+## [0.2.0] - 2026-12-08
+- Estado: `validado` — Validado via harness isolado HyperFrames (lint + check + snapshot) após engenharia reversa da referência Instagram DfhqrG1sd4M.
+
+## [0.2.1] - 2026-12-08
+- Estado: `validado` — Ajuste de largura responsiva min(960px, 92%) para suportar montagens split-column.
+
+## [0.2.2] - 2026-12-08
+- Estado: `validado` — Remoção de data-width/data-height fixos do template raiz para herdar dimensões do contêiner hospedeiro

@@ -1,0 +1,90 @@
+{
+  "id": "thermal-drop-frost-gauge",
+  "name": "Thermal Drop & Frost Gauge",
+  "description": "Termômetro vetorial animado com queda contínua de coluna, transição cromática quente-para-frio, desenho progressivo de teia SVG e flocos cristalinos determinísticos.",
+  "category": "infograficos",
+  "tags": [
+    "thermometer",
+    "thermal-shift",
+    "frost",
+    "cobweb-svg",
+    "snowflakes",
+    "gauge"
+  ],
+  "source": "categories/infograficos/thermal-drop-frost-gauge/src/thermal-drop-frost-gauge.html",
+  "sourceHash": "fa3f0a02a11a431f20b9e0a86df9f77a00b4453a7e12c7a28ebb5a8dc015683d",
+  "parameters": [
+    {
+      "name": "--bg",
+      "type": "color",
+      "default": "transparent",
+      "description": "Fundo da composição"
+    },
+    {
+      "name": "--hot-color",
+      "type": "color",
+      "default": "#1a3534",
+      "description": "Cor inicial do mercúrio antes da queda térmica"
+    },
+    {
+      "name": "--cold-color",
+      "type": "color",
+      "default": "#6b7b7c",
+      "description": "Cor final fria do termômetro após o esfriamento"
+    },
+    {
+      "name": "--ink",
+      "type": "color",
+      "default": "#191718",
+      "description": "Cor das bordas e rótulos do termômetro"
+    },
+    {
+      "name": "topLabel",
+      "type": "data-var-text",
+      "default": "quente",
+      "description": "Rótulo superior do medidor"
+    },
+    {
+      "name": "bottomLabel",
+      "type": "data-var-text",
+      "default": "fria",
+      "description": "Rótulo inferior do medidor"
+    },
+    {
+      "name": "statusBadge",
+      "type": "data-var-text",
+      "default": "sem atividade",
+      "description": "Subtítulo dentro do cartão afetado"
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "default": 7711,
+      "description": "Semente determinística dos flocos de gelo vetoriais"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    }
+  ],
+  "implementation": "categories/infograficos/thermal-drop-frost-gauge/README.md",
+  "example": "categories/infograficos/thermal-drop-frost-gauge/example.html",
+  "demo": {
+    "path": "categories/infograficos/thermal-drop-frost-gauge/demo/preview.png",
+    "captureAt": 2.65
+  },
+  "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, termômetro quente→fria com teia e gelo em 00:26.50–00:30.56).",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+  "knownLimitations": [
+    "Flocos geométricos SVG e teia ficam confinados dentro do cartão lateral (#tdfg-card)."
+  ],
+  "version": "0.2.2",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-08T19:01:29.293Z"
+}

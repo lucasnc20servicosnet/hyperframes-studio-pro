@@ -1,0 +1,109 @@
+{
+  "id": "editorial-serif-blur-reveal",
+  "name": "Editorial Serif Directional Blur Reveal",
+  "description": "Manchete tipográfica mista (serifa bold + itálico de destaque + sublinha) com revelação por palavra mascarada e motion blur direcional vertical via SVG feGaussianBlur.",
+  "category": "tipografia-cinetica",
+  "tags": [
+    "serif",
+    "editorial-type",
+    "directional-blur",
+    "svg-filter",
+    "word-mask",
+    "italic-accent"
+  ],
+  "source": "categories/tipografia-cinetica/editorial-serif-blur-reveal/src/editorial-serif-blur-reveal.html",
+  "sourceHash": "c39ed64d02c6b92c174aaa8caf93b997b2dcfdd6ec6be21297267f6cd6c2925f",
+  "parameters": [
+    {
+      "name": "--bg",
+      "type": "color",
+      "default": "transparent",
+      "description": "Fundo da composição"
+    },
+    {
+      "name": "--ink",
+      "type": "color",
+      "default": "#191718",
+      "description": "Cor da parte romana da manchete"
+    },
+    {
+      "name": "--accent",
+      "type": "color",
+      "default": "#1a3534",
+      "description": "Cor do destaque itálico da manchete"
+    },
+    {
+      "name": "--muted",
+      "type": "color",
+      "default": "#4a5756",
+      "description": "Cor da linha de apoio itálica"
+    },
+    {
+      "name": "--headline-size",
+      "type": "string",
+      "default": "96px",
+      "description": "Tamanho da manchete principal"
+    },
+    {
+      "name": "--subline-size",
+      "type": "string",
+      "default": "46px",
+      "description": "Tamanho da sublinha"
+    },
+    {
+      "name": "headlineLead",
+      "type": "data-var-text",
+      "default": "Uma parte de",
+      "description": "Trecho inicial em serifa bold romana"
+    },
+    {
+      "name": "headlineAccent",
+      "type": "string",
+      "default": "você",
+      "description": "Trecho final em serifa itálica destacada"
+    },
+    {
+      "name": "subline",
+      "type": "data-var-text",
+      "default": "torceu para ser verdade.",
+      "description": "Linha secundária com entrada mascarada atrasada"
+    },
+    {
+      "name": "align",
+      "type": "enum",
+      "default": "left",
+      "description": "Alinhamento horizontal (left ou center)"
+    },
+    {
+      "name": "blurPeak",
+      "type": "number",
+      "default": 18,
+      "description": "Intensidade máxima de desfoque vertical SVG na entrada (px)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    }
+  ],
+  "implementation": "categories/tipografia-cinetica/editorial-serif-blur-reveal/README.md",
+  "example": "categories/tipografia-cinetica/editorial-serif-blur-reveal/example.html",
+  "demo": {
+    "path": "categories/tipografia-cinetica/editorial-serif-blur-reveal/demo/preview.png",
+    "captureAt": 1.8
+  },
+  "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, títulos editoriais em 00:07.8, 00:11.5, 00:19.9 e 00:25.5).",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+  "knownLimitations": [
+    "Usa Playfair Display / EB Garamond embarcadas; fontes alternativas exigem @font-face em assets/fonts/.",
+    "Duração padrão de 3.6s; cada palavra cria um filtro SVG <feGaussianBlur> dedicado na inicialização."
+  ],
+  "version": "0.2.2",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-08T19:00:24.590Z"
+}

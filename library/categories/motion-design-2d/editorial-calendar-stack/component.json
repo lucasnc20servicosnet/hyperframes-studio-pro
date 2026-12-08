@@ -1,0 +1,96 @@
+{
+  "id": "editorial-calendar-stack",
+  "name": "Editorial Stacked Calendar & Impact Badge",
+  "description": "Calendário editorial com transição por leque de folhas empilhadas, preenchimento sequencial em cascata da grade de dias, pílula inclinada com overshoot e burst determinístico de quadrados.",
+  "category": "motion-design-2d",
+  "tags": [
+    "calendar",
+    "stacked-cards",
+    "grid-stagger",
+    "badge-slam",
+    "particle-burst",
+    "editorial-prop"
+  ],
+  "source": "categories/motion-design-2d/editorial-calendar-stack/src/editorial-calendar-stack.html",
+  "sourceHash": "7befc32f9a16743063f07ded452a12094f030d81d3067c5a473d8ea2207a9981",
+  "parameters": [
+    {
+      "name": "--bg",
+      "type": "color",
+      "default": "transparent",
+      "description": "Fundo da composição"
+    },
+    {
+      "name": "--card-bg",
+      "type": "color",
+      "default": "#ffffff",
+      "description": "Superfície das folhas do calendário"
+    },
+    {
+      "name": "--ink",
+      "type": "color",
+      "default": "#191718",
+      "description": "Cor das bordas e títulos do calendário"
+    },
+    {
+      "name": "--accent",
+      "type": "color",
+      "default": "#1a3534",
+      "description": "Cor das células preenchidas, pílula e partículas"
+    },
+    {
+      "name": "headerTitle",
+      "type": "data-var-text",
+      "default": "Agenda lotada",
+      "description": "Título acima do calendário"
+    },
+    {
+      "name": "monthLabel",
+      "type": "data-var-text",
+      "default": "dez",
+      "description": "Nome abreviado do mês"
+    },
+    {
+      "name": "yearLabel",
+      "type": "data-var-text",
+      "default": "2028",
+      "description": "Ano exibido à direita"
+    },
+    {
+      "name": "badgeText",
+      "type": "data-var-text",
+      "default": "até 2028",
+      "description": "Texto da pílula inclinada inferior"
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "default": 2028,
+      "description": "Semente determinística para o burst de quadrados"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    }
+  ],
+  "implementation": "categories/motion-design-2d/editorial-calendar-stack/README.md",
+  "example": "categories/motion-design-2d/editorial-calendar-stack/example.html",
+  "demo": {
+    "path": "categories/motion-design-2d/editorial-calendar-stack/demo/preview.png",
+    "captureAt": 2.25
+  },
+  "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, calendário empilhado em 00:02.50–00:05.27).",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+  "knownLimitations": [
+    "Grade fixa de 5 linhas por 7 colunas (35 células) para cobertura mensal completa."
+  ],
+  "version": "0.2.1",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-08T19:01:03.622Z"
+}

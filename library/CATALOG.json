@@ -1,9 +1,9 @@
 {
   "$schema": "https://hyperframes.local/schemas/creative-library-catalog.v1.json",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "HyperFrames Studio Pro — Biblioteca Criativa Privada",
   "repository": "lucasnc20servicosnet/hyperframes-studio-pro",
-  "updatedAt": "2026-12-08T18:13:08.529Z",
+  "updatedAt": "2026-12-08T19:01:43.235Z",
   "policy": {
     "clientIsolation": true,
     "allowConfidentialMedia": false,
@@ -675,6 +675,874 @@
       ],
       "version": "0.1.0",
       "validationStatus": "experimental"
+    },
+    {
+      "id": "editorial-dot-bokeh-backdrop",
+      "name": "Editorial Dot-Matrix & Bokeh Backdrop",
+      "description": "Fundo editorial em Canvas 2D com papel radial, grade micro dot-matrix, círculos bokeh multi-profundidade determinísticos via mulberry32 e partículas 4-pontas opcionais.",
+      "category": "efeitos-visuais",
+      "tags": [
+        "backdrop",
+        "bokeh",
+        "dot-matrix",
+        "editorial",
+        "sparkles",
+        "seeded",
+        "canvas"
+      ],
+      "source": "categories/efeitos-visuais/editorial-dot-bokeh-backdrop/src/editorial-dot-bokeh-backdrop.html",
+      "sourceHash": "307d4690ad656f1ac05d0242c8b66a36817508c00cffd63d3bc41c0feb865bc6",
+      "parameters": [
+        {
+          "name": "--bg-center",
+          "type": "color",
+          "default": "#faf9fa",
+          "description": "Cor central do gradiente radial do papel editorial"
+        },
+        {
+          "name": "--bg-edge",
+          "type": "color",
+          "default": "#e9ecec",
+          "description": "Cor periférica da vinheta suave do fundo"
+        },
+        {
+          "name": "--dot-color",
+          "type": "color",
+          "default": "rgba(26, 53, 52, 0.14)",
+          "description": "Cor dos pontos da malha micro dot-matrix"
+        },
+        {
+          "name": "--bokeh-color",
+          "type": "color",
+          "default": "#1a3534",
+          "description": "Cor base dos orbes bokeh em profundidade"
+        },
+        {
+          "name": "--sparkle-color",
+          "type": "color",
+          "default": "#1a3534",
+          "description": "Cor das partículas estrela 4-pontas"
+        },
+        {
+          "name": "--drift-speed",
+          "type": "number",
+          "default": 1,
+          "description": "Multiplicador da velocidade de deriva senoidal"
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "default": 4207,
+          "description": "Semente determinística do PRNG mulberry32"
+        },
+        {
+          "name": "dotPitch",
+          "type": "number",
+          "default": 34,
+          "description": "Espaçamento em px da grade de pontos"
+        },
+        {
+          "name": "bokehCount",
+          "type": "number",
+          "default": 22,
+          "description": "Número de círculos bokeh multi-profundidade"
+        },
+        {
+          "name": "sparkleCount",
+          "type": "number",
+          "default": 8,
+          "description": "Quantidade de partículas 4-pontas"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        }
+      ],
+      "implementation": "categories/efeitos-visuais/editorial-dot-bokeh-backdrop/README.md",
+      "example": "categories/efeitos-visuais/editorial-dot-bokeh-backdrop/example.html",
+      "demo": {
+        "path": "categories/efeitos-visuais/editorial-dot-bokeh-backdrop/demo/preview.png",
+        "captureAt": 1.5
+      },
+      "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, cenas 00:00–00:05, 00:07–00:14 e 00:19–00:30).",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+      "knownLimitations": [
+        "Canvas configurado para 1920x1080; valores acima de 48 orbes aumentam o custo de fill em CPU.",
+        "Em cenários sobrepostos, aplicar como camada inferior (z-index menor) no root."
+      ],
+      "version": "0.2.2",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T19:00:00.002Z"
+    },
+    {
+      "id": "editorial-viewfinder-hud",
+      "name": "Editorial Viewfinder HUD",
+      "description": "Moldura viewfinder editorial minimalista com cantoneiras L finas, indicador REC pulsante e timecode tabular HH:MM:SS:FF sincronizado à timeline.",
+      "category": "composicao-digital",
+      "tags": [
+        "viewfinder",
+        "hud",
+        "timecode",
+        "brackets",
+        "rec",
+        "overlay",
+        "minimal"
+      ],
+      "source": "categories/composicao-digital/editorial-viewfinder-hud/src/editorial-viewfinder-hud.html",
+      "sourceHash": "0415cc2f81efce01e30d35887640a60683386d34d1a2399ded435fbc37af33d4",
+      "parameters": [
+        {
+          "name": "--hud-ink",
+          "type": "color",
+          "default": "#475554",
+          "description": "Cor do texto REC e do timecode tabular"
+        },
+        {
+          "name": "--hud-bracket",
+          "type": "color",
+          "default": "rgba(71, 85, 84, 0.55)",
+          "description": "Cor das cantoneiras L nos quatro cantos"
+        },
+        {
+          "name": "--rec-dot-color",
+          "type": "color",
+          "default": "#1a3534",
+          "description": "Cor do ponto pulsante indicador de gravação"
+        },
+        {
+          "name": "--hud-font-size",
+          "type": "string",
+          "default": "28px",
+          "description": "Tamanho tipográfico do HUD (piso 28px; reduzível para uso discreto)"
+        },
+        {
+          "name": "recLabel",
+          "type": "data-var-text",
+          "default": "REC",
+          "description": "Rótulo superior esquerdo"
+        },
+        {
+          "name": "startOffsetSeconds",
+          "type": "number",
+          "default": 10,
+          "description": "Offset inicial do contador de timecode em segundos"
+        },
+        {
+          "name": "fps",
+          "type": "number",
+          "default": 30,
+          "description": "Base de quadros para o campo FF do timecode"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        }
+      ],
+      "implementation": "categories/composicao-digital/editorial-viewfinder-hud/README.md",
+      "example": "categories/composicao-digital/editorial-viewfinder-hud/example.html",
+      "demo": {
+        "path": "categories/composicao-digital/editorial-viewfinder-hud/demo/preview.png",
+        "captureAt": 1.5
+      },
+      "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, 00:07.77–00:14.35 e 00:19.85–00:30.56).",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+      "knownLimitations": [
+        "Padrão calibrado para fundo claro (#f6f7f6); para fundos escuros, sobrescrever --hud-ink e --hud-bracket."
+      ],
+      "version": "0.2.1",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T19:00:11.750Z"
+    },
+    {
+      "id": "editorial-serif-blur-reveal",
+      "name": "Editorial Serif Directional Blur Reveal",
+      "description": "Manchete tipográfica mista (serifa bold + itálico de destaque + sublinha) com revelação por palavra mascarada e motion blur direcional vertical via SVG feGaussianBlur.",
+      "category": "tipografia-cinetica",
+      "tags": [
+        "serif",
+        "editorial-type",
+        "directional-blur",
+        "svg-filter",
+        "word-mask",
+        "italic-accent"
+      ],
+      "source": "categories/tipografia-cinetica/editorial-serif-blur-reveal/src/editorial-serif-blur-reveal.html",
+      "sourceHash": "c39ed64d02c6b92c174aaa8caf93b997b2dcfdd6ec6be21297267f6cd6c2925f",
+      "parameters": [
+        {
+          "name": "--bg",
+          "type": "color",
+          "default": "transparent",
+          "description": "Fundo da composição"
+        },
+        {
+          "name": "--ink",
+          "type": "color",
+          "default": "#191718",
+          "description": "Cor da parte romana da manchete"
+        },
+        {
+          "name": "--accent",
+          "type": "color",
+          "default": "#1a3534",
+          "description": "Cor do destaque itálico da manchete"
+        },
+        {
+          "name": "--muted",
+          "type": "color",
+          "default": "#4a5756",
+          "description": "Cor da linha de apoio itálica"
+        },
+        {
+          "name": "--headline-size",
+          "type": "string",
+          "default": "96px",
+          "description": "Tamanho da manchete principal"
+        },
+        {
+          "name": "--subline-size",
+          "type": "string",
+          "default": "46px",
+          "description": "Tamanho da sublinha"
+        },
+        {
+          "name": "headlineLead",
+          "type": "data-var-text",
+          "default": "Uma parte de",
+          "description": "Trecho inicial em serifa bold romana"
+        },
+        {
+          "name": "headlineAccent",
+          "type": "string",
+          "default": "você",
+          "description": "Trecho final em serifa itálica destacada"
+        },
+        {
+          "name": "subline",
+          "type": "data-var-text",
+          "default": "torceu para ser verdade.",
+          "description": "Linha secundária com entrada mascarada atrasada"
+        },
+        {
+          "name": "align",
+          "type": "enum",
+          "default": "left",
+          "description": "Alinhamento horizontal (left ou center)"
+        },
+        {
+          "name": "blurPeak",
+          "type": "number",
+          "default": 18,
+          "description": "Intensidade máxima de desfoque vertical SVG na entrada (px)"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        }
+      ],
+      "implementation": "categories/tipografia-cinetica/editorial-serif-blur-reveal/README.md",
+      "example": "categories/tipografia-cinetica/editorial-serif-blur-reveal/example.html",
+      "demo": {
+        "path": "categories/tipografia-cinetica/editorial-serif-blur-reveal/demo/preview.png",
+        "captureAt": 1.8
+      },
+      "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, títulos editoriais em 00:07.8, 00:11.5, 00:19.9 e 00:25.5).",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+      "knownLimitations": [
+        "Usa Playfair Display / EB Garamond embarcadas; fontes alternativas exigem @font-face em assets/fonts/.",
+        "Duração padrão de 3.6s; cada palavra cria um filtro SVG <feGaussianBlur> dedicado na inicialização."
+      ],
+      "version": "0.2.2",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T19:00:24.590Z"
+    },
+    {
+      "id": "protruding-donut-callout",
+      "name": "Protruding Wedge Donut Callout",
+      "description": "Gráfico donut editorial em SVG com fatia principal em raio expandido e sombra projetada, contador circular interno, arco tracejado curvo com rótulo e partículas 4-pontas.",
+      "category": "infograficos",
+      "tags": [
+        "donut",
+        "protruding-slice",
+        "callout-line",
+        "editorial-data",
+        "sparkles",
+        "chart"
+      ],
+      "source": "categories/infograficos/protruding-donut-callout/src/protruding-donut-callout.html",
+      "sourceHash": "7a2a1f4aae47efe5969f778a6613d6c2aa53489f01792487ff2e98ed2a816cba",
+      "parameters": [
+        {
+          "name": "--bg",
+          "type": "color",
+          "default": "transparent",
+          "description": "Fundo da composição"
+        },
+        {
+          "name": "--ring-bg",
+          "type": "color",
+          "default": "#efedeb",
+          "description": "Preenchimento do anel base"
+        },
+        {
+          "name": "--ring-stroke",
+          "type": "color",
+          "default": "#191718",
+          "description": "Contorno do anel e do aro central"
+        },
+        {
+          "name": "--slice-color",
+          "type": "color",
+          "default": "#1a3534",
+          "description": "Cor da fatia saliente de raio expandido"
+        },
+        {
+          "name": "--accent",
+          "type": "color",
+          "default": "#1a3534",
+          "description": "Cor do rótulo do callout e partículas 4-pontas"
+        },
+        {
+          "name": "percentage",
+          "type": "number",
+          "default": 35,
+          "description": "Porcentagem alvo da fatia saliente (5–95)"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "default": "%",
+          "description": "Sufixo exibido no contador central"
+        },
+        {
+          "name": "calloutLabel",
+          "type": "data-var-text",
+          "default": "destaque",
+          "description": "Rótulo em serifa itálica conectado pela linha tracejada"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        }
+      ],
+      "implementation": "categories/infograficos/protruding-donut-callout/README.md",
+      "example": "categories/infograficos/protruding-donut-callout/example.html",
+      "demo": {
+        "path": "categories/infograficos/protruding-donut-callout/demo/preview.png",
+        "captureAt": 2.1
+      },
+      "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, gráfico 14%→35% em 00:07.8–00:11.45).",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+      "knownLimitations": [
+        "Linha tracejada e rótulo calibrados para fatia entre 15% e 50% a partir das 12h em sentido horário."
+      ],
+      "version": "0.2.2",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T19:00:37.390Z"
+    },
+    {
+      "id": "editorial-certificate-stamp",
+      "name": "Editorial Certificate Stamp & CTA",
+      "description": "Cartão documental inclinado com entrada com blur direcional, assinatura vetorial por stroke-dashoffset, carimbo circular com overshoot e botão tracejado acionado por cursor.",
+      "category": "motion-design-2d",
+      "tags": [
+        "certificate",
+        "stamp-slam",
+        "signature-draw",
+        "cursor-click",
+        "document-card",
+        "stroke-dashoffset"
+      ],
+      "source": "categories/motion-design-2d/editorial-certificate-stamp/src/editorial-certificate-stamp.html",
+      "sourceHash": "98f00e8835ecf7fac2af45d229f1849bac10f704ee3716f21ccc961f5a75540c",
+      "parameters": [
+        {
+          "name": "--bg",
+          "type": "color",
+          "default": "transparent",
+          "description": "Fundo da composição"
+        },
+        {
+          "name": "--card-bg",
+          "type": "color",
+          "default": "#ffffff",
+          "description": "Superfície do cartão e do carimbo"
+        },
+        {
+          "name": "--ink",
+          "type": "color",
+          "default": "#191718",
+          "description": "Cor de bordas, título, assinatura e cursor"
+        },
+        {
+          "name": "--accent",
+          "type": "color",
+          "default": "#1a3534",
+          "description": "Cor do subtítulo, selo circular e anel de clique"
+        },
+        {
+          "name": "kicker",
+          "type": "data-var-text",
+          "default": "certificado",
+          "description": "Rótulo superior monoespaçado"
+        },
+        {
+          "name": "docTitle",
+          "type": "data-var-text",
+          "default": "Registro Oficial",
+          "description": "Título principal do documento"
+        },
+        {
+          "name": "docSubtitle",
+          "type": "data-var-text",
+          "default": "protocolo validado",
+          "description": "Subtítulo itálico"
+        },
+        {
+          "name": "signLabel",
+          "type": "data-var-text",
+          "default": "assinatura",
+          "description": "Legenda abaixo da assinatura vetorial"
+        },
+        {
+          "name": "stampText",
+          "type": "data-var-text",
+          "default": "aprovada",
+          "description": "Texto dentro do carimbo circular"
+        },
+        {
+          "name": "ctaText",
+          "type": "data-var-text",
+          "default": "Publicar",
+          "description": "Rótulo do botão tracejado acionado por cursor"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        }
+      ],
+      "implementation": "categories/motion-design-2d/editorial-certificate-stamp/README.md",
+      "example": "categories/motion-design-2d/editorial-certificate-stamp/example.html",
+      "demo": {
+        "path": "categories/motion-design-2d/editorial-certificate-stamp/demo/preview.png",
+        "captureAt": 2.72
+      },
+      "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, certificado e carimbo em 00:11.48–00:14.35).",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+      "knownLimitations": [
+        "Duração fixa padrão de 3.6s sincronizada entre entrada do cartão, desenho da assinatura, carimbo e clique final."
+      ],
+      "version": "0.2.2",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T19:00:51.410Z"
+    },
+    {
+      "id": "editorial-calendar-stack",
+      "name": "Editorial Stacked Calendar & Impact Badge",
+      "description": "Calendário editorial com transição por leque de folhas empilhadas, preenchimento sequencial em cascata da grade de dias, pílula inclinada com overshoot e burst determinístico de quadrados.",
+      "category": "motion-design-2d",
+      "tags": [
+        "calendar",
+        "stacked-cards",
+        "grid-stagger",
+        "badge-slam",
+        "particle-burst",
+        "editorial-prop"
+      ],
+      "source": "categories/motion-design-2d/editorial-calendar-stack/src/editorial-calendar-stack.html",
+      "sourceHash": "7befc32f9a16743063f07ded452a12094f030d81d3067c5a473d8ea2207a9981",
+      "parameters": [
+        {
+          "name": "--bg",
+          "type": "color",
+          "default": "transparent",
+          "description": "Fundo da composição"
+        },
+        {
+          "name": "--card-bg",
+          "type": "color",
+          "default": "#ffffff",
+          "description": "Superfície das folhas do calendário"
+        },
+        {
+          "name": "--ink",
+          "type": "color",
+          "default": "#191718",
+          "description": "Cor das bordas e títulos do calendário"
+        },
+        {
+          "name": "--accent",
+          "type": "color",
+          "default": "#1a3534",
+          "description": "Cor das células preenchidas, pílula e partículas"
+        },
+        {
+          "name": "headerTitle",
+          "type": "data-var-text",
+          "default": "Agenda lotada",
+          "description": "Título acima do calendário"
+        },
+        {
+          "name": "monthLabel",
+          "type": "data-var-text",
+          "default": "dez",
+          "description": "Nome abreviado do mês"
+        },
+        {
+          "name": "yearLabel",
+          "type": "data-var-text",
+          "default": "2028",
+          "description": "Ano exibido à direita"
+        },
+        {
+          "name": "badgeText",
+          "type": "data-var-text",
+          "default": "até 2028",
+          "description": "Texto da pílula inclinada inferior"
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "default": 2028,
+          "description": "Semente determinística para o burst de quadrados"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        }
+      ],
+      "implementation": "categories/motion-design-2d/editorial-calendar-stack/README.md",
+      "example": "categories/motion-design-2d/editorial-calendar-stack/example.html",
+      "demo": {
+        "path": "categories/motion-design-2d/editorial-calendar-stack/demo/preview.png",
+        "captureAt": 2.25
+      },
+      "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, calendário empilhado em 00:02.50–00:05.27).",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+      "knownLimitations": [
+        "Grade fixa de 5 linhas por 7 colunas (35 células) para cobertura mensal completa."
+      ],
+      "version": "0.2.1",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T19:01:03.622Z"
+    },
+    {
+      "id": "mobile-search-profile-flow",
+      "name": "Mobile Search-to-Profile Sequence",
+      "description": "Sequência narrativa UI mobile de três estados determinísticos: botão de ação clicado, barra de busca com digitação caractere a caractere, seleção em dropdown e grade 3x3 animada.",
+      "category": "composicao-digital",
+      "tags": [
+        "mobile-ui",
+        "search-typing",
+        "cursor-interaction",
+        "profile-grid",
+        "ui-sequence",
+        "three-state"
+      ],
+      "source": "categories/composicao-digital/mobile-search-profile-flow/src/mobile-search-profile-flow.html",
+      "sourceHash": "7cd32aaa90a8e50907d4f699a89b558127f019ba52c21fb417de2b9f6a3c4262",
+      "parameters": [
+        {
+          "name": "--bg",
+          "type": "color",
+          "default": "transparent",
+          "description": "Fundo da composição"
+        },
+        {
+          "name": "--device-bg",
+          "type": "color",
+          "default": "#ffffff",
+          "description": "Superfície interna da tela mobile"
+        },
+        {
+          "name": "--ink",
+          "type": "color",
+          "default": "#191718",
+          "description": "Cor da moldura, textos principais e contorno do cursor"
+        },
+        {
+          "name": "--accent",
+          "type": "color",
+          "default": "#1a3534",
+          "description": "Cor do botão de ação, avatar e anel de clique"
+        },
+        {
+          "name": "contactName",
+          "type": "data-var-text",
+          "default": "Dr. Referência",
+          "description": "Nome exibido na tela de chamada/ação inicial"
+        },
+        {
+          "name": "actionLabel",
+          "type": "data-var-text",
+          "default": "ligar",
+          "description": "Rótulo abaixo do botão circular"
+        },
+        {
+          "name": "searchQuery",
+          "type": "string",
+          "default": "@dr.referencia",
+          "description": "Texto digitado caractere por caractere na barra de busca"
+        },
+        {
+          "name": "handleText",
+          "type": "data-var-text",
+          "default": "@dr.referencia",
+          "description": "Arroba do cartão de resultado"
+        },
+        {
+          "name": "statusText",
+          "type": "data-var-text",
+          "default": "perfil verificado",
+          "description": "Linha secundária do resultado de perfil"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        }
+      ],
+      "implementation": "categories/composicao-digital/mobile-search-profile-flow/README.md",
+      "example": "categories/composicao-digital/mobile-search-profile-flow/example.html",
+      "demo": {
+        "path": "categories/composicao-digital/mobile-search-profile-flow/demo/preview.png",
+        "captureAt": 3.65
+      },
+      "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, fluxo telefone-busca-perfil em 00:19.85–00:26.80).",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+      "knownLimitations": [
+        "Sequência de 4.8s calibrada para 3 estados sequenciais; textos de busca acima de 20 caracteres podem exceder a pílula."
+      ],
+      "version": "0.2.2",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T19:01:16.569Z"
+    },
+    {
+      "id": "thermal-drop-frost-gauge",
+      "name": "Thermal Drop & Frost Gauge",
+      "description": "Termômetro vetorial animado com queda contínua de coluna, transição cromática quente-para-frio, desenho progressivo de teia SVG e flocos cristalinos determinísticos.",
+      "category": "infograficos",
+      "tags": [
+        "thermometer",
+        "thermal-shift",
+        "frost",
+        "cobweb-svg",
+        "snowflakes",
+        "gauge"
+      ],
+      "source": "categories/infograficos/thermal-drop-frost-gauge/src/thermal-drop-frost-gauge.html",
+      "sourceHash": "fa3f0a02a11a431f20b9e0a86df9f77a00b4453a7e12c7a28ebb5a8dc015683d",
+      "parameters": [
+        {
+          "name": "--bg",
+          "type": "color",
+          "default": "transparent",
+          "description": "Fundo da composição"
+        },
+        {
+          "name": "--hot-color",
+          "type": "color",
+          "default": "#1a3534",
+          "description": "Cor inicial do mercúrio antes da queda térmica"
+        },
+        {
+          "name": "--cold-color",
+          "type": "color",
+          "default": "#6b7b7c",
+          "description": "Cor final fria do termômetro após o esfriamento"
+        },
+        {
+          "name": "--ink",
+          "type": "color",
+          "default": "#191718",
+          "description": "Cor das bordas e rótulos do termômetro"
+        },
+        {
+          "name": "topLabel",
+          "type": "data-var-text",
+          "default": "quente",
+          "description": "Rótulo superior do medidor"
+        },
+        {
+          "name": "bottomLabel",
+          "type": "data-var-text",
+          "default": "fria",
+          "description": "Rótulo inferior do medidor"
+        },
+        {
+          "name": "statusBadge",
+          "type": "data-var-text",
+          "default": "sem atividade",
+          "description": "Subtítulo dentro do cartão afetado"
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "default": 7711,
+          "description": "Semente determinística dos flocos de gelo vetoriais"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        }
+      ],
+      "implementation": "categories/infograficos/thermal-drop-frost-gauge/README.md",
+      "example": "categories/infograficos/thermal-drop-frost-gauge/example.html",
+      "demo": {
+        "path": "categories/infograficos/thermal-drop-frost-gauge/demo/preview.png",
+        "captureAt": 2.65
+      },
+      "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, termômetro quente→fria com teia e gelo em 00:26.50–00:30.56).",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+      "knownLimitations": [
+        "Flocos geométricos SVG e teia ficam confinados dentro do cartão lateral (#tdfg-card)."
+      ],
+      "version": "0.2.2",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T19:01:29.293Z"
+    },
+    {
+      "id": "split-talking-head-card",
+      "name": "Split-Screen Talking-Head Card & Captions",
+      "description": "Arquitetura de tela dividida editorial com sujeito A-roll à esquerda, cartão arredondado flutuante à direita com micro-animações e legenda central limpa de alto contraste.",
+      "category": "estilos-editoriais",
+      "tags": [
+        "split-screen",
+        "talking-head",
+        "floating-card",
+        "clean-captions",
+        "editorial-layout",
+        "a-roll"
+      ],
+      "source": "categories/estilos-editoriais/split-talking-head-card/src/split-talking-head-card.html",
+      "sourceHash": "5c7482a1911a1a5b4069062d15389e009a6fd501f19aebb009addc9fe3498138",
+      "parameters": [
+        {
+          "name": "--bg",
+          "type": "color",
+          "default": "#0f171a",
+          "description": "Fundo base da área esquerda A-roll"
+        },
+        {
+          "name": "--card-bg",
+          "type": "color",
+          "default": "#ffffff",
+          "description": "Superfície do painel arredondado flutuante"
+        },
+        {
+          "name": "--ink",
+          "type": "color",
+          "default": "#191718",
+          "description": "Cor do título e traços do cartão"
+        },
+        {
+          "name": "--accent",
+          "type": "color",
+          "default": "#1a3534",
+          "description": "Cor do destaque itálico, sublinhado e selo"
+        },
+        {
+          "name": "--caption-color",
+          "type": "color",
+          "default": "#ffffff",
+          "description": "Cor da legenda limpa flutuante"
+        },
+        {
+          "name": "cardTitle",
+          "type": "data-var-text",
+          "default": "Gancho Editorial",
+          "description": "Título principal do painel direito"
+        },
+        {
+          "name": "cardHighlight",
+          "type": "data-var-text",
+          "default": "em foco",
+          "description": "Destaque itálico com traço brush animado"
+        },
+        {
+          "name": "cardBadge",
+          "type": "data-var-text",
+          "default": "MODO SPLIT 16:9",
+          "description": "Selo inferior do cartão"
+        },
+        {
+          "name": "captionLine",
+          "type": "data-var-text",
+          "default": "Posicionamento limpo com leitura garantida.",
+          "description": "Legenda flutuante centralizada com contorno escuro"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "hyperframes",
+          "version": ">=0.10.23"
+        },
+        {
+          "name": "gsap",
+          "version": "3.15.0"
+        }
+      ],
+      "implementation": "categories/estilos-editoriais/split-talking-head-card/README.md",
+      "example": "categories/estilos-editoriais/split-talking-head-card/example.html",
+      "demo": {
+        "path": "categories/estilos-editoriais/split-talking-head-card/demo/preview.png",
+        "captureAt": 1.5
+      },
+      "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, abertura split-screen em 00:00.00–00:05.27).",
+      "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+      "knownLimitations": [
+        "Inclui silhueta/fundo de demonstração na esquerda; em produção com <video> A-roll real, defina --bg: transparent e oculte #sthc-aroll-stage."
+      ],
+      "version": "0.2.2",
+      "validationStatus": "validado",
+      "lastValidatedAt": "2026-12-08T19:01:43.235Z"
     }
   ]
 }

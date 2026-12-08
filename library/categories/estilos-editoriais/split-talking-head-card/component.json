@@ -90,7 +90,7 @@
   "knownLimitations": [
     "Inclui silhueta/fundo de demonstração na esquerda; em produção com <video> A-roll real, defina --bg: transparent e oculte #sthc-aroll-stage."
   ],
-  "version": "0.3.0",
-  "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T20:48:14.645Z"
+  "version": "0.3.1",
+  "validationStatus": "aprovado",
+  "lastValidatedAt": "2026-12-08T21:10:13.437Z"
 }

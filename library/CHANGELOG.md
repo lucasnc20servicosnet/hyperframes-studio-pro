@@ -2,6 +2,22 @@
 
 Todas as incorporações e evoluções de componentes reutilizáveis da biblioteca criativa estão registradas aqui em ordem cronológica (além dos `CHANGELOG.md` individuais de cada componente).
 
+## [1.3.0] - 2026-12-08
+
+### Aprovado — Promoção Oficial na Biblioteca Criativa
+
+Todos os 9 novos componentes desenvolvidos a partir do estudo `DfhqrG1sd4M` foram promovidos de `validado` para **`aprovado`** com autorização explícita do usuário (`--approved-by-user`):
+
+- `editorial-dot-bokeh-backdrop` (`0.3.2`)
+- `editorial-viewfinder-hud` (`0.3.1`)
+- `editorial-serif-blur-reveal` (`0.3.2`)
+- `protruding-donut-callout` (`0.3.1`)
+- `editorial-certificate-stamp` (`0.3.1`)
+- `editorial-calendar-stack` (`0.3.1`)
+- `mobile-search-profile-flow` (`0.3.1`)
+- `thermal-drop-frost-gauge` (`0.3.2`)
+- `split-talking-head-card` (`0.3.1`)
+
 ## [1.2.0] - 2026-12-08
 
 ### Aprimorado — Fidelidade Visual Máxima à Referência (`DfhqrG1sd4M`)

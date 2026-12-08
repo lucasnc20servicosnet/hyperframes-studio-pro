@@ -17,3 +17,6 @@
 
 ## [0.3.1] - 2026-12-08
 - Estado: `validado` — Ajuste fino v0.3.1: luminosidade do papel, escala tipográfica ~82px cap-height e retenção térmica do termômetro até 2.45s
+
+## [0.3.2] - 2026-12-08
+- Estado: `aprovado` — Aprovado explicitamente pelo usuário após revisão visual comparativa v0.3.x

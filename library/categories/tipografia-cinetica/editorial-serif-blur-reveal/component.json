@@ -103,7 +103,7 @@
     "Usa Playfair Display / EB Garamond embarcadas; fontes alternativas exigem @font-face em assets/fonts/.",
     "Duração padrão de 3.6s; cada palavra cria um filtro SVG <feGaussianBlur> dedicado na inicialização."
   ],
-  "version": "0.3.1",
-  "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T20:52:01.469Z"
+  "version": "0.3.2",
+  "validationStatus": "aprovado",
+  "lastValidatedAt": "2026-12-08T21:08:55.049Z"
 }

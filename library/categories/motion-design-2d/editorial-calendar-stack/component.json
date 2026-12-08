@@ -90,7 +90,7 @@
   "knownLimitations": [
     "Grade fixa de 5 linhas por 7 colunas (35 células) para cobertura mensal completa."
   ],
-  "version": "0.3.0",
-  "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T20:47:31.207Z"
+  "version": "0.3.1",
+  "validationStatus": "aprovado",
+  "lastValidatedAt": "2026-12-08T21:09:33.503Z"
 }

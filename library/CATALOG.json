@@ -1,9 +1,9 @@
 {
   "$schema": "https://hyperframes.local/schemas/creative-library-catalog.v1.json",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "name": "HyperFrames Studio Pro — Biblioteca Criativa Privada",
   "repository": "lucasnc20servicosnet/hyperframes-studio-pro",
-  "updatedAt": "2026-12-08T20:52:15.275Z",
+  "updatedAt": "2026-12-08T21:10:13.438Z",
   "policy": {
     "clientIsolation": true,
     "allowConfidentialMedia": false,
@@ -776,9 +776,9 @@
         "Canvas configurado para 1920x1080; valores acima de 48 orbes aumentam o custo de fill em CPU.",
         "Em cenários sobrepostos, aplicar como camada inferior (z-index menor) no root."
       ],
-      "version": "0.3.1",
-      "validationStatus": "validado",
-      "lastValidatedAt": "2026-12-08T20:51:49.561Z"
+      "version": "0.3.2",
+      "validationStatus": "aprovado",
+      "lastValidatedAt": "2026-12-08T21:08:30.900Z"
     },
     {
       "id": "editorial-viewfinder-hud",
@@ -861,9 +861,9 @@
       "knownLimitations": [
         "Padrão calibrado para fundo claro (#f6f7f6); para fundos escuros, sobrescrever --hud-ink e --hud-bracket."
       ],
-      "version": "0.3.0",
-      "validationStatus": "validado",
-      "lastValidatedAt": "2026-12-08T20:46:39.676Z"
+      "version": "0.3.1",
+      "validationStatus": "aprovado",
+      "lastValidatedAt": "2026-12-08T21:08:42.960Z"
     },
     {
       "id": "editorial-serif-blur-reveal",
@@ -970,9 +970,9 @@
         "Usa Playfair Display / EB Garamond embarcadas; fontes alternativas exigem @font-face em assets/fonts/.",
         "Duração padrão de 3.6s; cada palavra cria um filtro SVG <feGaussianBlur> dedicado na inicialização."
       ],
-      "version": "0.3.1",
-      "validationStatus": "validado",
-      "lastValidatedAt": "2026-12-08T20:52:01.469Z"
+      "version": "0.3.2",
+      "validationStatus": "aprovado",
+      "lastValidatedAt": "2026-12-08T21:08:55.049Z"
     },
     {
       "id": "protruding-donut-callout",
@@ -1060,9 +1060,9 @@
       "knownLimitations": [
         "Linha tracejada e rótulo calibrados para fatia entre 15% e 50% a partir das 12h em sentido horário."
       ],
-      "version": "0.3.0",
-      "validationStatus": "validado",
-      "lastValidatedAt": "2026-12-08T20:47:05.036Z"
+      "version": "0.3.1",
+      "validationStatus": "aprovado",
+      "lastValidatedAt": "2026-12-08T21:09:08.009Z"
     },
     {
       "id": "editorial-certificate-stamp",
@@ -1162,9 +1162,9 @@
       "knownLimitations": [
         "Duração fixa padrão de 3.6s sincronizada entre entrada do cartão, desenho da assinatura, carimbo e clique final."
       ],
-      "version": "0.3.0",
-      "validationStatus": "validado",
-      "lastValidatedAt": "2026-12-08T20:47:18.321Z"
+      "version": "0.3.1",
+      "validationStatus": "aprovado",
+      "lastValidatedAt": "2026-12-08T21:09:20.823Z"
     },
     {
       "id": "editorial-calendar-stack",
@@ -1258,9 +1258,9 @@
       "knownLimitations": [
         "Grade fixa de 5 linhas por 7 colunas (35 células) para cobertura mensal completa."
       ],
-      "version": "0.3.0",
-      "validationStatus": "validado",
-      "lastValidatedAt": "2026-12-08T20:47:31.207Z"
+      "version": "0.3.1",
+      "validationStatus": "aprovado",
+      "lastValidatedAt": "2026-12-08T21:09:33.503Z"
     },
     {
       "id": "mobile-search-profile-flow",
@@ -1354,9 +1354,9 @@
       "knownLimitations": [
         "Sequência de 4.8s calibrada para 3 estados sequenciais; textos de busca acima de 20 caracteres podem exceder a pílula."
       ],
-      "version": "0.3.0",
-      "validationStatus": "validado",
-      "lastValidatedAt": "2026-12-08T20:47:44.875Z"
+      "version": "0.3.1",
+      "validationStatus": "aprovado",
+      "lastValidatedAt": "2026-12-08T21:09:46.359Z"
     },
     {
       "id": "thermal-drop-frost-gauge",
@@ -1444,9 +1444,9 @@
       "knownLimitations": [
         "Teia fixa no canto superior direito da grade; flocos com desfoque ótico orbitam dentro dos limites expandidos do contêiner (#tdfg-frost-layer)."
       ],
-      "version": "0.3.1",
-      "validationStatus": "validado",
-      "lastValidatedAt": "2026-12-08T20:52:15.274Z"
+      "version": "0.3.2",
+      "validationStatus": "aprovado",
+      "lastValidatedAt": "2026-12-08T21:09:59.408Z"
     },
     {
       "id": "split-talking-head-card",
@@ -1540,9 +1540,9 @@
       "knownLimitations": [
         "Inclui silhueta/fundo de demonstração na esquerda; em produção com <video> A-roll real, defina --bg: transparent e oculte #sthc-aroll-stage."
       ],
-      "version": "0.3.0",
-      "validationStatus": "validado",
-      "lastValidatedAt": "2026-12-08T20:48:14.645Z"
+      "version": "0.3.1",
+      "validationStatus": "aprovado",
+      "lastValidatedAt": "2026-12-08T21:10:13.437Z"
     }
   ]
 }

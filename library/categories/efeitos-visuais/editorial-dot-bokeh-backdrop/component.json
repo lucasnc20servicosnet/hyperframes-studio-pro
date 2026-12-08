@@ -98,7 +98,7 @@
     "Canvas configurado para 1920x1080; valores acima de 48 orbes aumentam o custo de fill em CPU.",
     "Em cenários sobrepostos, aplicar como camada inferior (z-index menor) no root."
   ],
-  "version": "0.3.1",
-  "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T20:51:49.561Z"
+  "version": "0.3.2",
+  "validationStatus": "aprovado",
+  "lastValidatedAt": "2026-12-08T21:08:30.900Z"
 }

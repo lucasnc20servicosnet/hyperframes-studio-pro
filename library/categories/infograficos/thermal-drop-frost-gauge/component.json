@@ -84,7 +84,7 @@
   "knownLimitations": [
     "Teia fixa no canto superior direito da grade; flocos com desfoque ótico orbitam dentro dos limites expandidos do contêiner (#tdfg-frost-layer)."
   ],
-  "version": "0.3.1",
-  "validationStatus": "validado",
-  "lastValidatedAt": "2026-12-08T20:52:15.274Z"
+  "version": "0.3.2",
+  "validationStatus": "aprovado",
+  "lastValidatedAt": "2026-12-08T21:09:59.408Z"
 }

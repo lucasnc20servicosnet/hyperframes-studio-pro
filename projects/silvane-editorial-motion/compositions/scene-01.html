@@ -1,0 +1,280 @@
+<template id="scene-01-template">
+  <div id="root" data-composition-id="scene-01" data-width="1080" data-height="1920" data-duration="2.35">
+    <style>
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #f4f4f2 0%, #eaeae7 58%, #dbdbd7 100%);
+        color: #161616;
+        font-family: "Montserrat", "Inter", sans-serif;
+      }
+
+      #s01-rings {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      #s01-stage {
+        position: absolute;
+        left: 124px;
+        top: 296px;
+        width: 752px;
+        height: 944px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 40px;
+      }
+
+      #s01-kicker-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      #s01-kicker-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #966f3e;
+        flex-shrink: 0;
+      }
+
+      #s01-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #484846;
+        margin: 0;
+        text-transform: uppercase;
+      }
+
+      #s01-emblem-wrap {
+        width: 650px;
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      #s01-emblem-svg {
+        width: 580px;
+        height: 290px;
+        overflow: visible;
+      }
+
+      #s01-headline-block {
+        position: relative;
+        width: 740px;
+        height: 230px;
+      }
+
+      .s01-lockup {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 740px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .s01-lead {
+        font-family: "Montserrat", "Inter", sans-serif;
+        font-size: 40px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: #484846;
+        margin: 0;
+        text-transform: uppercase;
+      }
+
+      .s01-hero {
+        font-family: "Montserrat", "Inter", sans-serif;
+        font-size: 112px;
+        font-weight: 800;
+        line-height: 0.94;
+        letter-spacing: -0.03em;
+        color: #161616;
+        margin: 0;
+        text-transform: uppercase;
+      }
+
+      .s01-hero-accent {
+        color: #966f3e;
+      }
+
+      #s01-rule {
+        width: 650px;
+        height: 2px;
+        background: rgba(22, 22, 22, 0.18);
+        transform-origin: left center;
+      }
+
+      #s01-footer-note {
+        width: 650px;
+        font-family: "EB Garamond", serif;
+        font-style: italic;
+        font-size: 36px;
+        color: #484846;
+        margin: 0;
+      }
+    </style>
+
+    <svg id="s01-rings" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+      <circle
+        id="s01-bg-arc-1"
+        cx="540"
+        cy="820"
+        r="460"
+        fill="none"
+        stroke="rgba(22,22,22,0.055)"
+        stroke-width="26"
+        stroke-dasharray="1980 910"
+        stroke-linecap="round"
+      />
+      <circle
+        id="s01-bg-arc-2"
+        cx="540"
+        cy="820"
+        r="640"
+        fill="none"
+        stroke="rgba(22,22,22,0.045)"
+        stroke-width="22"
+        stroke-dasharray="2500 1520"
+        stroke-linecap="round"
+      />
+    </svg>
+
+    <div id="s01-stage">
+      <div id="s01-kicker-row">
+        <div id="s01-kicker-dot"></div>
+        <p id="s01-kicker">FUNDAMENTO 01</p>
+      </div>
+
+      <div id="s01-emblem-wrap">
+        <svg id="s01-emblem-svg" viewBox="0 0 580 290" xmlns="http://www.w3.org/2000/svg">
+          <text
+            id="s01-ring-label-a"
+            x="160"
+            y="42"
+            text-anchor="middle"
+            font-family="JetBrains Mono, monospace"
+            font-size="28"
+            font-weight="700"
+            fill="#161616"
+          >VIDA</text>
+          <text
+            id="s01-ring-label-b"
+            x="380"
+            y="42"
+            text-anchor="middle"
+            font-family="JetBrains Mono, monospace"
+            font-size="28"
+            font-weight="700"
+            fill="#966f3e"
+          >VENDA</text>
+          <circle
+            id="s01-ring-a"
+            cx="160"
+            cy="168"
+            r="96"
+            fill="none"
+            stroke="#161616"
+            stroke-width="3.5"
+          />
+          <circle
+            id="s01-ring-b"
+            cx="380"
+            cy="168"
+            r="96"
+            fill="none"
+            stroke="#966f3e"
+            stroke-width="3.5"
+            stroke-dasharray="10 8"
+          />
+          <line
+            id="s01-axis-line"
+            x1="160"
+            y1="168"
+            x2="380"
+            y2="168"
+            stroke="#161616"
+            stroke-width="3"
+          />
+          <circle id="s01-node-a" cx="160" cy="168" r="13" fill="#161616" />
+          <circle id="s01-node-b" cx="380" cy="168" r="13" fill="#966f3e" />
+        </svg>
+      </div>
+
+      <div id="s01-headline-block">
+        <div id="s01-lockup-vida" class="s01-lockup">
+          <p class="s01-lead">Organizar a</p>
+          <h1 class="s01-hero">VIDA</h1>
+        </div>
+        <div id="s01-lockup-venda" class="s01-lockup">
+          <p class="s01-lead">é organizar a</p>
+          <h1 class="s01-hero s01-hero-accent">VENDA.</h1>
+        </div>
+      </div>
+
+      <div id="s01-rule"></div>
+      <p id="s01-footer-note">Clareza interna reflete no valor percebido.</p>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="scene-01"]');
+        const stage = root.querySelector("#s01-stage");
+        const bgArc1 = root.querySelector("#s01-bg-arc-1");
+        const bgArc2 = root.querySelector("#s01-bg-arc-2");
+        const ringA = root.querySelector("#s01-ring-a");
+        const ringB = root.querySelector("#s01-ring-b");
+        const labelA = root.querySelector("#s01-ring-label-a");
+        const labelB = root.querySelector("#s01-ring-label-b");
+        const axis = root.querySelector("#s01-axis-line");
+        const nodeA = root.querySelector("#s01-node-a");
+        const nodeB = root.querySelector("#s01-node-b");
+        const lockupVida = root.querySelector("#s01-lockup-vida");
+        const lockupVenda = root.querySelector("#s01-lockup-venda");
+        const rule = root.querySelector("#s01-rule");
+        const footer = root.querySelector("#s01-footer-note");
+
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(bgArc1, { rotation: 0, svgOrigin: "540 820" }, { rotation: 38, duration: 2.35, ease: "none" }, 0);
+        tl.fromTo(bgArc2, { rotation: 0, svgOrigin: "540 820" }, { rotation: -26, duration: 2.35, ease: "none" }, 0);
+
+        tl.fromTo(ringA, { scale: 0.92, svgOrigin: "160 168" }, { scale: 1, duration: 0.42, ease: "expo.out" }, 0);
+        tl.fromTo(rule, { scaleX: 0.35 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 0);
+        tl.fromTo(footer, { opacity: 0.45, y: 8 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.04);
+
+        // Beat 1B starts at 0.78s so "É ORGANIZAR A VENDA." holds > 1.25s cleanly before exit
+        tl.to(
+          lockupVida,
+          { opacity: 0, y: -28, clipPath: "inset(0% 0% 100% 0%)", duration: 0.24, ease: "power3.in" },
+          0.74,
+        );
+        tl.fromTo(
+          lockupVenda,
+          { opacity: 0, y: 36, clipPath: "inset(100% 0% 0% 0%)" },
+          { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)", duration: 0.36, ease: "expo.out" },
+          0.78,
+        );
+        tl.to([ringA, nodeA, labelA], { x: 46, duration: 0.42, ease: "expo.out" }, 0.78);
+        tl.to([ringB, nodeB, labelB], { x: -46, duration: 0.42, ease: "expo.out" }, 0.78);
+        tl.to(axis, { scaleX: 0.58, transformOrigin: "270px 168px", duration: 0.42, ease: "expo.out" }, 0.78);
+
+        // Soft recede as Scene 02 wipes across (2.02 -> 2.35)
+        tl.to(stage, { x: -50, opacity: 0.15, duration: 0.32, ease: "power2.in" }, 2.02);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-01"] = tl;
+      })();
+    </script>
+  </div>
+</template>

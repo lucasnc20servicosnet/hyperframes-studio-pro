@@ -1,0 +1,233 @@
+<template id="scene-04-template">
+  <div id="root" data-composition-id="scene-04" data-width="1080" data-height="1920" data-duration="4.15">
+    <style>
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: transparent;
+        color: #161616;
+        font-family: "Montserrat", "Inter", sans-serif;
+      }
+
+      #s04-curtain {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 44%, #f4f4f2 0%, #ebebea 58%, #dcdcd8 100%);
+        box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.22);
+      }
+
+      #s04-rings {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      #s04-stage {
+        position: absolute;
+        left: 124px;
+        top: 296px;
+        width: 752px;
+        height: 940px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 36px;
+      }
+
+      #s04-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #484846;
+        margin: 0;
+        text-transform: uppercase;
+      }
+
+      #s04-coins-svg {
+        width: 240px;
+        height: 220px;
+        overflow: visible;
+      }
+
+      #s04-subtitle {
+        width: 650px;
+        font-family: "Inter", sans-serif;
+        font-size: 38px;
+        font-weight: 500;
+        color: #363634;
+        margin: 0;
+      }
+
+      #s04-equation-card {
+        width: 650px;
+        padding: 34px 30px;
+        border-radius: 28px;
+        border: 2.5px solid #161616;
+        background: rgba(255, 255, 255, 0.58);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .s04-term {
+        font-family: "Montserrat", "Inter", sans-serif;
+        font-size: 54px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #161616;
+        margin: 0;
+      }
+
+      .s04-term-bronze {
+        color: #966f3e;
+      }
+
+      #s04-eq-seal {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: #966f3e;
+        color: #f5efe6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Montserrat", "Inter", sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      #s04-hairline {
+        width: 650px;
+        height: 2px;
+        background: rgba(22, 22, 22, 0.16);
+        transform-origin: left center;
+      }
+    </style>
+
+    <div id="s04-curtain">
+      <svg id="s04-rings" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+        <circle
+          id="s04-arc-1"
+          cx="540"
+          cy="780"
+          r="520"
+          fill="none"
+          stroke="rgba(22,22,22,0.05)"
+          stroke-width="22"
+          stroke-dasharray="2350 920"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <div id="s04-stage">
+        <p id="s04-kicker">PROSPERIDADE DO TEMPO</p>
+
+        <svg id="s04-coins-svg" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">
+          <polygon
+            id="s04-diamond"
+            points="164,18 196,52 164,86 132,52"
+            fill="none"
+            stroke="#966f3e"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+          <ellipse id="s04-c1" cx="76" cy="116" rx="52" ry="18" fill="none" stroke="#161616" stroke-width="4" />
+          <path id="s04-c2" d="M24,116 L24,174 A52,18 0 0,0 128,174 L128,116" fill="none" stroke="#161616" stroke-width="4" />
+          <path id="s04-c3" d="M24,136 A52,18 0 0,0 128,136" fill="none" stroke="#161616" stroke-width="4" />
+          <path id="s04-c4" d="M24,156 A52,18 0 0,0 128,156" fill="none" stroke="#161616" stroke-width="4" />
+          <ellipse id="s04-c5" cx="176" cy="144" rx="44" ry="15" fill="none" stroke="#161616" stroke-width="4" />
+          <path id="s04-c6" d="M132,144 L132,174 A44,15 0 0,0 220,174 L220,144" fill="none" stroke="#161616" stroke-width="4" />
+        </svg>
+
+        <p id="s04-subtitle">Cada hora carrega valor de entrega.</p>
+
+        <div id="s04-equation-card">
+          <span class="s04-term">TEMPO</span>
+          <div id="s04-eq-seal">=</div>
+          <span class="s04-term s04-term-bronze">DINHEIRO</span>
+        </div>
+
+        <div id="s04-hairline"></div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="scene-04"]');
+        const curtain = root.querySelector("#s04-curtain");
+        const stage = root.querySelector("#s04-stage");
+        const arc1 = root.querySelector("#s04-arc-1");
+        const diamond = root.querySelector("#s04-diamond");
+        const coinPaths = ["#s04-c1", "#s04-c2", "#s04-c3", "#s04-c4", "#s04-c5", "#s04-c6"].map((s) =>
+          root.querySelector(s),
+        );
+        const eqCard = root.querySelector("#s04-equation-card");
+        const eqSeal = root.querySelector("#s04-eq-seal");
+        const sub = root.querySelector("#s04-subtitle");
+        const hairline = root.querySelector("#s04-hairline");
+
+        const dLen = diamond.getTotalLength();
+        diamond.style.strokeDasharray = String(dLen);
+        const cLens = coinPaths.map((p) => {
+          const l = p.getTotalLength();
+          p.style.strokeDasharray = String(l);
+          return l;
+        });
+
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(
+          curtain,
+          { clipPath: "inset(0% 0% 100% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.inOut" },
+          0,
+        );
+
+        tl.fromTo(arc1, { rotation: 0, svgOrigin: "540 780" }, { rotation: 28, duration: 4.15, ease: "none" }, 0);
+
+        // Faster icon draw so Scene 04 reads rich & complete immediately at +0.30s
+        coinPaths.forEach((p, idx) => {
+          tl.fromTo(
+            p,
+            { strokeDashoffset: cLens[idx] },
+            { strokeDashoffset: 0, duration: 0.32, ease: "power3.out" },
+            0.06 + idx * 0.04,
+          );
+        });
+        tl.fromTo(
+          diamond,
+          { strokeDashoffset: dLen, y: 10 },
+          { strokeDashoffset: 0, y: 0, duration: 0.38, ease: "back.out(1.5)" },
+          0.16,
+        );
+        tl.fromTo(sub, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.18);
+
+        // Equation card pops cleanly on cue ("porque tempo é dinheiro")
+        tl.fromTo(
+          eqCard,
+          { clipPath: "inset(0% 50% 0% 50%)", opacity: 0 },
+          { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.44, ease: "expo.out" },
+          2.18,
+        );
+        tl.fromTo(
+          eqSeal,
+          { scale: 0.3, rotation: -90 },
+          { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.7)" },
+          2.28,
+        );
+        tl.fromTo(hairline, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 2.32);
+
+        // Clean slide recede before Scene 05 wipe
+        tl.to(stage, { y: -42, opacity: 0.2, duration: 0.26, ease: "power2.in" }, 3.88);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-04"] = tl;
+      })();
+    </script>
+  </div>
+</template>

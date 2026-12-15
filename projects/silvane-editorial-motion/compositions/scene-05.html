@@ -1,0 +1,289 @@
+<template id="scene-05-template">
+  <div id="root" data-composition-id="scene-05" data-width="1080" data-height="1920" data-duration="6.30">
+    <style>
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: transparent;
+        color: #161616;
+        font-family: "Montserrat", "Inter", sans-serif;
+      }
+
+      #s05-curtain {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 45%, #f4f4f2 0%, #eaeae7 58%, #dbdbd7 100%);
+        box-shadow: 0 -24px 60px rgba(22, 22, 22, 0.14);
+      }
+
+      #s05-rings {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      #s05-stage {
+        position: absolute;
+        left: 124px;
+        top: 296px;
+        width: 752px;
+        height: 940px;
+      }
+
+      .s05-panel {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 752px;
+        height: 940px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 32px;
+      }
+
+      .s05-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #484846;
+        margin: 0;
+        text-transform: uppercase;
+      }
+
+      .s05-headline {
+        font-family: "Montserrat", "Inter", sans-serif;
+        font-size: 62px;
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        color: #161616;
+        margin: 0;
+        text-transform: uppercase;
+      }
+
+      #s05-checklist {
+        width: 650px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .s05-row {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 28px 0;
+        border-top: 2px solid rgba(22, 22, 22, 0.14);
+      }
+
+      .s05-row:last-child {
+        border-bottom: 2px solid rgba(22, 22, 22, 0.14);
+      }
+
+      .s05-check-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        border: 3px solid #161616;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background: transparent;
+      }
+
+      .s05-check-box-accent {
+        border-color: #966f3e;
+        background: rgba(150, 111, 62, 0.12);
+      }
+
+      .s05-row-text {
+        font-family: "Inter", sans-serif;
+        font-size: 36px;
+        font-weight: 500;
+        color: #161616;
+        margin: 0;
+      }
+
+      .s05-row-text-accent {
+        font-weight: 700;
+        color: #966f3e;
+      }
+
+      #s05-prompt-box {
+        width: 650px;
+        padding: 44px 36px;
+        border-radius: 36px;
+        border: 2.5px solid #161616;
+        background: rgba(255, 255, 255, 0.45);
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      #s05-prompt-q {
+        font-family: "Montserrat", "Inter", sans-serif;
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.14;
+        color: #161616;
+        margin: 0;
+      }
+
+      #s05-blank-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-family: "Inter", sans-serif;
+        font-size: 36px;
+        font-weight: 500;
+        color: #363634;
+      }
+
+      #s05-blank-line-wrap {
+        position: relative;
+        width: 220px;
+        height: 44px;
+        border-bottom: 3px solid #161616;
+      }
+
+      #s05-blank-fill {
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 220px;
+        height: 6px;
+        background: #966f3e;
+        transform-origin: left center;
+      }
+    </style>
+
+    <div id="s05-curtain">
+      <svg id="s05-rings" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+        <circle
+          id="s05-arc-1"
+          cx="540"
+          cy="780"
+          r="540"
+          fill="none"
+          stroke="rgba(22,22,22,0.045)"
+          stroke-width="20"
+          stroke-dasharray="2200 1190"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <div id="s05-stage">
+        <div id="s05-panel-a" class="s05-panel">
+          <p class="s05-kicker">GESTÃO DO TEMPO</p>
+          <h2 class="s05-headline">ADMINISTRAR<br />SUA AGENDA</h2>
+
+          <div id="s05-checklist">
+            <div id="s05-row-1" class="s05-row">
+              <div class="s05-check-box">
+                <svg width="26" height="26" viewBox="0 0 26 26">
+                  <path id="s05-chk-1" d="M4,13 L10,19 L22,7" fill="none" stroke="#161616" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <p class="s05-row-text">Produção &amp; Atendimento</p>
+            </div>
+
+            <div id="s05-row-2" class="s05-row">
+              <div class="s05-check-box">
+                <svg width="26" height="26" viewBox="0 0 26 26">
+                  <path id="s05-chk-2" d="M4,13 L10,19 L22,7" fill="none" stroke="#161616" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <p class="s05-row-text">Estratégia &amp; Crescimento</p>
+            </div>
+
+            <div id="s05-row-3" class="s05-row">
+              <div class="s05-check-box s05-check-box-accent">
+                <svg width="26" height="26" viewBox="0 0 26 26">
+                  <path id="s05-chk-3" d="M4,13 L10,19 L22,7" fill="none" stroke="#966f3e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <p class="s05-row-text s05-row-text-accent">Tempo da Doação</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="s05-panel-b" class="s05-panel">
+          <p class="s05-kicker">DEFINIÇÃO CLARA</p>
+          <div id="s05-prompt-box">
+            <h2 id="s05-prompt-q">Qual é o tempo que você vai doar?</h2>
+            <div id="s05-blank-row">
+              <span>Reserva:</span>
+              <div id="s05-blank-line-wrap">
+                <div id="s05-blank-fill"></div>
+              </div>
+              <span>h / sem</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="scene-05"]');
+        const curtain = root.querySelector("#s05-curtain");
+        const arc1 = root.querySelector("#s05-arc-1");
+        const panelA = root.querySelector("#s05-panel-a");
+        const panelB = root.querySelector("#s05-panel-b");
+
+        const rows = ["#s05-row-1", "#s05-row-2", "#s05-row-3"].map((s) => root.querySelector(s));
+        const chks = ["#s05-chk-1", "#s05-chk-2", "#s05-chk-3"].map((s) => {
+          const el = root.querySelector(s);
+          const l = el.getTotalLength();
+          el.style.strokeDasharray = String(l);
+          return { el, l };
+        });
+
+        const promptBox = root.querySelector("#s05-prompt-box");
+        const blankFill = root.querySelector("#s05-blank-fill");
+
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(
+          curtain,
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.inOut" },
+          0,
+        );
+        tl.fromTo(arc1, { rotation: 0, svgOrigin: "540 780" }, { rotation: -32, duration: 6.3, ease: "none" }, 0);
+
+        tl.set(panelB, { autoAlpha: 0 }, 0);
+        tl.fromTo(panelA, { autoAlpha: 1 }, { autoAlpha: 1, duration: 0.05 }, 0);
+
+        // Rows populate crisply on entrance so +0.3s reads complete
+        rows.forEach((row, i) => {
+          const tIn = 0.06 + i * 0.09;
+          tl.fromTo(row, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, tIn);
+        });
+
+        tl.fromTo(chks[0].el, { strokeDashoffset: chks[0].l }, { strokeDashoffset: 0, duration: 0.32, ease: "power3.out" }, 0.65);
+        tl.fromTo(chks[1].el, { strokeDashoffset: chks[1].l }, { strokeDashoffset: 0, duration: 0.32, ease: "power3.out" }, 1.25);
+        tl.fromTo(chks[2].el, { strokeDashoffset: chks[2].l }, { strokeDashoffset: 0, duration: 0.4, ease: "back.out(1.4)" }, 2.40);
+        tl.fromTo(rows[2], { scale: 1 }, { scale: 1.03, transformOrigin: "left center", duration: 0.35, ease: "power2.out" }, 2.40);
+
+        // Act 5B starts at 3.68s so "Qual é o tempo que você vai doar?" holds >= 2.3s cleanly
+        tl.to(panelA, { y: -44, autoAlpha: 0, duration: 0.26, ease: "power3.in" }, 3.55);
+        tl.fromTo(panelB, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.34, ease: "expo.out" }, 3.68);
+        tl.fromTo(
+          promptBox,
+          { scale: 0.94, clipPath: "inset(0% 100% 0% 0%)" },
+          { scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.42, ease: "expo.out" },
+          3.70,
+        );
+        tl.fromTo(blankFill, { scaleX: 0 }, { scaleX: 1, duration: 0.85, ease: "power3.out" }, 4.20);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-05"] = tl;
+      })();
+    </script>
+  </div>
+</template>

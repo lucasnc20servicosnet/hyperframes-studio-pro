@@ -1,5 +1,5 @@
 <template id="scene-02-template">
-  <div id="root" data-composition-id="scene-02" data-width="1080" data-height="1920" data-duration="8.75">
+  <div id="root" data-composition-id="scene-02" data-width="1080" data-height="1920" data-duration="8.70">
     <style>
       #root {
         position: absolute;
@@ -8,13 +8,13 @@
         background: transparent;
         color: #161616;
         font-family: "Montserrat", "Inter", sans-serif;
+        perspective: 1400px;
       }
 
       #s02-curtain {
         position: absolute;
         inset: 0;
-        background: radial-gradient(circle at 50% 45%, #f3f3f1 0%, #eaeae7 60%, #dcdcd8 100%);
-        box-shadow: -30px 0 70px rgba(22, 22, 22, 0.16);
+        background: radial-gradient(circle at 50% 42%, #f7f7f5 0%, #eae9e5 56%, #d8d7d2 100%);
       }
 
       #s02-bg-rings {
@@ -23,24 +23,38 @@
         pointer-events: none;
       }
 
-      #s02-stage {
+      #s02-camera-rig {
         position: absolute;
-        left: 124px;
-        top: 296px;
-        width: 752px;
-        height: 940px;
+        left: 192px;
+        top: 306px;
+        width: 696px;
+        height: 760px;
+        transform-style: preserve-3d;
       }
 
       .s02-panel {
         position: absolute;
         left: 0;
         top: 0;
-        width: 752px;
-        height: 940px;
+        width: 696px;
+        height: 760px;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        gap: 34px;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        gap: 26px;
+      }
+
+      .s02-kicker-pill {
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: linear-gradient(155deg, #ffffff 0%, #f1f0ec 65%, #e5e3de 100%);
+        border: 1.5px solid rgba(255, 255, 255, 0.94);
+        box-shadow:
+          0 14px 30px -10px rgba(22, 20, 16, 0.14),
+          0 2px 0 0 rgba(22, 22, 22, 0.10),
+          inset 0 2px 2px rgba(255, 255, 255, 0.96);
       }
 
       .s02-kicker {
@@ -48,46 +62,69 @@
         font-size: 28px;
         font-weight: 700;
         letter-spacing: 0.16em;
-        color: #484846;
+        color: #363634;
         margin: 0;
         text-transform: uppercase;
       }
 
+      .s02-icon-plaque {
+        width: 240px;
+        height: 240px;
+        border-radius: 44px;
+        background: linear-gradient(155deg, #ffffff 0%, #f3f2ef 60%, #e5e3de 100%);
+        border: 1.5px solid rgba(255, 255, 255, 0.96);
+        box-shadow:
+          0 32px 64px -18px rgba(22, 20, 16, 0.20),
+          0 12px 26px -10px rgba(22, 20, 16, 0.12),
+          0 3px 0 0 rgba(22, 22, 22, 0.10),
+          inset 0 2px 3px rgba(255, 255, 255, 0.98);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
       .s02-headline {
+        width: 680px;
         font-family: "Montserrat", "Inter", sans-serif;
-        font-size: 76px;
+        font-size: 72px;
         font-weight: 800;
         line-height: 1.02;
         letter-spacing: -0.025em;
         color: #161616;
         margin: 0;
         text-transform: uppercase;
+        text-shadow: 0 8px 20px rgba(22, 20, 16, 0.08);
       }
 
       .s02-subcopy {
-        width: 646px;
+        width: 460px;
         font-family: "Inter", sans-serif;
-        font-size: 36px;
+        font-size: 34px;
         font-weight: 400;
-        line-height: 1.38;
+        line-height: 1.35;
         color: #363634;
         margin: 0;
       }
 
       .s02-hairline {
-        width: 650px;
-        height: 2px;
-        background: rgba(22, 22, 22, 0.16);
+        width: 340px;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent 0%, rgba(150, 111, 62, 0.72) 50%, transparent 100%);
       }
 
       .s02-pill {
         display: inline-flex;
         align-items: center;
-        gap: 14px;
-        padding: 16px 34px;
+        justify-content: center;
+        padding: 14px 36px;
         border-radius: 999px;
-        border: 2.5px solid #161616;
-        width: fit-content;
+        background: linear-gradient(155deg, #ffffff 0%, #f1f0ec 65%, #e5e3de 100%);
+        border: 2px solid #161616;
+        box-shadow:
+          0 18px 36px -12px rgba(22, 20, 16, 0.18),
+          0 3px 0 0 rgba(22, 22, 22, 0.14),
+          inset 0 2px 2px rgba(255, 255, 255, 0.98);
         font-family: "Montserrat", "Inter", sans-serif;
         font-size: 30px;
         font-weight: 700;
@@ -97,120 +134,146 @@
       }
 
       .s02-accent {
-        color: #966f3e;
+        color: #8f6838;
       }
 
       #s02-boxes-svg {
-        width: 480px;
-        height: 180px;
+        width: 460px;
+        height: 190px;
         overflow: visible;
       }
 
       #s02-prosper-headline {
-        width: 648px;
+        width: 680px;
+        font-size: 64px;
+      }
+
+      #s02-fg-bokeh {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .s02-orb {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(150, 111, 62, 0.13) 0%, transparent 72%);
       }
     </style>
 
     <div id="s02-curtain">
       <svg id="s02-bg-rings" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+        <defs>
+          <filter id="s02-ring-shadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#161410" flood-opacity="0.08" />
+          </filter>
+          <filter id="s02-obj-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#161410" flood-opacity="0.18" />
+          </filter>
+          <linearGradient id="s02-bronze-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c49b63" />
+            <stop offset="50%" stop-color="#966f3e" />
+            <stop offset="100%" stop-color="#6e4e26" />
+          </linearGradient>
+        </defs>
         <circle
           id="s02-arc-1"
           cx="540"
-          cy="780"
+          cy="720"
           r="500"
           fill="none"
-          stroke="rgba(22,22,22,0.05)"
-          stroke-width="24"
+          stroke="rgba(22,22,22,0.055)"
+          stroke-width="26"
           stroke-dasharray="2200 940"
           stroke-linecap="round"
+          filter="url(#s02-ring-shadow)"
         />
         <circle
           id="s02-arc-2"
           cx="540"
-          cy="780"
+          cy="720"
           r="700"
           fill="none"
-          stroke="rgba(22,22,22,0.04)"
-          stroke-width="20"
+          stroke="rgba(255,255,255,0.65)"
+          stroke-width="18"
           stroke-dasharray="2800 1600"
           stroke-linecap="round"
         />
       </svg>
 
-      <div id="s02-stage">
-        <!-- Beat 2A (0.00 -> 2.60s): Filantropia -->
+      <div id="s02-camera-rig">
         <div id="s02-panel-a" class="s02-panel">
-          <p class="s02-kicker">PROPÓSITO &amp; ENTREGA</p>
-          <svg id="s02-icon-hands" width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-            <polygon
-              id="s02-diamond"
-              points="110,24 166,80 110,136 54,80"
-              fill="none"
-              stroke="#966f3e"
-              stroke-width="4"
-              stroke-linejoin="round"
-            />
-            <path
-              id="s02-cup-left"
-              d="M28,136 C28,176 70,196 110,196"
-              fill="none"
-              stroke="#161616"
-              stroke-width="4"
-              stroke-linecap="round"
-            />
-            <path
-              id="s02-cup-right"
-              d="M192,136 C192,176 150,196 110,196"
-              fill="none"
-              stroke="#161616"
-              stroke-width="4"
-              stroke-linecap="round"
-            />
-            <circle id="s02-heart-dot" cx="110" cy="80" r="10" fill="#161616" />
-          </svg>
+          <div class="s02-kicker-pill"><p class="s02-kicker">PROPÓSITO &amp; ENTREGA</p></div>
+          <div class="s02-icon-plaque" id="s02-plaque-a">
+            <svg id="s02-icon-hands" width="180" height="180" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" filter="url(#s02-obj-shadow)">
+              <polygon
+                id="s02-diamond"
+                points="110,24 166,80 110,136 54,80"
+                fill="rgba(212,180,131,0.16)"
+                stroke="url(#s02-bronze-grad)"
+                stroke-width="5"
+                stroke-linejoin="round"
+              />
+              <path
+                id="s02-cup-left"
+                d="M28,136 C28,176 70,196 110,196"
+                fill="none"
+                stroke="#161616"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+              <path
+                id="s02-cup-right"
+                d="M192,136 C192,176 150,196 110,196"
+                fill="none"
+                stroke="#161616"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+              <circle id="s02-heart-dot" cx="110" cy="80" r="11" fill="#161616" />
+            </svg>
+          </div>
           <h2 class="s02-headline">FILANTROPIA</h2>
           <div class="s02-hairline"></div>
           <p class="s02-subcopy">Gerar impacto gratuito quando essa é a sua escolha.</p>
         </div>
 
-        <!-- Beat 2B (2.50 -> 5.85s): Tempo Doado (refined luxury chronometer icon) -->
         <div id="s02-panel-b" class="s02-panel">
-          <p class="s02-kicker">GESTÃO DE RECURSOS</p>
-          <svg id="s02-icon-clock" width="230" height="230" viewBox="0 0 230 230" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="115" cy="115" r="92" fill="none" stroke="#161616" stroke-width="3.5" />
-            <circle cx="115" cy="115" r="76" fill="none" stroke="rgba(22,22,22,0.14)" stroke-width="1.5" />
-            <!-- Subtle bronze sector wedge beneath crisp clock hands -->
-            <circle
-              id="s02-clock-wedge"
-              cx="115"
-              cy="115"
-              r="38"
-              fill="none"
-              stroke="rgba(150, 111, 62, 0.32)"
-              stroke-width="76"
-              stroke-dasharray="238.76"
-              stroke-dashoffset="238.76"
-              transform="rotate(-90 115 115)"
-            />
-            <!-- Cardinal tick marks -->
-            <line x1="115" y1="26" x2="115" y2="38" stroke="#161616" stroke-width="3" stroke-linecap="round" />
-            <line x1="204" y1="115" x2="192" y2="115" stroke="#161616" stroke-width="3" stroke-linecap="round" />
-            <line x1="115" y1="204" x2="115" y2="192" stroke="#161616" stroke-width="3" stroke-linecap="round" />
-            <line x1="26" y1="115" x2="38" y2="115" stroke="#161616" stroke-width="3" stroke-linecap="round" />
-            <!-- Crisp hands above wedge -->
-            <line x1="115" y1="115" x2="115" y2="54" stroke="#161616" stroke-width="4" stroke-linecap="round" />
-            <line
-              id="s02-clock-hand"
-              x1="115"
-              y1="115"
-              x2="165"
-              y2="145"
-              stroke="#966f3e"
-              stroke-width="4.5"
-              stroke-linecap="round"
-            />
-            <circle cx="115" cy="115" r="7" fill="#161616" />
-          </svg>
+          <div class="s02-kicker-pill"><p class="s02-kicker">GESTÃO DE RECURSOS</p></div>
+          <div class="s02-icon-plaque" id="s02-plaque-b">
+            <svg id="s02-icon-clock" width="188" height="188" viewBox="0 0 230 230" xmlns="http://www.w3.org/2000/svg" filter="url(#s02-obj-shadow)">
+              <circle cx="115" cy="115" r="92" fill="#fbfbfa" stroke="#161616" stroke-width="4" />
+              <circle cx="115" cy="115" r="76" fill="none" stroke="rgba(22,22,22,0.12)" stroke-width="1.5" />
+              <circle
+                id="s02-clock-wedge"
+                cx="115"
+                cy="115"
+                r="38"
+                fill="none"
+                stroke="rgba(150, 111, 62, 0.34)"
+                stroke-width="76"
+                stroke-dasharray="238.76"
+                stroke-dashoffset="238.76"
+                transform="rotate(-90 115 115)"
+              />
+              <line x1="115" y1="26" x2="115" y2="38" stroke="#161616" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="204" y1="115" x2="192" y2="115" stroke="#161616" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="115" y1="204" x2="115" y2="192" stroke="#161616" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="26" y1="115" x2="38" y2="115" stroke="#161616" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="115" y1="115" x2="115" y2="54" stroke="#161616" stroke-width="4.5" stroke-linecap="round" />
+              <line
+                id="s02-clock-hand"
+                x1="115"
+                y1="115"
+                x2="165"
+                y2="145"
+                stroke="url(#s02-bronze-grad)"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+              <circle cx="115" cy="115" r="8" fill="#161616" />
+            </svg>
+          </div>
           <h2 class="s02-headline">
             TEMPO <span class="s02-accent">DOADO</span>
           </h2>
@@ -218,48 +281,47 @@
           <p class="s02-subcopy">Dedicação intencional dentro da sua agenda.</p>
         </div>
 
-        <!-- Beat 2C (5.80 -> 8.75s): Tá tudo bem, faz parte da prosperidade (img_5 aesthetic) -->
         <div id="s02-panel-c" class="s02-panel">
-          <svg id="s02-boxes-svg" viewBox="0 0 480 180" xmlns="http://www.w3.org/2000/svg">
+          <svg id="s02-boxes-svg" viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" filter="url(#s02-obj-shadow)">
             <rect
               id="s02-box-left"
               x="44"
-              y="42"
+              y="52"
               width="96"
               height="96"
-              rx="6"
-              fill="none"
-              stroke="rgba(22,22,22,0.28)"
-              stroke-width="4"
+              rx="14"
+              fill="#f3f2ef"
+              stroke="rgba(22,22,22,0.24)"
+              stroke-width="3.5"
             />
             <rect
               id="s02-box-right"
               x="340"
-              y="42"
+              y="52"
               width="96"
               height="96"
-              rx="6"
-              fill="none"
-              stroke="rgba(22,22,22,0.28)"
-              stroke-width="4"
+              rx="14"
+              fill="#f3f2ef"
+              stroke="rgba(22,22,22,0.24)"
+              stroke-width="3.5"
             />
             <g id="s02-box-center-group">
               <rect
-                x="176"
-                y="24"
-                width="128"
-                height="128"
-                rx="8"
-                fill="#f4f4f2"
+                x="170"
+                y="26"
+                width="140"
+                height="140"
+                rx="20"
+                fill="#ffffff"
                 stroke="#161616"
                 stroke-width="5"
               />
               <path
                 id="s02-check-stroke"
-                d="M210,88 L232,110 L274,62"
+                d="M208,96 L232,120 L276,68"
                 fill="none"
-                stroke="#966f3e"
-                stroke-width="7"
+                stroke="url(#s02-bronze-grad)"
+                stroke-width="8"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
@@ -271,18 +333,34 @@
           </h2>
         </div>
       </div>
+
+      <div id="s02-fg-bokeh" data-layout-ignore>
+        <div id="s02-orb-1" class="s02-orb" style="left: 70px; top: 380px; width: 220px; height: 220px"></div>
+        <div id="s02-orb-2" class="s02-orb" style="left: 790px; top: 960px; width: 250px; height: 250px"></div>
+      </div>
     </div>
 
     <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
     <script>
       (function () {
+        if (window.CustomEase) {
+          gsap.registerPlugin(CustomEase);
+          CustomEase.create("aeExpo", "M0,0 C0.12,0.92 0.22,1 1,1");
+        }
+        const easeOut = window.CustomEase ? "aeExpo" : "expo.out";
         const root = document.querySelector('[data-composition-id="scene-02"]');
         const curtain = root.querySelector("#s02-curtain");
+        const rig = root.querySelector("#s02-camera-rig");
         const arc1 = root.querySelector("#s02-arc-1");
         const arc2 = root.querySelector("#s02-arc-2");
+        const orb1 = root.querySelector("#s02-orb-1");
+        const orb2 = root.querySelector("#s02-orb-2");
         const panelA = root.querySelector("#s02-panel-a");
         const panelB = root.querySelector("#s02-panel-b");
         const panelC = root.querySelector("#s02-panel-c");
+        const plaqueA = root.querySelector("#s02-plaque-a");
+        const plaqueB = root.querySelector("#s02-plaque-b");
 
         const diamond = root.querySelector("#s02-diamond");
         const cupLeft = root.querySelector("#s02-cup-left");
@@ -305,47 +383,51 @@
 
         const tl = gsap.timeline({ paused: true });
 
+        // Expanding solid radial aperture without translucent bleed-through
         tl.fromTo(
           curtain,
-          { clipPath: "inset(0% 0% 0% 100%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.inOut" },
+          { clipPath: "circle(0% at 50% 42%)" },
+          { clipPath: "circle(135% at 50% 42%)", duration: 0.40, ease: "power3.inOut" },
           0,
         );
 
-        tl.fromTo(arc1, { rotation: 0, svgOrigin: "540 780" }, { rotation: 48, duration: 8.75, ease: "none" }, 0);
-        tl.fromTo(arc2, { rotation: 0, svgOrigin: "540 780" }, { rotation: -36, duration: 8.75, ease: "none" }, 0);
+        tl.fromTo(
+          rig,
+          { rotateY: -2.2, rotateX: 2.2, scale: 0.98 },
+          { rotateY: 2.2, rotateX: -1.8, scale: 1.015, duration: 8.70, ease: "sine.inOut" },
+          0,
+        );
+        tl.fromTo(arc1, { rotation: 0, svgOrigin: "540 720" }, { rotation: 54, duration: 8.70, ease: "none" }, 0);
+        tl.fromTo(arc2, { rotation: 0, svgOrigin: "540 720" }, { rotation: -40, duration: 8.70, ease: "none" }, 0);
+        tl.fromTo(orb1, { y: 0, x: 0 }, { y: -90, x: 60, duration: 8.70, ease: "none" }, 0);
+        tl.fromTo(orb2, { y: 0, x: 0 }, { y: 80, x: -70, duration: 8.70, ease: "none" }, 0);
 
         tl.set(panelB, { autoAlpha: 0 }, 0);
         tl.set(panelC, { autoAlpha: 0 }, 0);
 
-        // Beat 2A: Filantropia (draws rapidly so 0.3s+ into scene looks complete)
-        tl.fromTo(panelA, { autoAlpha: 1, x: 0 }, { autoAlpha: 1, x: 0, duration: 0.1 }, 0);
-        tl.fromTo(diamond, { strokeDashoffset: dLen }, { strokeDashoffset: 0, duration: 0.55, ease: "power3.out" }, 0.10);
-        tl.fromTo(cupLeft, { strokeDashoffset: lLen }, { strokeDashoffset: 0, duration: 0.45, ease: "power3.out" }, 0.18);
-        tl.fromTo(cupRight, { strokeDashoffset: rLen }, { strokeDashoffset: 0, duration: 0.45, ease: "power3.out" }, 0.18);
+        tl.fromTo(panelA, { autoAlpha: 0, scale: 1.06 }, { autoAlpha: 1, scale: 1, duration: 0.42, ease: easeOut }, 0.14);
+        tl.fromTo(plaqueA, { rotateX: 14, y: 24 }, { rotateX: 0, y: 0, duration: 0.62, ease: easeOut }, 0.06);
+        tl.fromTo(diamond, { strokeDashoffset: dLen }, { strokeDashoffset: 0, duration: 0.55, ease: easeOut }, 0.14);
+        tl.fromTo(cupLeft, { strokeDashoffset: lLen }, { strokeDashoffset: 0, duration: 0.48, ease: easeOut }, 0.22);
+        tl.fromTo(cupRight, { strokeDashoffset: rLen }, { strokeDashoffset: 0, duration: 0.48, ease: easeOut }, 0.22);
 
-        // Transition 2A -> 2B
-        tl.to(panelA, { x: -80, autoAlpha: 0, duration: 0.28, ease: "power3.in" }, 2.38);
+        tl.to(panelA, { scale: 0.88, rotateX: 10, autoAlpha: 0, duration: 0.34, ease: "power2.in" }, 2.34);
+        tl.fromTo(panelB, { scale: 1.10, rotateX: -10, autoAlpha: 0 }, { scale: 1, rotateX: 0, autoAlpha: 1, duration: 0.46, ease: easeOut }, 2.48);
+        tl.fromTo(plaqueB, { y: 26 }, { y: 0, duration: 0.52, ease: easeOut }, 2.48);
+        tl.fromTo(clockWedge, { strokeDashoffset: 238.76 }, { strokeDashoffset: 138, duration: 1.5, ease: "power2.out" }, 2.68);
+        tl.fromTo(clockHand, { rotation: -35, svgOrigin: "115 115" }, { rotation: 66, duration: 1.5, ease: "power2.out" }, 2.68);
 
-        // Beat 2B: Tempo doado
-        tl.fromTo(panelB, { x: 80, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.38, ease: "expo.out" }, 2.52);
-        tl.fromTo(clockWedge, { strokeDashoffset: 238.76 }, { strokeDashoffset: 145, duration: 1.35, ease: "power2.out" }, 2.70);
-        tl.fromTo(clockHand, { rotation: -35, svgOrigin: "115 115" }, { rotation: 62, duration: 1.35, ease: "power2.out" }, 2.70);
-
-        // Transition 2B -> 2C
-        tl.to(panelB, { y: -56, autoAlpha: 0, duration: 0.26, ease: "power3.in" }, 5.75);
-
-        // Beat 2C: Tá tudo bem, faz parte da prosperidade (headline lands at 6.68s -> >1.8s hold)
-        tl.fromTo(panelC, { y: 46, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.36, ease: "expo.out" }, 5.90);
+        tl.to(panelB, { scale: 0.88, y: -44, autoAlpha: 0, duration: 0.32, ease: "power2.in" }, 5.70);
+        tl.fromTo(panelC, { scale: 1.08, y: 38, autoAlpha: 0 }, { scale: 1, y: 0, autoAlpha: 1, duration: 0.46, ease: easeOut }, 5.84);
         tl.fromTo(
           boxCenter,
-          { rotation: 0, scale: 0.82, svgOrigin: "240 88" },
-          { rotation: -7, scale: 1, duration: 0.52, ease: "back.out(1.7)" },
-          6.00,
+          { rotation: 0, scale: 0.78, svgOrigin: "240 96" },
+          { rotation: -7, scale: 1, duration: 0.58, ease: "back.out(1.65)" },
+          5.96,
         );
-        tl.fromTo(checkStroke, { strokeDashoffset: cLen }, { strokeDashoffset: 0, duration: 0.42, ease: "power3.out" }, 6.14);
-        tl.fromTo(pillOk, { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.4)" }, 6.10);
-        tl.fromTo(prosperHead, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 6.68);
+        tl.fromTo(checkStroke, { strokeDashoffset: cLen }, { strokeDashoffset: 0, duration: 0.42, ease: easeOut }, 6.12);
+        tl.fromTo(pillOk, { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.4)" }, 6.08);
+        tl.fromTo(prosperHead, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: easeOut }, 6.62);
 
         window.__timelines = window.__timelines || {};
         window.__timelines["scene-02"] = tl;

@@ -1,39 +1,23 @@
-# SPEC — Silvane Editorial Motion (9:16 Advertising Film)
+# SPEC — Silvane Editorial Motion v2 (Centered 3D Relief & Fluidity)
 
 ```text
-GOAL:    Deliver an agency-grade 55.488s vertical advertising motion film synced to Silvane's narration,
-         translating her message on value, time prosperity, and positioning into clean editorial graphics,
-         vector diagrams, checklists, and high-contrast visual metaphors — with zero subtitles.
+GOAL:    Deliver a centered, agency-grade 55.488s vertical advertising film synced to Silvane's narration,
+         upgraded with true 3D perspective depth, tactile embossed/beveled surface relief, specular lighting
+         sweeps, and silky After Effects CustomEase fluidity — with zero subtitles.
 OUTPUT:  HyperFrames, 1080 x 1920 (9:16 vertical), 30 fps
 TIME:    55.488s x 30 fps = 1665 frames (exact ffprobe length of voiceover.wav)
-LOOK:    Three cohesive visual worlds derived strictly from ASSETS ANIMACOES (images 01–06), without any
-         third-party logos (SE7EN Gestão / Go Better omitted):
-         1. Light Alabaster Studio (#F2F2F0 center -> #DFDFDC edge), ink #161616, hairline rgba(22,22,22,0.16),
-            giant faint concentric radial arcs (rgba(22,22,22,0.065)), fine-line 2.8px vector icons, tactile
-            36px-radius pill frames, and warm bronze #966F3E focal accent.
-         2. Deep Obsidian Architectural (#111111 -> #222222), ink #F5F5F3, ascending rounded vertical pillars
-            (rgba(255,255,255,0.065)), vertical brushed-silver metallic specular band on right edge (x:876..988),
-            outlined editorial pills (1.8px rgba(245,245,243,0.48)), and champagne-bronze #D4B483 highlight.
-         3. Dark Warm Bronze Luxury (#2C2115 center -> #120E09 edge), warm ivory #F5EFE6, champagne-bronze
-            #D4B483, seeded golden organic flecks, and precision 5-segment D3 circular mandala wheel.
-         Typography: Montserrat (700/800 display uppercase + 500 body), Inter (400/600 lists & pills),
-         EB Garamond (400/700 editorial accents), JetBrains Mono (600/700 kickers, >=28px floor).
-OBJECTS: Geometric orbital rings (Vida/Venda), precision line-art diamond/hands & clock wedge dial,
-         three-box tilted checkmark seal, 5-segment radial wheel (Ganhar/Gastar/Investir/Poupar/Doar),
-         stacked coins + diamond vector icon, hairline-divided time-allocation checklist, rounded blank
-         prompt frame, medical positioning crest + strike bar, connected-nodes emblem + vertical pillars,
-         and 02/05/30 min pills converging into multi-year preparation pillars.
-MOTION:  Entrances: expo.out / power3.out (0.38s–0.65s); tactile checks: back.out(1.6); SVG paths drawn via
-         stroke-dashoffset; radial rings & bars driven continuously via deterministic timeline progress;
-         transitions: directional clip-path wipes (0.35s–0.45s, power3.inOut) and radial scale reveals.
-AUDIO:   Original voiceover.wav only (48kHz stereo PCM, -18.3 LUFS integrated, -3.5 dBTP, 0 clipping).
-         Zero SFX and zero music bed per client specification.
-SAFE:    All readable text, icons, pills, checklists, and diagrams constrained to universal vertical safe
-         box: y in [288, 1248], x in [120, 770] (below y=840) / [120, 880] (above y=840). Floor >= 28px.
-BANNED:  Bottom word-by-word subtitles/captions; third-party logos (SE7EN/Go Better); purple/blue SaaS
-         gradients; neon glow/bloom; floating corner HUD chrome; repetitive fade+y-slide on all beats;
-         network font or script fetches; CSS filters on media.
-QA:      hyperframes lint, hyperframes check --json (0 errors, 0 safe-zone/contrast/floor warnings),
-         hyperframes snapshot --review across scene midpoints, cuts, and 360px phone preview,
-         final render ffprobe + ffmpeg volumedetect + contact-sheet visual inspection.
+LAYOUT:  100% Centered Symmetry along x = 540px (stage left: 192px, width: 696px, align-items: center,
+         text-align: center; vertical spine y: 296..1236 inside universal 9:16 safe band).
+DEPTH:   3-plane optical parallax inside perspective: 1400px camera rig:
+         1. Background (-Z): sculpted embossed rings / symmetrical 3D cylindrical obsidian columns /
+            warm volumetric bronze radial stage moving at 0.35x parallax.
+         2. Midground (Z=0): tactile ceramic alabaster plaques, anodized dark metal cards, sculpted SVG
+            relief icons with <feDropShadow> and metallic gradients, and animated specular light sweeps.
+         3. Foreground (+Z): soft out-of-focus bokeh orbs drifting at 1.4x parallax (data-layout-ignore).
+MOTION:  GSAP CustomEase ("aeExpo": M0,0 C0.12,0.92 0.22,1 1,1; "aeFlow": M0,0 C0.65,0 0.35,1 1,1);
+         continuous gentle camera orbit/scale drift across every scene; organic radial iris & 3D Z-push
+         depth transitions instead of flat rectangular wipes.
+AUDIO:   Original voiceover.wav only (48kHz stereo PCM, -18.3 LUFS, -3.5 dBTP, 0 clipping).
+BANNED:  Off-center left-aligned layout; flat 2D CSS borders without relief/shadows; harsh box wipes;
+         subtitles/captions; third-party logos; network fetches.
 ```

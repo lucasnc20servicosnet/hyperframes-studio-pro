@@ -1,23 +1,22 @@
-# REVIEW — Silvane Editorial Motion
+# REVIEW — Silvane Editorial Motion (v2 Centralizado, Relevo & Profundidade)
 
-## Decisões Criativas
+## Decisões Criativas (v2)
 - **Formato e Escopo:** 1 filme vertical contínuo (`1080×1920`, `30 fps`, `55.488s`, `1665` frames) sincronizado integralmente à locução original (`voiceover.wav`), estruturado em 8 sub-composições modulares independentes em `compositions/scene-01.html`..`scene-08.html`.
-- **Conceito Visual:** Fidelidade direta à linguagem das imagens 01–06 (`ASSETS ANIMACOES`), alternando os 3 mundos visuais:
-  1. *Light Alabaster Studio* (`#F2F2F0 → #DFDFDC`) com arcos concêntricos sutis (`img_2`), ícones vetoriais de linha fina (`img_4`), checklists com filetes `1px` (`img_4`) e caixas/pílulas arredondadas com check inclinado (`img_5`).
-  2. *Dark Warm Bronze Luxury* (`#2C2115 → #120E09`) com partículas douradas determinísticas (`mulberry32`) e mandala circular D3 de 5 segmentos (`img_1`) iluminando em sincronia exata com *"ganhar, gastar, investir, poupar e doar"*.
-  3. *Deep Obsidian Architectural* (`#111111 → #222222`) com feixe metálico vertical à direita (`img_6`), pilares arredondados ascendentes e pílulas contornadas (`img_3`), além do emblema de nós conectados (`img_6`).
-- **Neutralidade e Restrições Respeitadas:** Zero legendas de rodapé; zero marcas de terceiros (`SE7EN Gestão` / `Go Better` removidas); áudio original puro sem SFX nem trilha musical.
+- **Alinhamento Simétrico & Safe-Zone:** Todas as 8 cenas são rigorosamente centralizadas no eixo `x = 540px` com enquadramento ajustado ao safe-zone vertical completo (incluindo o recorte inferior do TikTok abaixo de `y = 840px`).
+- **Fluidez, Relevo e Profundidade 3D:**
+  - *Motion Design:* `gsap.registerPlugin(CustomEase)` com curva orgânica própria (`cubic-bezier` fluida para desaceleração física e recuo suave).
+  - *Profundidade Espacial:* Câmera 3D dedicada por cena (`perspective: 1400px`, micro-deriva contínua `rotateX` / `rotateY` / `scale`), múltiplas camadas em paralaxe (anéis rotativos, orbs bokeh com blur em planos distintos, pilares esculturais flanqueando as extremidades no mundo Obsidiana).
+  - *Relevo Tátil:* Placas e cartões com chanfro especular (`inset 0 2px 3px`), bordas em alto-relevo (`1.5px–2px`), sombras multicamadas calibradas ao plano de luz, medalhão D3 chanfrado em bronze e filtros `feDropShadow` nativos no SVG.
+- **Conceito Visual e Restrições Respeitadas:** Fidelidade direta aos 3 mundos das referências `01–06` (*Alabaster*, *Warm Bronze*, *Deep Obsidian*); zero legendas; zero marcas de terceiros (`SE7EN Gestão` / `Go Better` removidas); áudio original puro sem SFX nem trilha musical.
 
-## Problemas Identificados e Corrigidos na Revisão
-1. **`t=10.35s` (P0):** Removido o portal duplicado em `scene-02` que gerava dupla exposição sobre `scene-03`; substituído por íris radial sólida em `#s03-stage-bg`.
-2. **`t=1.15s` (P0):** Reposicionados os rótulos `VIDA` e `VENDA` acima dos círculos na `scene-01` para evitar colisão de traço na convergência e removida chamada redundante de `fromTo` em `0s`.
-3. **`t=28.35s / 34.65s` (P0):** Estendida a altura da faixa metálica vertical (`top: -220px; height: 2360px`) em `scene-06`/`scene-07` e aplicada continuidade interna do mundo Obsidiana entre os atos 06 e 07.
-4. **Pacing & Leitura (P1):** Antecipada a entrada dos vetores em `scene-04`/`scene-05`/`scene-06`/`scene-07` e coreografado o fechamento das arestas de nós em `scene-07` (`1.90s`) para eliminar todos os avisos de `line_unread` e `dead_stretch`.
+## Problemas Identificados e Corrigidos na Revisão v2
+1. **Ghosting em Cortinas Radiais (P0):** Removido o fade `opacity: 0 -> 1` que gerava dupla exposição sobre a cena anterior durante a expansão do `clipPath: circle(...)` nas cenas `02`, `03`, `04`, `06` e `08`; mantidas cortinas sólidas em `opacity: 1` com abertura radial limpa a partir de `0%`.
+2. **Transição `scene-04 -> scene-05` (`t=22.35s`, P0):** Antecipada a saída da `scene-04` (`3.64 -> 3.92s`) e aplicada íris radial sólida na `scene-05` para eliminar texto fantasma sob `ADMINISTRAR SUA AGENDA`.
+3. **Continuidade `scene-06 -> scene-07` (`t=34.65s`, P0):** Mantido `#s07-curtain` em `opacity: 1` desde `t=0` com entrada imediata de `02 · BEM REMUNERADO`, eliminando quadro vazio no corte interno Obsidiana.
+4. **Higiene Mobile (`craft` & `layout`, P1):** Elevados kickers e rótulos de leitura para `29.5–30px` (acima do piso `28px` mesmo em escala `0.96`), antecipada entrada de `ESTUDO PROFUNDO` (`scene-07`, `>2.1s` em tela) e ajustada largura/altura de `TEMPO = DINHEIRO` (`scene-04`) para caber inteiramente no safe-zone.
 
 ## Verificações Executadas e Escopo Remoto
-- `hyperframes check --json`: **0 erros, 0 avisos** (`lint`, `runtime`, `layout`, `contrast` 5/5, `craft` 444 amostras, `audio`).
-- `hyperframes snapshot --review` + `snapshot --at`: inspeção visual real de `review-beats.jpg`, `review-phone.jpg` (360px) e todas as 14 tiras de corte (`review-seam-01`..`14`).
+- `hyperframes check --json`: **0 erros, 0 avisos** em todas as categorias (`lint`, `runtime`, `layout`, `motion`, `contrast`, `craft` 444 amostras e `audio`).
+- `hyperframes snapshot --review`: inspeção visual real de `review-beats.jpg`, `review-phone.jpg` (`360px`) e todas as 14 tiras de corte (`review-seam-01`..`14`).
 - Áudio validado objetivamente via `ffprobe`, `ffmpeg -af volumedetect` e `hyperframes audio` (sem reprodução física por limitação de hardware headless na VM remota).
 
-## Ponto Mais Fraco / Próxima Evolução Opcional
-- A cena 01 (`0.00s–2.35s`) é muito curta pela cadência natural da primeira frase (*"Organizar a vida é organizar a venda"* em `1.96s`), exigindo troca rápida entre `VIDA` e `VENDA`; caso o cliente queira maior impacto no gancho, pode-se aplicar um leve respiro antes de `2.02s` ou reforçar com corte seco rítmico.

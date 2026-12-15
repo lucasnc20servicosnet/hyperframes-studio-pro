@@ -8,13 +8,13 @@
         background: transparent;
         color: #161616;
         font-family: "Montserrat", "Inter", sans-serif;
+        perspective: 1400px;
       }
 
       #s08-curtain {
         position: absolute;
         inset: 0;
-        background: radial-gradient(circle at 50% 44%, #f4f4f2 0%, #eaeae7 58%, #dbdbd7 100%);
-        box-shadow: -30px 0 80px rgba(0, 0, 0, 0.24);
+        background: radial-gradient(circle at 50% 42%, #f7f7f5 0%, #eae9e5 56%, #d8d7d2 100%);
       }
 
       #s08-rings {
@@ -23,12 +23,13 @@
         pointer-events: none;
       }
 
-      #s08-stage {
+      #s08-camera-rig {
         position: absolute;
-        left: 124px;
-        top: 296px;
-        width: 752px;
-        height: 940px;
+        left: 192px;
+        top: 306px;
+        width: 696px;
+        height: 760px;
+        transform-style: preserve-3d;
       }
 
       #s08-act-a {
@@ -36,8 +37,21 @@
         inset: 0;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        gap: 32px;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        gap: 28px;
+      }
+
+      .s08-kicker-pill {
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: linear-gradient(155deg, #ffffff 0%, #f1f0ec 65%, #e5e3de 100%);
+        border: 1.5px solid rgba(255, 255, 255, 0.94);
+        box-shadow:
+          0 14px 30px -10px rgba(22, 20, 16, 0.14),
+          0 2px 0 0 rgba(22, 22, 22, 0.10),
+          inset 0 2px 2px rgba(255, 255, 255, 0.96);
       }
 
       .s08-kicker {
@@ -45,35 +59,42 @@
         font-size: 28px;
         font-weight: 700;
         letter-spacing: 0.16em;
-        color: #484846;
+        color: #363634;
         margin: 0;
         text-transform: uppercase;
       }
 
       #s08-a-title {
         font-family: "Montserrat", "Inter", sans-serif;
-        font-size: 58px;
+        font-size: 56px;
         font-weight: 800;
         line-height: 1.06;
         color: #161616;
         margin: 0;
         text-transform: uppercase;
+        text-shadow: 0 8px 20px rgba(22, 20, 16, 0.08);
       }
 
       #s08-min-row {
         display: flex;
         flex-direction: column;
-        gap: 18px;
-        align-items: flex-start;
+        gap: 16px;
+        align-items: center;
+        width: 460px;
       }
 
       .s08-min-pill {
-        padding: 18px 34px;
-        border: 2.5px solid #161616;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.62);
+        width: 100%;
+        padding: 18px 30px;
+        border-radius: 22px;
+        background: linear-gradient(155deg, #ffffff 0%, #f3f2ef 60%, #e6e4df 100%);
+        border: 2px solid #161616;
+        box-shadow:
+          0 24px 48px -14px rgba(22, 20, 16, 0.18),
+          0 3px 0 0 rgba(22, 22, 22, 0.14),
+          inset 0 2px 2px rgba(255, 255, 255, 0.98);
         font-family: "Montserrat", "Inter", sans-serif;
-        font-size: 42px;
+        font-size: 38px;
         font-weight: 800;
         color: #161616;
       }
@@ -83,18 +104,21 @@
         inset: 0;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        gap: 24px;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        gap: 20px;
       }
 
       #s08-min-ref {
         display: inline-flex;
         align-items: center;
-        gap: 12px;
-        padding: 10px 22px;
+        justify-content: center;
+        padding: 10px 26px;
         border-radius: 999px;
-        border: 2px solid rgba(22, 22, 22, 0.28);
-        width: fit-content;
+        background: linear-gradient(155deg, #ffffff 0%, #f1f0ec 65%, #e5e3de 100%);
+        border: 1.5px solid rgba(22, 22, 22, 0.24);
+        box-shadow: 0 10px 24px -8px rgba(22, 20, 16, 0.12);
         font-family: "JetBrains Mono", monospace;
         font-size: 28px;
         font-weight: 700;
@@ -103,40 +127,44 @@
 
       #s08-b-hero {
         font-family: "Montserrat", "Inter", sans-serif;
-        font-size: 82px;
+        font-size: 76px;
         font-weight: 800;
         line-height: 0.96;
         letter-spacing: -0.03em;
         color: #161616;
         margin: 0;
         text-transform: uppercase;
+        text-shadow: 0 10px 24px rgba(22, 20, 16, 0.10);
       }
 
       #s08-b-hero span {
-        color: #966f3e;
+        color: #8f6838;
       }
 
       #s08-pillars-list {
         display: flex;
         flex-direction: column;
-        width: 650px;
+        gap: 12px;
+        width: 472px;
       }
 
       .s08-ev-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 20px 0;
-        border-top: 2px solid rgba(22, 22, 22, 0.14);
-      }
-
-      .s08-ev-row:last-child {
-        border-bottom: 2px solid rgba(22, 22, 22, 0.14);
+        padding: 16px 24px;
+        border-radius: 20px;
+        background: linear-gradient(155deg, #ffffff 0%, #f3f2ef 60%, #e7e5e0 100%);
+        border: 1.5px solid rgba(255, 255, 255, 0.96);
+        box-shadow:
+          0 20px 42px -12px rgba(22, 20, 16, 0.16),
+          0 3px 0 0 rgba(22, 22, 22, 0.10),
+          inset 0 2px 2px rgba(255, 255, 255, 0.98);
       }
 
       .s08-ev-label {
         font-family: "Inter", sans-serif;
-        font-size: 34px;
+        font-size: 30px;
         font-weight: 600;
         color: #161616;
         margin: 0;
@@ -146,20 +174,25 @@
         font-family: "JetBrains Mono", monospace;
         font-size: 28px;
         font-weight: 700;
-        color: #966f3e;
+        color: #8f6838;
       }
 
       #s08-payoff-box {
-        width: 650px;
-        padding: 26px 30px;
-        border-radius: 22px;
+        width: 472px;
+        padding: 22px 26px;
+        border-radius: 26px;
+        background: linear-gradient(155deg, #fffdf9 0%, #f5efe4 60%, #eadfcb 100%);
         border: 2.5px solid #966f3e;
-        background: rgba(150, 111, 62, 0.10);
+        box-shadow:
+          0 34px 68px -16px rgba(150, 111, 62, 0.28),
+          0 12px 28px -8px rgba(22, 20, 16, 0.14),
+          0 4px 0 0 rgba(150, 111, 62, 0.28),
+          inset 0 2px 3px rgba(255, 255, 255, 0.98);
       }
 
       #s08-payoff-text {
         font-family: "Montserrat", "Inter", sans-serif;
-        font-size: 36px;
+        font-size: 32px;
         font-weight: 800;
         line-height: 1.18;
         color: #161616;
@@ -168,39 +201,57 @@
       }
 
       #s08-payoff-text span {
-        color: #966f3e;
+        color: #8f6838;
+      }
+
+      #s08-fg-bokeh {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .s08-orb {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(150, 111, 62, 0.14) 0%, transparent 72%);
       }
     </style>
 
     <div id="s08-curtain">
       <svg id="s08-rings" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+        <defs>
+          <filter id="s08-ring-shadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#161410" flood-opacity="0.08" />
+          </filter>
+        </defs>
         <circle
           id="s08-arc-1"
           cx="540"
-          cy="780"
+          cy="720"
           r="500"
           fill="none"
           stroke="rgba(22,22,22,0.055)"
           stroke-width="26"
           stroke-dasharray="2240 900"
           stroke-linecap="round"
+          filter="url(#s08-ring-shadow)"
         />
         <circle
           id="s08-arc-2"
           cx="540"
-          cy="780"
+          cy="720"
           r="690"
           fill="none"
-          stroke="rgba(22,22,22,0.045)"
-          stroke-width="20"
+          stroke="rgba(255,255,255,0.65)"
+          stroke-width="18"
           stroke-dasharray="2700 1630"
           stroke-linecap="round"
         />
       </svg>
 
-      <div id="s08-stage">
+      <div id="s08-camera-rig">
         <div id="s08-act-a">
-          <p class="s08-kicker">A ILUSÃO DO IMEDIATO</p>
+          <div class="s08-kicker-pill"><p class="s08-kicker">A ILUSÃO DO IMEDIATO</p></div>
           <h2 id="s08-a-title">ME RESPONDE<br />RÁPIDO EM...</h2>
 
           <div id="s08-min-row">
@@ -236,15 +287,29 @@
           </div>
         </div>
       </div>
+
+      <div id="s08-fg-bokeh" data-layout-ignore>
+        <div id="s08-orb-1" class="s08-orb" style="left: 50px; top: 320px; width: 240px; height: 240px"></div>
+        <div id="s08-orb-2" class="s08-orb" style="left: 780px; top: 1020px; width: 260px; height: 260px"></div>
+      </div>
     </div>
 
     <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
     <script>
       (function () {
+        if (window.CustomEase) {
+          gsap.registerPlugin(CustomEase);
+          CustomEase.create("aeExpo", "M0,0 C0.12,0.92 0.22,1 1,1");
+        }
+        const easeOut = window.CustomEase ? "aeExpo" : "expo.out";
         const root = document.querySelector('[data-composition-id="scene-08"]');
         const curtain = root.querySelector("#s08-curtain");
+        const rig = root.querySelector("#s08-camera-rig");
         const arc1 = root.querySelector("#s08-arc-1");
         const arc2 = root.querySelector("#s08-arc-2");
+        const orb1 = root.querySelector("#s08-orb-1");
+        const orb2 = root.querySelector("#s08-orb-2");
         const actA = root.querySelector("#s08-act-a");
         const actB = root.querySelector("#s08-act-b");
 
@@ -263,46 +328,47 @@
 
         tl.fromTo(
           curtain,
-          { clipPath: "inset(0% 0% 0% 100%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.36, ease: "power3.inOut" },
+          { clipPath: "circle(0% at 50% 42%)" },
+          { clipPath: "circle(135% at 50% 42%)", duration: 0.40, ease: "power3.inOut" },
           0,
         );
 
-        tl.fromTo(arc1, { rotation: 0, svgOrigin: "540 780" }, { rotation: 64, duration: 14.188, ease: "none" }, 0);
-        tl.fromTo(arc2, { rotation: 0, svgOrigin: "540 780" }, { rotation: -48, duration: 14.188, ease: "none" }, 0);
+        tl.fromTo(
+          rig,
+          { rotateX: 3, rotateY: -2, scale: 0.96 },
+          { rotateX: -1.5, rotateY: 2, scale: 1.015, duration: 14.188, ease: "sine.inOut" },
+          0,
+        );
+        tl.fromTo(arc1, { rotation: 0, svgOrigin: "540 720" }, { rotation: 72, duration: 14.188, ease: "none" }, 0);
+        tl.fromTo(arc2, { rotation: 0, svgOrigin: "540 720" }, { rotation: -54, duration: 14.188, ease: "none" }, 0);
+        tl.fromTo(orb1, { y: 0, x: 0 }, { y: -110, x: 75, duration: 14.188, ease: "none" }, 0);
+        tl.fromTo(orb2, { y: 0, x: 0 }, { y: 95, x: -80, duration: 14.188, ease: "none" }, 0);
 
         tl.set(actB, { autoAlpha: 0 }, 0);
-        tl.fromTo(actA, { autoAlpha: 1, y: 0 }, { autoAlpha: 1, y: 0, duration: 0.1 }, 0);
+        tl.fromTo(actA, { autoAlpha: 0, scale: 1.06 }, { autoAlpha: 1, scale: 1, duration: 0.40, ease: easeOut }, 0.14);
 
-        // Pills appear gently waiting at low contrast at 0.25s, then snap to full contrast on exact spoken counts
-        tl.fromTo([min2, min5, min30], { opacity: 0.22, x: 0 }, { opacity: 0.22, x: 0, duration: 0.25 }, 0.18);
-        tl.to(min2, { opacity: 1, scale: 1.03, transformOrigin: "left center", duration: 0.28, ease: "expo.out" }, 2.90);
-        tl.to(min2, { scale: 1, duration: 0.2 }, 3.25);
-        tl.to(min5, { opacity: 1, scale: 1.03, transformOrigin: "left center", duration: 0.28, ease: "expo.out" }, 3.64);
-        tl.to(min5, { scale: 1, duration: 0.2 }, 3.98);
-        tl.to(min30, { opacity: 1, scale: 1.03, transformOrigin: "left center", duration: 0.28, ease: "expo.out" }, 4.42);
-        tl.to(min30, { scale: 1, duration: 0.2 }, 4.78);
+        tl.fromTo([min2, min5, min30], { opacity: 0.28, scale: 0.94 }, { opacity: 0.28, scale: 0.94, duration: 0.25 }, 0.16);
+        tl.to(min2, { opacity: 1, scale: 1.05, duration: 0.34, ease: "back.out(1.6)" }, 2.90);
+        tl.to(min2, { scale: 1, duration: 0.24 }, 3.28);
+        tl.to(min5, { opacity: 1, scale: 1.05, duration: 0.34, ease: "back.out(1.6)" }, 3.64);
+        tl.to(min5, { scale: 1, duration: 0.24 }, 4.02);
+        tl.to(min30, { opacity: 1, scale: 1.05, duration: 0.34, ease: "back.out(1.6)" }, 4.42);
+        tl.to(min30, { scale: 1, duration: 0.24 }, 4.82);
 
-        // Scale contrast handoff at 5.38s
-        tl.to(actA, { scale: 0.88, y: -42, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 5.30);
-        tl.fromTo(actB, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1 }, 5.42);
+        tl.to(actA, { scale: 0.84, rotateX: 12, autoAlpha: 0, duration: 0.34, ease: "power2.in" }, 5.28);
+        tl.fromTo(actB, { scale: 1.10, rotateX: -10, autoAlpha: 0 }, { scale: 1, rotateX: 0, autoAlpha: 1, duration: 0.48, ease: easeOut }, 5.42);
 
-        tl.fromTo(minRef, { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 5.44);
-        tl.fromTo(
-          bHero,
-          { y: 36, clipPath: "inset(100% 0% 0% 0%)", opacity: 0 },
-          { y: 0, clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.5, ease: "expo.out" },
-          5.50,
-        );
+        tl.fromTo(minRef, { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: easeOut }, 5.44);
+        tl.fromTo(bHero, { y: 32, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.52, ease: easeOut }, 5.48);
 
-        tl.fromTo(ev1, { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 7.80);
-        tl.fromTo(ev2, { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 9.36);
-        tl.fromTo(ev3, { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 10.50);
+        tl.fromTo(ev1, { y: 24, rotateX: 12, opacity: 0 }, { y: 0, rotateX: 0, opacity: 1, duration: 0.44, ease: easeOut }, 7.80);
+        tl.fromTo(ev2, { y: 24, rotateX: 12, opacity: 0 }, { y: 0, rotateX: 0, opacity: 1, duration: 0.44, ease: easeOut }, 9.36);
+        tl.fromTo(ev3, { y: 24, rotateX: 12, opacity: 0 }, { y: 0, rotateX: 0, opacity: 1, duration: 0.44, ease: easeOut }, 10.50);
 
         tl.fromTo(
           payoff,
-          { clipPath: "inset(0% 50% 0% 50%)", opacity: 0, y: 18 },
-          { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, y: 0, duration: 0.55, ease: "expo.out" },
+          { scale: 0.88, rotateX: 14, opacity: 0, y: 24 },
+          { scale: 1, rotateX: 0, opacity: 1, y: 0, duration: 0.62, ease: easeOut },
           11.40,
         );
 

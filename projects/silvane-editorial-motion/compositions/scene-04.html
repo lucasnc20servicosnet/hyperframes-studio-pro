@@ -8,13 +8,13 @@
         background: transparent;
         color: #161616;
         font-family: "Montserrat", "Inter", sans-serif;
+        perspective: 1400px;
       }
 
       #s04-curtain {
         position: absolute;
         inset: 0;
-        background: radial-gradient(circle at 50% 44%, #f4f4f2 0%, #ebebea 58%, #dcdcd8 100%);
-        box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.22);
+        background: radial-gradient(circle at 50% 42%, #f7f7f5 0%, #eae9e5 56%, #d8d7d2 100%);
       }
 
       #s04-rings {
@@ -23,58 +23,93 @@
         pointer-events: none;
       }
 
-      #s04-stage {
+      #s04-camera-rig {
         position: absolute;
-        left: 124px;
-        top: 296px;
-        width: 752px;
-        height: 940px;
+        left: 192px;
+        top: 306px;
+        width: 696px;
+        height: 760px;
+        transform-style: preserve-3d;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        gap: 36px;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        gap: 24px;
+      }
+
+      #s04-kicker-pill {
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: linear-gradient(155deg, #ffffff 0%, #f1f0ec 65%, #e5e3de 100%);
+        border: 1.5px solid rgba(255, 255, 255, 0.94);
+        box-shadow:
+          0 14px 30px -10px rgba(22, 20, 16, 0.14),
+          0 2px 0 0 rgba(22, 22, 22, 0.10),
+          inset 0 2px 2px rgba(255, 255, 255, 0.96);
       }
 
       #s04-kicker {
         font-family: "JetBrains Mono", monospace;
-        font-size: 28px;
+        font-size: 30px;
         font-weight: 700;
-        letter-spacing: 0.16em;
-        color: #484846;
+        letter-spacing: 0.14em;
+        color: #363634;
         margin: 0;
         text-transform: uppercase;
       }
 
+      #s04-coins-plaque {
+        width: 260px;
+        height: 224px;
+        border-radius: 44px;
+        background: linear-gradient(155deg, #ffffff 0%, #f3f2ef 60%, #e5e3de 100%);
+        border: 1.5px solid rgba(255, 255, 255, 0.96);
+        box-shadow:
+          0 34px 66px -18px rgba(22, 20, 16, 0.20),
+          0 12px 26px -10px rgba(22, 20, 16, 0.12),
+          0 3px 0 0 rgba(22, 22, 22, 0.10),
+          inset 0 2px 3px rgba(255, 255, 255, 0.98);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
       #s04-coins-svg {
-        width: 240px;
-        height: 220px;
+        width: 196px;
+        height: 180px;
         overflow: visible;
       }
 
       #s04-subtitle {
-        width: 650px;
+        width: 560px;
         font-family: "Inter", sans-serif;
-        font-size: 38px;
+        font-size: 34px;
         font-weight: 500;
         color: #363634;
         margin: 0;
       }
 
       #s04-equation-card {
-        width: 650px;
-        padding: 34px 30px;
-        border-radius: 28px;
-        border: 2.5px solid #161616;
-        background: rgba(255, 255, 255, 0.58);
+        width: 590px;
+        padding: 20px 24px;
+        border-radius: 26px;
+        background: linear-gradient(155deg, #ffffff 0%, #f3f2ef 60%, #e6e4df 100%);
+        border: 2px solid #161616;
+        box-shadow:
+          0 30px 60px -16px rgba(22, 20, 16, 0.22),
+          0 10px 24px -8px rgba(22, 20, 16, 0.12),
+          0 3px 0 0 rgba(22, 22, 22, 0.14),
+          inset 0 2px 3px rgba(255, 255, 255, 0.98);
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 14px;
+        justify-content: center;
+        gap: 16px;
       }
 
       .s04-term {
         font-family: "Montserrat", "Inter", sans-serif;
-        font-size: 54px;
+        font-size: 46px;
         font-weight: 800;
         letter-spacing: -0.02em;
         color: #161616;
@@ -82,66 +117,85 @@
       }
 
       .s04-term-bronze {
-        color: #966f3e;
+        color: #8f6838;
       }
 
       #s04-eq-seal {
-        width: 64px;
-        height: 64px;
+        width: 54px;
+        height: 54px;
         border-radius: 50%;
-        background: #966f3e;
-        color: #f5efe6;
+        background: linear-gradient(145deg, #b88c52, #7a582e);
+        box-shadow:
+          0 10px 22px rgba(150, 111, 62, 0.42),
+          inset 0 2px 2px rgba(255, 240, 214, 0.6);
+        color: #f8f5ef;
         display: flex;
         align-items: center;
         justify-content: center;
         font-family: "Montserrat", "Inter", sans-serif;
-        font-size: 42px;
+        font-size: 40px;
         font-weight: 800;
         flex-shrink: 0;
       }
 
       #s04-hairline {
-        width: 650px;
-        height: 2px;
-        background: rgba(22, 22, 22, 0.16);
-        transform-origin: left center;
+        width: 340px;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent 0%, rgba(150, 111, 62, 0.72) 50%, transparent 100%);
       }
     </style>
 
     <div id="s04-curtain">
       <svg id="s04-rings" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+        <defs>
+          <filter id="s04-ring-shadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#161410" flood-opacity="0.08" />
+          </filter>
+          <filter id="s04-obj-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#161410" flood-opacity="0.16" />
+          </filter>
+          <linearGradient id="s04-bronze-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c49b63" />
+            <stop offset="50%" stop-color="#966f3e" />
+            <stop offset="100%" stop-color="#6e4e26" />
+          </linearGradient>
+        </defs>
         <circle
           id="s04-arc-1"
           cx="540"
-          cy="780"
+          cy="720"
           r="520"
           fill="none"
-          stroke="rgba(22,22,22,0.05)"
-          stroke-width="22"
+          stroke="rgba(22,22,22,0.055)"
+          stroke-width="24"
           stroke-dasharray="2350 920"
           stroke-linecap="round"
+          filter="url(#s04-ring-shadow)"
         />
       </svg>
 
-      <div id="s04-stage">
-        <p id="s04-kicker">PROSPERIDADE DO TEMPO</p>
+      <div id="s04-camera-rig">
+        <div id="s04-kicker-pill"><p id="s04-kicker">PROSPERIDADE DO TEMPO</p></div>
 
-        <svg id="s04-coins-svg" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">
-          <polygon
-            id="s04-diamond"
-            points="164,18 196,52 164,86 132,52"
-            fill="none"
-            stroke="#966f3e"
-            stroke-width="4"
-            stroke-linejoin="round"
-          />
-          <ellipse id="s04-c1" cx="76" cy="116" rx="52" ry="18" fill="none" stroke="#161616" stroke-width="4" />
-          <path id="s04-c2" d="M24,116 L24,174 A52,18 0 0,0 128,174 L128,116" fill="none" stroke="#161616" stroke-width="4" />
-          <path id="s04-c3" d="M24,136 A52,18 0 0,0 128,136" fill="none" stroke="#161616" stroke-width="4" />
-          <path id="s04-c4" d="M24,156 A52,18 0 0,0 128,156" fill="none" stroke="#161616" stroke-width="4" />
-          <ellipse id="s04-c5" cx="176" cy="144" rx="44" ry="15" fill="none" stroke="#161616" stroke-width="4" />
-          <path id="s04-c6" d="M132,144 L132,174 A44,15 0 0,0 220,174 L220,144" fill="none" stroke="#161616" stroke-width="4" />
-        </svg>
+        <div id="s04-coins-plaque">
+          <svg id="s04-coins-svg" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" filter="url(#s04-obj-shadow)">
+            <polygon
+              id="s04-diamond"
+              points="164,18 196,52 164,86 132,52"
+              fill="rgba(212,180,131,0.22)"
+              stroke="url(#s04-bronze-grad)"
+              stroke-width="4.5"
+              stroke-linejoin="round"
+            />
+            <ellipse id="s04-c1" cx="76" cy="116" rx="52" ry="18" fill="#ffffff" stroke="#161616" stroke-width="4" />
+            <path id="s04-c2" d="M24,116 L24,174 A52,18 0 0,0 128,174 L128,116" fill="rgba(235,233,228,0.8)" stroke="#161616" stroke-width="4" />
+            <path id="s04-c3" d="M24,136 A52,18 0 0,0 128,136" fill="none" stroke="#161616" stroke-width="4" />
+            <path id="s04-c4" d="M24,156 A52,18 0 0,0 128,156" fill="none" stroke="#161616" stroke-width="4" />
+            <ellipse id="s04-c5" cx="176" cy="144" rx="44" ry="15" fill="#ffffff" stroke="#161616" stroke-width="4" />
+            <path id="s04-c6" d="M132,144 L132,174 A44,15 0 0,0 220,174 L220,144" fill="rgba(235,233,228,0.8)" stroke="#161616" stroke-width="4" />
+          </svg>
+        </div>
 
         <p id="s04-subtitle">Cada hora carrega valor de entrega.</p>
 
@@ -156,11 +210,18 @@
     </div>
 
     <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
     <script>
       (function () {
+        if (window.CustomEase) {
+          gsap.registerPlugin(CustomEase);
+          CustomEase.create("aeExpo", "M0,0 C0.12,0.92 0.22,1 1,1");
+        }
+        const easeOut = window.CustomEase ? "aeExpo" : "expo.out";
         const root = document.querySelector('[data-composition-id="scene-04"]');
         const curtain = root.querySelector("#s04-curtain");
-        const stage = root.querySelector("#s04-stage");
+        const rig = root.querySelector("#s04-camera-rig");
+        const plaque = root.querySelector("#s04-coins-plaque");
         const arc1 = root.querySelector("#s04-arc-1");
         const diamond = root.querySelector("#s04-diamond");
         const coinPaths = ["#s04-c1", "#s04-c2", "#s04-c3", "#s04-c4", "#s04-c5", "#s04-c6"].map((s) =>
@@ -183,47 +244,52 @@
 
         tl.fromTo(
           curtain,
-          { clipPath: "inset(0% 0% 100% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.inOut" },
+          { clipPath: "circle(0% at 50% 41%)" },
+          { clipPath: "circle(135% at 50% 41%)", duration: 0.40, ease: "power3.inOut" },
           0,
         );
 
-        tl.fromTo(arc1, { rotation: 0, svgOrigin: "540 780" }, { rotation: 28, duration: 4.15, ease: "none" }, 0);
+        // Drift ends cleanly at 3.62s before exit at 3.64s (clears at 22.42s before scene-05 panelA)
+        tl.fromTo(
+          rig,
+          { rotateX: 3, rotateY: 2, scale: 0.96 },
+          { rotateX: -2, rotateY: -2, scale: 1.01, duration: 3.62, ease: "sine.inOut" },
+          0,
+        );
+        tl.fromTo(arc1, { rotation: 0, svgOrigin: "540 720" }, { rotation: 34, duration: 4.15, ease: "none" }, 0);
 
-        // Faster icon draw so Scene 04 reads rich & complete immediately at +0.30s
+        tl.fromTo(plaque, { y: 24, rotateX: 12, scale: 0.92, opacity: 0 }, { y: 0, rotateX: 0, scale: 1, opacity: 1, duration: 0.48, ease: easeOut }, 0.12);
         coinPaths.forEach((p, idx) => {
           tl.fromTo(
             p,
             { strokeDashoffset: cLens[idx] },
-            { strokeDashoffset: 0, duration: 0.32, ease: "power3.out" },
-            0.06 + idx * 0.04,
+            { strokeDashoffset: 0, duration: 0.34, ease: easeOut },
+            0.14 + idx * 0.04,
           );
         });
         tl.fromTo(
           diamond,
-          { strokeDashoffset: dLen, y: 10 },
-          { strokeDashoffset: 0, y: 0, duration: 0.38, ease: "back.out(1.5)" },
-          0.16,
+          { strokeDashoffset: dLen, y: 12 },
+          { strokeDashoffset: 0, y: 0, duration: 0.42, ease: "back.out(1.5)" },
+          0.20,
         );
-        tl.fromTo(sub, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.18);
+        tl.fromTo(sub, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.38, ease: easeOut }, 0.24);
 
-        // Equation card pops cleanly on cue ("porque tempo é dinheiro")
         tl.fromTo(
           eqCard,
-          { clipPath: "inset(0% 50% 0% 50%)", opacity: 0 },
-          { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.44, ease: "expo.out" },
-          2.18,
+          { scale: 0.88, rotateX: 14, opacity: 0, y: 26 },
+          { scale: 1, rotateX: 0, opacity: 1, y: 0, duration: 0.52, ease: easeOut },
+          2.16,
         );
         tl.fromTo(
           eqSeal,
-          { scale: 0.3, rotation: -90 },
-          { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.7)" },
-          2.28,
+          { scale: 0.3, rotation: -110 },
+          { scale: 1, rotation: 0, duration: 0.48, ease: "back.out(1.7)" },
+          2.26,
         );
-        tl.fromTo(hairline, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 2.32);
+        tl.fromTo(hairline, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: easeOut }, 2.30);
 
-        // Clean slide recede before Scene 05 wipe
-        tl.to(stage, { y: -42, opacity: 0.2, duration: 0.26, ease: "power2.in" }, 3.88);
+        tl.to(rig, { y: -70, scale: 0.90, opacity: 0, duration: 0.28, ease: "power2.in" }, 3.64);
 
         window.__timelines = window.__timelines || {};
         window.__timelines["scene-04"] = tl;

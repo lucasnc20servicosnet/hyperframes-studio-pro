@@ -1,0 +1,112 @@
+<template id="scene-06-template">
+  <div id="root" data-composition-id="scene-06" data-width="1080" data-height="1920" data-duration="9.25">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1300px; }
+      #s06-curtain { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 42%, #241F18 0%, #141414 76%); }
+      #s06-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 640px; }
+      /* Corredor em perspectiva 2.5D inspirado na Ref 2 (Motion 2.5D) sob paleta SE7EN (#141414 / #262626 / #AC9472) */
+      #s06-corridor-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #s06-monoliths {
+        position: absolute; left: 205px; top: 320px; width: 670px; height: 500px; border-radius: 32px;
+        border: 1.5px solid rgba(172,148,114,0.38); background: rgba(20,20,20,0.45); overflow: hidden;
+        box-shadow: 0 36px 70px -16px rgba(0,0,0,0.8);
+      }
+      #s06-stage-svg { width: 100%; height: 100%; overflow: visible; }
+      /* Travamento de gasto lateral antes de mapear jornada (width 440px abaixo de y=840) */
+      #s06-spend-dock {
+        position: absolute; left: 320px; top: 866px; width: 440px; height: 170px; border-radius: 26px; padding: 22px 32px;
+        background: linear-gradient(155deg, #262626 0%, #141414 100%); border: 1.5px solid rgba(172,148,114,0.42);
+        display: flex; align-items: flex-end; justify-content: space-between;
+      }
+      .s06-spend-col { width: 44px; border-radius: 10px 10px 4px 4px; background: #3A3936; transform-origin: bottom center; }
+      .s06-spend-col.gold { background: linear-gradient(180deg, #C9B391 0%, #AC9472 100%); }
+      #s06-cap-bar { position: absolute; left: 26px; right: 26px; top: 44px; height: 4px; border-radius: 999px; background: #AC9472; transform-origin: left center; }
+    </style>
+
+    <div id="s06-curtain">
+      <div id="s06-rig">
+        <!-- Piso em perspectiva e arcos concêntricos no horizonte (Ref 2) -->
+        <svg id="s06-corridor-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <g stroke="rgba(172,148,114,0.22)" stroke-width="1.5" fill="none">
+            <line x1="540" y1="540" x2="60" y2="1920" />
+            <line x1="540" y1="540" x2="290" y2="1920" />
+            <line x1="540" y1="540" x2="790" y2="1920" />
+            <line x1="540" y1="540" x2="1020" y2="1920" />
+            <line x1="0" y1="1140" x2="1080" y2="1140" />
+            <line x1="0" y1="1380" x2="1080" y2="1380" />
+            <line x1="0" y1="1650" x2="1080" y2="1650" />
+          </g>
+          <g id="s06-horizon-arcs" stroke="rgba(172,148,114,0.25)" stroke-width="2" fill="none">
+            <circle cx="540" cy="540" r="180" />
+            <circle cx="540" cy="540" r="290" stroke-dasharray="10 10" />
+            <circle cx="540" cy="540" r="410" />
+          </g>
+        </svg>
+
+        <!-- Corredor central de 4 etapas em profundidade -->
+        <div id="s06-monoliths">
+          <svg id="s06-stage-svg" viewBox="0 0 670 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Alas laterais escalonadas (Ref 2 em grafite + dourado) -->
+            <rect x="26" y="210" width="46" height="270" rx="8" fill="#262626" stroke="rgba(208,208,208,0.2)" />
+            <rect x="84" y="150" width="50" height="330" rx="8" fill="#1D1B18" stroke="rgba(172,148,114,0.4)" />
+            <rect x="598" y="210" width="46" height="270" rx="8" fill="#262626" stroke="rgba(208,208,208,0.2)" />
+            <rect x="536" y="150" width="50" height="330" rx="8" fill="#1D1B18" stroke="rgba(172,148,114,0.4)" />
+            <!-- Caminho central iluminando as 4 etapas em profundidade -->
+            <path id="s06-road-line" d="M 335 450 L 335 84" fill="none" stroke="#AC9472" stroke-width="4" stroke-linecap="round" />
+            <g class="s06-step-arch"><rect x="245" y="72" width="180" height="44" rx="12" fill="#1E1A14" stroke="#AC9472" stroke-width="2"/><circle cx="335" cy="94" r="8" fill="#AC9472"/></g>
+            <g class="s06-step-arch"><rect x="225" y="154" width="220" height="52" rx="14" fill="#242019" stroke="#C9B391" stroke-width="2"/><circle cx="335" cy="180" r="10" fill="#F1F1EF"/></g>
+            <g class="s06-step-arch"><rect x="200" y="246" width="270" height="62" rx="16" fill="#262626" stroke="#AC9472" stroke-width="2.2"/><circle cx="335" cy="277" r="12" fill="#AC9472"/></g>
+            <g class="s06-step-arch"><rect x="172" y="352" width="326" height="76" rx="18" fill="#141414" stroke="#F1F1EF" stroke-width="2.2"/><circle cx="335" cy="390" r="14" fill="#F1F1EF"/></g>
+          </svg>
+        </div>
+
+        <div id="s06-spend-dock">
+          <div id="s06-cap-bar"></div>
+          <div class="s06-spend-col" style="height: 62px"></div>
+          <div class="s06-spend-col" style="height: 82px"></div>
+          <div class="s06-spend-col gold" style="height: 102px"></div>
+          <div class="s06-spend-col" style="height: 92px"></div>
+          <div class="s06-spend-col" style="height: 76px"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) { gsap.registerPlugin(CustomEase); CustomEase.create("studioEase", "M0,0 C0.16,0.92 0.24,1 1,1"); }
+        const easeOut = window.CustomEase ? "studioEase" : "power3.out";
+        const root = document.querySelector('[data-composition-id="scene-06"]');
+        const curtain = root.querySelector("#s06-curtain");
+        const rig = root.querySelector("#s06-rig");
+        const arcs = root.querySelector("#s06-horizon-arcs");
+        const road = root.querySelector("#s06-road-line");
+        const arches = Array.from(root.querySelectorAll(".s06-step-arch"));
+        const spendCols = Array.from(root.querySelectorAll(".s06-spend-col"));
+        const capBar = root.querySelector("#s06-cap-bar");
+
+        const rLen = road.getTotalLength();
+        road.style.strokeDasharray = String(rLen);
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 45%)" }, { clipPath: "circle(155% at 50% 45%)", duration: 0.26, ease: "power3.out" }, 0);
+        // Pullback amplo de câmera revelando o caminho inteiro em perspectiva 2.5D
+        tl.fromTo(rig, { scale: 1.12, rotateX: 8, rotateY: 4 }, { scale: 0.96, rotateX: 0, rotateY: -2, duration: 8.90, ease: "power2.inOut" }, 0);
+        tl.fromTo(arcs, { rotation: -20, svgOrigin: "540 540" }, { rotation: 32, duration: 9.25, ease: "none" }, 0);
+
+        // "antes de aumentar o investimento..." (0.3s -> 3.5s): colunas param sob a trava horizontal
+        tl.fromTo(spendCols, { scaleY: 0.25 }, { scaleY: 1, stagger: 0.12, duration: 1.1, ease: easeOut }, 0.20);
+        tl.fromTo(capBar, { scaleX: 0 }, { scaleX: 1, duration: 0.65, ease: easeOut }, 1.10);
+
+        // "...observar o caminho completo... etapa por etapa" (3.25s -> 8.2s)
+        tl.fromTo(road, { strokeDashoffset: rLen, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 1.80, ease: easeOut }, 3.25);
+        tl.fromTo(arches.reverse(), { y: 36, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, stagger: 0.65, duration: 0.65, ease: "back.out(1.3)" }, 3.55);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-06"] = tl;
+      })();
+    </script>
+  </div>
+</template>

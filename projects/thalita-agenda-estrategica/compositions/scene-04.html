@@ -1,0 +1,103 @@
+<template id="scene-04-template">
+  <div id="root" data-composition-id="scene-04" data-width="1080" data-height="1920" data-duration="7.45">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1300px; }
+      #s04-curtain { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 42%, #241F18 0%, #141414 74%); }
+      .s04-chrome-rail { position: absolute; top: -100px; width: 32px; height: 2120px; opacity: 0.48; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(208,208,208,0.65), transparent); }
+      #s04-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 660px; }
+      #s04-mismatch-card {
+        position: absolute; left: 210px; top: 332px; width: 660px; height: 486px; border-radius: 32px; padding: 34px;
+        background: linear-gradient(155deg, #262626 0%, #161513 100%); border: 1.5px solid rgba(208,208,208,0.24);
+        box-shadow: 0 38px 72px -16px rgba(0,0,0,0.85), inset 0 2px 2px rgba(255,255,255,0.12);
+        display: flex; align-items: flex-end; justify-content: space-between;
+      }
+      .s04-col-group { width: 256px; height: 396px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+      .s04-bar { width: 100%; border-radius: 16px; transform-origin: bottom center; }
+      #s04-bar-msgs { height: 360px; background: linear-gradient(180deg, #F1F1EF 0%, #9E9D98 100%); box-shadow: 0 18px 34px -8px rgba(0,0,0,0.65); }
+      #s04-bar-appts { height: 96px; background: linear-gradient(180deg, #C9B391 0%, #AC9472 100%); box-shadow: 0 12px 26px -6px rgba(172,148,114,0.4); }
+      #s04-appts-ghost { width: 100%; height: 252px; border-radius: 16px; border: 2px dashed rgba(208,208,208,0.26); }
+      /* Balança de desencontro + órbitas de fim de mês (450px <= 480px TikTok) */
+      #s04-month-dock {
+        position: absolute; left: 315px; top: 862px; width: 450px; height: 210px; border-radius: 28px; padding: 24px 30px;
+        background: linear-gradient(155deg, #22201C 0%, #141414 100%); border: 1.5px solid rgba(172,148,114,0.38);
+        display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      }
+    </style>
+
+    <div id="s04-curtain">
+      <div class="s04-chrome-rail" style="left: 28px" data-layout-ignore="true"></div>
+      <div class="s04-chrome-rail" style="right: 28px" data-layout-ignore="true"></div>
+
+      <div id="s04-rig">
+        <div id="s04-mismatch-card">
+          <!-- Coluna de Mensagens Recebidas (alta) -->
+          <div class="s04-col-group">
+            <div id="s04-bar-msgs" class="s04-bar"></div>
+          </div>
+          <!-- Linha tracejada de desnível e Coluna de Consultas Fechadas (baixa) -->
+          <div class="s04-col-group">
+            <div id="s04-appts-ghost"></div>
+            <div id="s04-bar-appts" class="s04-bar"></div>
+          </div>
+        </div>
+
+        <div id="s04-month-dock">
+          <!-- Balança inclinada pelo desencontro entre entrada e fechamento -->
+          <svg width="360" height="84" viewBox="0 0 360 84">
+            <polygon points="180,52 162,78 198,78" fill="#AC9472" />
+            <g id="s04-beam">
+              <line x1="30" y1="42" x2="330" y2="42" stroke="#F1F1EF" stroke-width="4" stroke-linecap="round" />
+              <circle cx="52" cy="24" r="16" fill="#F1F1EF" />
+              <circle cx="308" cy="28" r="10" fill="#AC9472" />
+            </g>
+          </svg>
+          <!-- 8 círculos representando semanas/slots do fim do mês: só 2 ativos -->
+          <svg width="360" height="44" viewBox="0 0 360 44">
+            <circle class="s04-slot-dot active" cx="30" cy="22" r="12" fill="#AC9472" />
+            <circle class="s04-slot-dot active" cx="72" cy="22" r="12" fill="#AC9472" />
+            <circle class="s04-slot-dot" cx="114" cy="22" r="12" fill="none" stroke="rgba(208,208,208,0.32)" stroke-width="2" />
+            <circle class="s04-slot-dot" cx="156" cy="22" r="12" fill="none" stroke="rgba(208,208,208,0.32)" stroke-width="2" />
+            <circle class="s04-slot-dot" cx="198" cy="22" r="12" fill="none" stroke="rgba(208,208,208,0.32)" stroke-width="2" />
+            <circle class="s04-slot-dot" cx="240" cy="22" r="12" fill="none" stroke="rgba(208,208,208,0.32)" stroke-width="2" />
+            <circle class="s04-slot-dot" cx="282" cy="22" r="12" fill="none" stroke="rgba(208,208,208,0.32)" stroke-width="2" />
+            <circle class="s04-slot-dot" cx="324" cy="22" r="12" fill="none" stroke="rgba(208,208,208,0.32)" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) { gsap.registerPlugin(CustomEase); CustomEase.create("studioEase", "M0,0 C0.16,0.92 0.24,1 1,1"); }
+        const easeOut = window.CustomEase ? "studioEase" : "power3.out";
+        const root = document.querySelector('[data-composition-id="scene-04"]');
+        const curtain = root.querySelector("#s04-curtain");
+        const rig = root.querySelector("#s04-rig");
+        const barMsgs = root.querySelector("#s04-bar-msgs");
+        const barAppts = root.querySelector("#s04-bar-appts");
+        const ghost = root.querySelector("#s04-appts-ghost");
+        const beam = root.querySelector("#s04-beam");
+        const dots = Array.from(root.querySelectorAll(".s04-slot-dot"));
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 44%)" }, { clipPath: "circle(155% at 50% 44%)", duration: 0.26, ease: "power3.out" }, 0);
+        tl.fromTo(rig, { rotateX: 5, rotateY: -3, scale: 0.94 }, { rotateX: -2, rotateY: 3, scale: 1.03, duration: 7.20, ease: "sine.inOut" }, 0);
+
+        // Descompasso visual em "aparece só no fim do mês" -> 20.60s (1.30s) e "não bate" -> 24.10s (4.80s)
+        tl.fromTo(barMsgs, { scaleY: 0.1 }, { scaleY: 1, duration: 1.35, ease: easeOut }, 0.35);
+        tl.fromTo(barAppts, { scaleY: 0.1 }, { scaleY: 1, duration: 0.95, ease: easeOut }, 1.10);
+        tl.fromTo(ghost, { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 2.15);
+
+        // Balança inclina fortemente para o peso excessivo não convertido
+        tl.fromTo(beam, { rotation: 0, svgOrigin: "180 42" }, { rotation: -14, duration: 1.45, ease: "back.out(1.2)" }, 2.80);
+        tl.fromTo(dots, { scale: 0.4, opacity: 0.2, svgOrigin: "180 22" }, { scale: 1, opacity: 1, stagger: 0.12, duration: 0.45, ease: easeOut }, 1.30);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-04"] = tl;
+      })();
+    </script>
+  </div>
+</template>

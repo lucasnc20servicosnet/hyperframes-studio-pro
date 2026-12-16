@@ -1,0 +1,118 @@
+<template id="scene-02-template">
+  <div id="root" data-composition-id="scene-02" data-width="1080" data-height="1920" data-duration="6.95">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1300px; }
+      /* Cortina sólida em canais modulares escuros (#141414) com cartões off-white (Ref 3) */
+      #s02-curtain { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 45%, #262626 0%, #141414 78%); }
+      #s02-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 670px; }
+      #s02-tile-matrix {
+        position: absolute; left: 216px; top: 342px; width: 648px; height: 470px;
+        display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 18px;
+        padding: 18px; border-radius: 26px; background: #141414; border: 1.5px solid rgba(255,255,255,0.12);
+        box-shadow: 0 38px 72px -16px rgba(0,0,0,0.75);
+      }
+      .s02-tile {
+        border-radius: 12px; background: linear-gradient(160deg, #FFFFFF 0%, #F1F1EF 100%);
+        box-shadow: 0 6px 14px rgba(0,0,0,0.45); position: relative; padding: 14px;
+        display: flex; align-items: flex-start; justify-content: space-between;
+      }
+      .s02-tile.dim { opacity: 0.42; background: #D0D0D0; }
+      .s02-dot { width: 22px; height: 22px; border-radius: 50%; border: 2.2px solid #141414; }
+      .s02-dot.half { background: linear-gradient(90deg, #AC9472 50%, transparent 50%); border-color: #AC9472; }
+      .s02-dot.full { background: #141414; }
+      .s02-slot-line { position: absolute; left: 14px; right: 14px; bottom: 16px; height: 5px; border-radius: 999px; background: rgba(20,20,20,0.16); }
+      /* Três assentos vazios sem responsável + cronômetro e onda de "Oi" sem resposta (width <= 450px abaixo de y=840) */
+      #s02-clock-dock {
+        position: absolute; left: 315px; top: 866px; width: 450px; height: 220px; border-radius: 30px;
+        background: linear-gradient(155deg, #262626 0%, #141414 100%); border: 1.5px solid rgba(172,148,114,0.45);
+        box-shadow: 0 28px 54px -14px rgba(0,0,0,0.7); padding: 20px 28px;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      #s02-seats-svg, #s02-timer-svg { overflow: visible; }
+    </style>
+
+    <div id="s02-curtain">
+      <div id="s02-rig">
+        <div id="s02-tile-matrix">
+          <div class="s02-tile"><div class="s02-dot full"></div><div class="s02-slot-line"></div></div>
+          <div class="s02-tile dim"><div class="s02-dot"></div><div class="s02-slot-line"></div></div>
+          <div class="s02-tile dim"><div class="s02-dot"></div><div class="s02-slot-line"></div></div>
+          <div class="s02-tile"><div class="s02-dot half"></div><div class="s02-slot-line"></div></div>
+          <div class="s02-tile dim"><div class="s02-dot"></div><div class="s02-slot-line"></div></div>
+          <div class="s02-tile dim"><div class="s02-dot"></div><div class="s02-slot-line"></div></div>
+          <div class="s02-tile"><div class="s02-dot full"></div><div class="s02-slot-line"></div></div>
+          <div class="s02-tile dim"><div class="s02-dot"></div><div class="s02-slot-line"></div></div>
+          <div class="s02-tile dim"><div class="s02-dot"></div><div class="s02-slot-line"></div></div>
+          <div class="s02-tile"><div class="s02-dot half"></div><div class="s02-slot-line"></div></div>
+          <div class="s02-tile dim"><div class="s02-dot"></div><div class="s02-slot-line"></div></div>
+          <div class="s02-tile dim"><div class="s02-dot"></div><div class="s02-slot-line"></div></div>
+        </div>
+
+        <div id="s02-clock-dock">
+          <!-- 3 posições de atendentes indefinidas/vazias -->
+          <svg id="s02-seats-svg" width="210" height="140" viewBox="0 0 210 140">
+            <g id="s02-seat-1" stroke="#D0D0D0" stroke-width="2.5" stroke-dasharray="5 5" fill="none">
+              <circle cx="38" cy="48" r="16" /><path d="M 16 102 C 16 82, 60 82, 60 102" />
+            </g>
+            <g id="s02-seat-2" stroke="#AC9472" stroke-width="2.8" stroke-dasharray="5 5" fill="none">
+              <circle cx="105" cy="48" r="16" /><path d="M 83 102 C 83 82, 127 82, 127 102" />
+            </g>
+            <g id="s02-seat-3" stroke="#D0D0D0" stroke-width="2.5" stroke-dasharray="5 5" fill="none">
+              <circle cx="172" cy="48" r="16" /><path d="M 150 102 C 150 82, 194 82, 194 102" />
+            </g>
+          </svg>
+          <!-- Relógio orbital + onda sem resposta -->
+          <svg id="s02-timer-svg" width="144" height="144" viewBox="0 0 144 144">
+            <circle cx="72" cy="72" r="52" fill="none" stroke="rgba(241,241,239,0.22)" stroke-width="4" />
+            <circle id="s02-clock-arc" cx="72" cy="72" r="52" fill="none" stroke="#AC9472" stroke-width="4.5" stroke-linecap="round" transform="rotate(-90 72 72)" />
+            <line id="s02-hand" x1="72" y1="72" x2="72" y2="34" stroke="#F1F1EF" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="72" cy="72" r="6" fill="#AC9472" />
+            <circle id="s02-ping-ring" cx="72" cy="72" r="24" fill="none" stroke="#AC9472" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) { gsap.registerPlugin(CustomEase); CustomEase.create("studioEase", "M0,0 C0.16,0.92 0.24,1 1,1"); }
+        const easeOut = window.CustomEase ? "studioEase" : "power3.out";
+        const root = document.querySelector('[data-composition-id="scene-02"]');
+        const curtain = root.querySelector("#s02-curtain");
+        const rig = root.querySelector("#s02-rig");
+        const matrix = root.querySelector("#s02-tile-matrix");
+        const tiles = Array.from(root.querySelectorAll(".s02-tile"));
+        const seats = [root.querySelector("#s02-seat-1"), root.querySelector("#s02-seat-2"), root.querySelector("#s02-seat-3")];
+        const clockArc = root.querySelector("#s02-clock-arc");
+        const hand = root.querySelector("#s02-hand");
+        const ping = root.querySelector("#s02-ping-ring");
+
+        const arcLen = clockArc.getTotalLength();
+        clockArc.style.strokeDasharray = String(arcLen);
+
+        const tl = gsap.timeline({ paused: true });
+        // Íris sólida 2.5D abrindo sobre Cena 01
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 44%)" }, { clipPath: "circle(155% at 50% 44%)", duration: 0.26, ease: "power3.out" }, 0);
+        // Movimento lateral 3/4 de câmera expondo os módulos vazios (Ref 3)
+        tl.fromTo(rig, { rotateX: 8, rotateY: -12, x: 48, scale: 0.96 }, { rotateX: 4, rotateY: 9, x: -42, scale: 1.02, duration: 6.50, ease: "sine.inOut" }, 0);
+        tl.fromTo(matrix, { scale: 0.92 }, { scale: 1, duration: 0.65, ease: easeOut }, 0);
+        tl.fromTo(tiles, { y: 18, opacity: 0.25 }, { y: 0, opacity: (i, el) => el.classList.contains("dim") ? 0.34 : 1, stagger: 0.08, duration: 0.55, ease: easeOut }, 0.12);
+
+        // "não foi definido quem responde" (~0.45s local = 5.10s global)
+        tl.fromTo(seats, { opacity: 0.25, scale: 0.88 }, { opacity: 0.95, scale: 1, stagger: 0.14, duration: 0.55, ease: easeOut }, 0.35);
+
+        // Pausa 7.20s -> "E enquanto o tempo responde" (2.85s local = 7.50s global)
+        tl.fromTo(clockArc, { strokeDashoffset: arcLen, autoAlpha: 0 }, { strokeDashoffset: arcLen * 0.12, autoAlpha: 1, duration: 3.40, ease: "power1.inOut" }, 2.75);
+        tl.fromTo(hand, { rotation: 0, svgOrigin: "72 72" }, { rotation: 315, duration: 3.60, ease: "power1.inOut" }, 2.75);
+        // Onda sem retorno no "Oi" (~10.90s global -> 6.25s local)
+        tl.fromTo(ping, { scale: 0.6, opacity: 0.95, svgOrigin: "72 72" }, { scale: 2.1, opacity: 0, duration: 0.85, ease: "power2.out" }, 5.65);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-02"] = tl;
+      })();
+    </script>
+  </div>
+</template>

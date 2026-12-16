@@ -1,0 +1,95 @@
+<template id="scene-08-template">
+  <div id="root" data-composition-id="scene-08" data-width="1080" data-height="1920" data-duration="10.10">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1300px; }
+      #s08-curtain { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 44%, #F7F7F5 0%, #F1F1EF 56%, #E3E2DD 100%); }
+      #s08-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 670px; }
+      /* Linha dorsal dourada ligando os 4 módulos encaixados */
+      #s08-bridge-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      .s08-mod {
+        position: absolute; left: 320px; width: 440px; height: 122px; border-radius: 26px;
+        background: linear-gradient(155deg, #FFFFFF 0%, #ECEBE6 100%); border: 1.8px solid #D0D0D0;
+        box-shadow: 0 24px 46px -12px rgba(20,20,20,0.16), inset 0 2px 2px #FFFFFF;
+        display: flex; align-items: center; justify-content: space-between; padding: 0 30px;
+      }
+      #s08-m1 { top: 342px; }
+      #s08-m2 { top: 504px; }
+      #s08-m3 { top: 666px; }
+      #s08-m4 { top: 846px; border-color: #AC9472; background: linear-gradient(155deg, #FFFDF9 0%, #EFE6D7 100%); }
+      .s08-mod-pill { width: 190px; height: 14px; border-radius: 999px; background: #262626; opacity: 0.85; }
+      #s08-m4 .s08-mod-pill { background: #AC9472; }
+    </style>
+
+    <div id="s08-curtain">
+      <div id="s08-rig" data-layout-allow-overflow>
+        <svg id="s08-bridge-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <line id="s08-spine-bg" x1="540" y1="380" x2="540" y2="910" stroke="rgba(208,208,208,0.6)" stroke-width="8" stroke-linecap="round" />
+          <line id="s08-spine-gold" x1="540" y1="380" x2="540" y2="910" stroke="#AC9472" stroke-width="5" stroke-linecap="round" />
+          <circle id="s08-spark" cx="540" cy="400" r="16" fill="#AC9472" stroke="#FFFFFF" stroke-width="3" />
+        </svg>
+
+        <div id="s08-m1" class="s08-mod">
+          <svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="14" fill="none" stroke="#141414" stroke-width="2.8"/><circle cx="21" cy="21" r="5" fill="#AC9472"/></svg>
+          <div class="s08-mod-pill"></div>
+        </div>
+        <div id="s08-m2" class="s08-mod">
+          <svg width="42" height="42" viewBox="0 0 42 42"><path d="M 6 9 H 36 V 28 H 18 L 10 35 V 28 H 6 Z" fill="none" stroke="#262626" stroke-width="2.8" stroke-linejoin="round"/></svg>
+          <div class="s08-mod-pill"></div>
+        </div>
+        <div id="s08-m3" class="s08-mod">
+          <svg width="42" height="42" viewBox="0 0 42 42"><path d="M 21 5 L 36 21 L 21 37 L 6 21 Z" fill="rgba(172,148,114,0.18)" stroke="#262626" stroke-width="2.8"/></svg>
+          <div class="s08-mod-pill"></div>
+        </div>
+        <div id="s08-m4" class="s08-mod">
+          <svg width="46" height="46" viewBox="0 0 46 46">
+            <rect x="6" y="6" width="34" height="34" rx="8" fill="#FFFFFF" stroke="#AC9472" stroke-width="2.8" transform="rotate(-6 23 23)" />
+            <polyline id="s08-confirm-chk" points="14,23 21,30 33,16" fill="none" stroke="#141414" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="s08-mod-pill"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) { gsap.registerPlugin(CustomEase); CustomEase.create("studioEase", "M0,0 C0.16,0.92 0.24,1 1,1"); }
+        const easeOut = window.CustomEase ? "studioEase" : "power3.out";
+        const root = document.querySelector('[data-composition-id="scene-08"]');
+        const curtain = root.querySelector("#s08-curtain");
+        const rig = root.querySelector("#s08-rig");
+        const mods = [root.querySelector("#s08-m1"), root.querySelector("#s08-m2"), root.querySelector("#s08-m3"), root.querySelector("#s08-m4")];
+        const spineGold = root.querySelector("#s08-spine-gold");
+        const spark = root.querySelector("#s08-spark");
+        const chk = root.querySelector("#s08-confirm-chk");
+
+        const sLen = spineGold.getTotalLength();
+        spineGold.style.strokeDasharray = String(sLen);
+        const cLen = chk.getTotalLength();
+        chk.style.strokeDasharray = String(cLen);
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 45%)" }, { clipPath: "circle(155% at 50% 45%)", duration: 0.26, ease: "power3.out" }, 0);
+        tl.fromTo(rig, { rotateX: 4, scale: 0.96 }, { rotateX: -2, scale: 1.03, duration: 9.80, ease: "sine.inOut" }, 0);
+
+        // Os módulos se encaixam em linha ("estruturar cada etapa..." 59.60s = 4.25s local)
+        mods.forEach((m, i) => {
+          const offset = i % 2 === 0 ? -70 : 70;
+          tl.fromTo(m, { x: i === 0 ? -28 : offset, opacity: i === 0 ? 0.55 : 0 }, { x: 0, opacity: 1, duration: 0.55, ease: easeOut }, 0.04 + i * 0.22);
+        });
+        tl.to(mods, { y: (i) => -12 * (1.5 - i), duration: 0.75, ease: "back.out(1.2)" }, 4.10);
+        tl.fromTo(spineGold, { strokeDashoffset: sLen, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 2.20, ease: easeOut }, 4.20);
+
+        // Faísca percorre do primeiro interesse (62.42s = 7.07s local) até consulta confirmada (64.3s = 8.95s local)
+        tl.fromTo(spark, { y: 0, opacity: 0 }, { y: 506, opacity: 1, duration: 2.15, ease: "power2.inOut" }, 6.75);
+        tl.fromTo(chk, { strokeDashoffset: cLen, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 0.55, ease: "back.out(1.6)" }, 8.45);
+        tl.to(mods[3], { scale: 1.06, duration: 0.45, ease: "back.out(1.5)" }, 8.55);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-08"] = tl;
+      })();
+    </script>
+  </div>
+</template>

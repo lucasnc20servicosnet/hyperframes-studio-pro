@@ -1,0 +1,123 @@
+<template id="scene-03-template">
+  <div id="root" data-composition-id="scene-03" data-width="1080" data-height="1920" data-duration="8.20">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1300px; }
+      #s03-curtain { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 45%, #F6F6F4 0%, #F1F1EF 56%, #E3E2DC 100%); }
+      #s03-grid-bg {
+        position: absolute; inset: -160px; pointer-events: none;
+        background-image: linear-gradient(to right, rgba(20,20,20,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(20,20,20,0.06) 1px, transparent 1px);
+        background-size: 96px 96px;
+      }
+      #s03-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 680px; }
+      #s03-maze-card {
+        position: absolute; left: 205px; top: 320px; width: 670px; height: 506px; border-radius: 32px; padding: 24px;
+        background: linear-gradient(155deg, rgba(255,255,255,0.96) 0%, rgba(235,234,229,0.96) 100%);
+        border: 1.5px solid #D0D0D0; box-shadow: 0 34px 66px -18px rgba(20,20,20,0.18), inset 0 2px 3px rgba(255,255,255,0.96);
+      }
+      #s03-maze-svg { width: 100%; height: 100%; overflow: visible; }
+      /* Consultório minimalista & cadeiras vazias abaixo de y=840 (440px <= 480px TikTok) */
+      #s03-clinic-dock {
+        position: absolute; left: 320px; top: 866px; width: 440px; height: 224px; border-radius: 28px;
+        background: linear-gradient(155deg, #FFFFFF 0%, #EAE9E4 100%); border: 1.5px solid #D0D0D0;
+        box-shadow: 0 26px 50px -14px rgba(20,20,20,0.16), inset 0 2px 2px rgba(255,255,255,0.96);
+        display: flex; align-items: center; justify-content: center;
+      }
+    </style>
+
+    <div id="s03-curtain">
+      <div id="s03-grid-bg" data-layout-ignore="true"></div>
+      <div id="s03-rig">
+        <div id="s03-maze-card">
+          <svg id="s03-maze-svg" viewBox="0 0 622 458" xmlns="http://www.w3.org/2000/svg">
+            <!-- Nó superior de entrada (contato chega) -->
+            <rect x="241" y="14" width="140" height="58" rx="14" fill="#141414" />
+            <circle cx="311" cy="43" r="11" fill="#AC9472" />
+            <!-- Caminhos fragmentados onde pessoas se perdem -->
+            <path id="s03-path-main" d="M 311 72 L 311 164" fill="none" stroke="#262626" stroke-width="3.5" stroke-linecap="round" />
+            <path id="s03-path-l" d="M 311 164 C 220 176, 150 220, 128 310" fill="none" stroke="#AC9472" stroke-width="3" stroke-dasharray="8 9" />
+            <path id="s03-path-c" d="M 311 164 L 311 268" fill="none" stroke="#262626" stroke-width="3" stroke-dasharray="7 10" />
+            <path id="s03-path-r" d="M 311 164 C 402 176, 472 220, 494 310" fill="none" stroke="#AC9472" stroke-width="3" stroke-dasharray="8 9" />
+            <!-- Fenda de quebra no caminho -->
+            <line id="s03-break-1" x1="286" y1="276" x2="336" y2="256" stroke="#AC9472" stroke-width="3.5" stroke-linecap="round" />
+            <line id="s03-break-2" x1="286" y1="298" x2="336" y2="278" stroke="#AC9472" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Alvo vazio no fim do trajeto com sombra interna -->
+            <rect x="241" y="364" width="140" height="68" rx="16" fill="rgba(20,20,20,0.03)" stroke="#BEBDB7" stroke-width="2.5" stroke-dasharray="6 6" />
+            <!-- Silhuetas geométricas dos pacientes que entram e se perdem -->
+            <g id="s03-fig-1"><circle cx="311" cy="112" r="13" fill="#262626"/><path d="M292 144 C292 128,330 128,330 144 Z" fill="#262626"/></g>
+            <g id="s03-fig-2"><circle cx="311" cy="112" r="13" fill="#AC9472"/><path d="M292 144 C292 128,330 128,330 144 Z" fill="#AC9472"/></g>
+            <g id="s03-fig-3"><circle cx="311" cy="112" r="13" fill="#262626"/><path d="M292 144 C292 128,330 128,330 144 Z" fill="#262626"/></g>
+          </svg>
+        </div>
+
+        <div id="s03-clinic-dock">
+          <!-- Consultório arquitetônico minimalista com relevo e cadeiras vazias -->
+          <svg width="360" height="160" viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
+            <line x1="20" y1="136" x2="340" y2="136" stroke="#262626" stroke-width="2.5" stroke-linecap="round" />
+            <g id="s03-chair-1">
+              <ellipse cx="85" cy="138" rx="26" ry="4" fill="rgba(20,20,20,0.10)" />
+              <rect x="64" y="92" width="42" height="11" rx="4" fill="#D0D0D0" stroke="#262626" stroke-width="2.4" />
+              <path d="M 64 52 L 64 102 M 68 103 L 68 136 M 102 103 L 102 136" fill="none" stroke="#262626" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+            <g id="s03-chair-2">
+              <ellipse cx="179" cy="138" rx="26" ry="4" fill="rgba(172,148,114,0.20)" />
+              <rect x="158" y="92" width="42" height="11" rx="4" fill="#E8DCC8" stroke="#AC9472" stroke-width="2.4" />
+              <path d="M 158 52 L 158 102 M 162 103 L 162 136 M 196 103 L 196 136" fill="none" stroke="#AC9472" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+            <g id="s03-chair-3">
+              <ellipse cx="273" cy="138" rx="26" ry="4" fill="rgba(20,20,20,0.10)" />
+              <rect x="252" y="92" width="42" height="11" rx="4" fill="#D0D0D0" stroke="#262626" stroke-width="2.4" />
+              <path d="M 252 52 L 252 102 M 256 103 L 256 136 M 290 103 L 290 136" fill="none" stroke="#262626" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) { gsap.registerPlugin(CustomEase); CustomEase.create("studioEase", "M0,0 C0.16,0.92 0.24,1 1,1"); }
+        const easeOut = window.CustomEase ? "studioEase" : "power3.out";
+        const root = document.querySelector('[data-composition-id="scene-03"]');
+        const curtain = root.querySelector("#s03-curtain");
+        const rig = root.querySelector("#s03-rig");
+        const gridBg = root.querySelector("#s03-grid-bg");
+        const pathMain = root.querySelector("#s03-path-main");
+        const pathsSide = [root.querySelector("#s03-path-l"), root.querySelector("#s03-path-c"), root.querySelector("#s03-path-r")];
+        const breaks = [root.querySelector("#s03-break-1"), root.querySelector("#s03-break-2")];
+        const figs = [root.querySelector("#s03-fig-1"), root.querySelector("#s03-fig-2"), root.querySelector("#s03-fig-3")];
+        const chairs = [root.querySelector("#s03-chair-1"), root.querySelector("#s03-chair-2"), root.querySelector("#s03-chair-3")];
+
+        const mLen = pathMain.getTotalLength();
+        pathMain.style.strokeDasharray = String(mLen);
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 42%)" }, { clipPath: "circle(155% at 50% 42%)", duration: 0.26, ease: "power3.out" }, 0);
+        tl.fromTo(rig, { rotateX: -4, y: -24, scale: 0.96 }, { rotateX: 3, y: 20, scale: 1.02, duration: 7.90, ease: "sine.inOut" }, 0);
+        tl.fromTo(gridBg, { y: 0 }, { y: -60, duration: 8.20, ease: "none" }, 0);
+
+        // "o próximo passo" -> caminho principal e bifurcações (0.1s -> 3.0s)
+        tl.fromTo(pathMain, { strokeDashoffset: mLen, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 0.65, ease: easeOut }, 0.12);
+        tl.fromTo(pathsSide, { opacity: 0 }, { opacity: 0.85, stagger: 0.16, duration: 0.65, ease: easeOut }, 0.70);
+        tl.fromTo(breaks, { scaleX: 0, autoAlpha: 0, svgOrigin: "311 278" }, { scaleX: 1, autoAlpha: 1, stagger: 0.12, duration: 0.35, ease: easeOut }, 2.05);
+
+        // "o contato chega (14.66s = 3.31s) e ele se perde exatamente nesse trajeto (17.2-19.2s = 5.8-7.8s)"
+        tl.fromTo(figs[0], { y: -50, opacity: 0 }, { y: 50, opacity: 1, duration: 0.7, ease: easeOut }, 3.10);
+        tl.to(figs[0], { x: -180, y: 200, opacity: 0, scale: 0.65, duration: 1.85, ease: "power2.in" }, 4.20);
+
+        tl.fromTo(figs[1], { y: -50, opacity: 0 }, { y: 50, opacity: 1, duration: 0.7, ease: easeOut }, 3.85);
+        tl.to(figs[1], { x: 180, y: 200, opacity: 0, scale: 0.65, duration: 1.85, ease: "power2.in" }, 4.85);
+
+        tl.fromTo(figs[2], { y: -50, opacity: 0 }, { y: 50, opacity: 1, duration: 0.7, ease: easeOut }, 4.60);
+        tl.to(figs[2], { y: 145, opacity: 0.15, scale: 0.8, duration: 1.60, ease: "power2.inOut" }, 5.65);
+
+        tl.fromTo(chairs, { opacity: 0.35, y: 12 }, { opacity: 1, y: 0, stagger: 0.16, duration: 0.50, ease: easeOut }, 0.35);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-03"] = tl;
+      })();
+    </script>
+  </div>
+</template>

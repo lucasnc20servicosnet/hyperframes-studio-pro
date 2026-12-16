@@ -1,0 +1,127 @@
+<template id="scene-09-template">
+  <div id="root" data-composition-id="scene-09" data-width="1080" data-height="1920" data-duration="10.75">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1300px; }
+      #s09-curtain { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 42%, #2B2319 0%, #141414 76%); }
+      #s09-dust { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #s09-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 640px; }
+      #s09-wheel-wrap { position: absolute; left: 210px; top: 310px; width: 660px; height: 660px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+      #s09-wheel-svg { width: 660px; height: 660px; overflow: visible; }
+      /* Núcleo central de Agenda 3D (off-white #F1F1EF sobre anel dourado) */
+      #s09-cal-core {
+        position: absolute; left: 390px; top: 490px; width: 300px; height: 300px; border-radius: 46px;
+        background: linear-gradient(155deg, #FFFFFF 0%, #ECEBE6 100%); border: 2.5px solid #AC9472;
+        box-shadow: 0 36px 70px -14px rgba(0,0,0,0.85), inset 0 2px 3px #FFFFFF;
+        display: flex; align-items: center; justify-content: center;
+      }
+      /* CTA visual abaixo de y=840 (width 420px): sinalizador de comentário abaixo + tríade equipe */
+      #s09-action-cue {
+        position: absolute; left: 330px; top: 888px; width: 420px; height: 170px; border-radius: 28px;
+        background: linear-gradient(155deg, #241E16 0%, #141414 100%); border: 1.5px solid rgba(172,148,114,0.46);
+        display: flex; align-items: center; justify-content: space-around; padding: 0 28px;
+      }
+    </style>
+
+    <div id="s09-curtain">
+      <canvas id="s09-dust" width="1080" height="1920" data-layout-ignore="true"></canvas>
+      <div id="s09-rig" data-layout-allow-overflow>
+        <div id="s09-wheel-wrap" data-layout-ignore="true">
+          <svg id="s09-wheel-svg" viewBox="-330 -330 660 660" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div id="s09-cal-core">
+          <svg width="180" height="180" viewBox="0 0 180 180">
+            <rect x="24" y="34" width="132" height="118" rx="18" fill="none" stroke="#141414" stroke-width="5" />
+            <line x1="24" y1="68" x2="156" y2="68" stroke="#141414" stroke-width="4" />
+            <circle cx="58" cy="100" r="10" fill="#AC9472" />
+            <circle cx="90" cy="100" r="10" fill="#AC9472" />
+            <circle cx="122" cy="100" r="10" fill="#AC9472" />
+            <polyline id="s09-core-chk" points="72,126 86,138 112,112" fill="none" stroke="#AC9472" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div id="s09-action-cue">
+          <!-- Ícone de comentário + setas visuais descendentes (comenta aqui embaixo a agenda - SEM TEXTO) -->
+          <svg id="s09-chevrons" width="140" height="132" viewBox="0 0 140 132">
+            <path d="M 40 16 H 100 V 56 H 68 L 52 70 V 56 H 40 Z" fill="none" stroke="#F1F1EF" stroke-width="3.2" stroke-linejoin="round" />
+            <polyline id="s09-chev-1" points="54,82 70,96 86,82" fill="none" stroke="#AC9472" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline id="s09-chev-2" points="54,100 70,114 86,100" fill="none" stroke="#C9B391" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <!-- Tríade equipe SEVEN (img_6) entrando em contato -->
+          <svg width="140" height="120" viewBox="0 0 140 120">
+            <line id="s09-e1" x1="70" y1="24" x2="30" y2="96" stroke="#F1F1EF" stroke-width="3.5" />
+            <line id="s09-e2" x1="70" y1="24" x2="110" y2="96" stroke="#F1F1EF" stroke-width="3.5" />
+            <line id="s09-e3" x1="30" y1="96" x2="110" y2="96" stroke="#F1F1EF" stroke-width="3.5" />
+            <circle cx="70" cy="24" r="14" fill="#141414" stroke="#AC9472" stroke-width="3.5" />
+            <circle cx="30" cy="96" r="12" fill="#141414" stroke="#F1F1EF" stroke-width="3" />
+            <circle cx="110" cy="96" r="12" fill="#141414" stroke="#F1F1EF" stroke-width="3" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script src="assets/vendor/d3/d3.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) { gsap.registerPlugin(CustomEase); CustomEase.create("studioEase", "M0,0 C0.16,0.92 0.24,1 1,1"); }
+        const easeOut = window.CustomEase ? "studioEase" : "power3.out";
+        const root = document.querySelector('[data-composition-id="scene-09"]');
+        const curtain = root.querySelector("#s09-curtain");
+        const rig = root.querySelector("#s09-rig");
+        const dustCtx = root.querySelector("#s09-dust").getContext("2d");
+
+        function mulberry32(a) { return function () { let t = (a += 0x6d2b79f5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+        const rand = mulberry32(7701);
+        const pts = Array.from({ length: 22 }, () => ({ x: rand() * 1080, y: rand() * 1920, r: 2 + rand() * 4.5, vx: (rand() - 0.5) * 14, vy: -18 - rand() * 20, a: 0.14 + rand() * 0.25 }));
+        function drawDust(t) {
+          dustCtx.clearRect(0, 0, 1080, 1920);
+          for (const p of pts) {
+            dustCtx.beginPath();
+            dustCtx.arc(((p.x + p.vx * t) % 1080 + 1080) % 1080, ((p.y + p.vy * t) % 1920 + 1920) % 1920, p.r, 0, Math.PI * 2);
+            dustCtx.fillStyle = `rgba(172,148,114,${p.a.toFixed(2)})`;
+            dustCtx.fill();
+          }
+        }
+        drawDust(0);
+        root.addEventListener("hf-seek", (ev) => drawDust(Math.max(0, (ev.detail?.time || 0) - 65.25)));
+
+        const wheel = d3.select(root.querySelector("#s09-wheel-svg")).append("g");
+        const arc = d3.arc().innerRadius(252).outerRadius(308).cornerRadius(12).padAngle(0.05);
+        for (let i = 0; i < 7; i++) {
+          const a0 = -Math.PI + (i * Math.PI * 2) / 7;
+          wheel.append("path").attr("d", arc({ startAngle: a0, endAngle: a0 + (Math.PI * 2) / 7 })).attr("fill", "rgba(172,148,114,0.10)").attr("stroke", "#AC9472").attr("stroke-width", 2);
+        }
+
+        const core = root.querySelector("#s09-cal-core");
+        const chk = root.querySelector("#s09-core-chk");
+        const cLen = chk.getTotalLength(); chk.style.strokeDasharray = String(cLen);
+        const cue = root.querySelector("#s09-action-cue");
+        const chevs = [root.querySelector("#s09-chev-1"), root.querySelector("#s09-chev-2")];
+        const edges = [root.querySelector("#s09-e1"), root.querySelector("#s09-e2"), root.querySelector("#s09-e3")];
+        const eLens = edges.map((e) => { const l = e.getTotalLength(); e.style.strokeDasharray = String(l); return l; });
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 45%)" }, { clipPath: "circle(155% at 50% 45%)", duration: 0.26, ease: "power3.out" }, 0);
+        tl.fromTo(rig, { scale: 0.96, rotateX: -3 }, { scale: 1.03, rotateX: 2, duration: 10.50, ease: "sine.inOut" }, 0);
+        tl.fromTo(wheel.node(), { rotation: -18, scale: 0.78, opacity: 0.45, svgOrigin: "0 0" }, { rotation: 16, scale: 1, opacity: 1, duration: 1.25, ease: easeOut }, 0.02);
+        tl.fromTo(core, { scale: 0.72, opacity: 0.45 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.4)" }, 0.05);
+        tl.fromTo(chk, { strokeDashoffset: cLen, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 0.65, ease: easeOut }, 0.85);
+
+        // "comenta aqui embaixo a agenda" (4.5s = 69.75s) -> ação visual descendente sem texto + tríade (6.8s = 72.05s)
+        tl.fromTo(cue, { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: easeOut }, 3.80);
+        tl.fromTo(chevs, { y: -6, opacity: 0.45 }, { y: 6, opacity: 1, stagger: 0.16, duration: 0.65, yoyo: true, repeat: 4, ease: "sine.inOut" }, 4.45);
+        edges.forEach((e, i) => tl.fromTo(e, { strokeDashoffset: eLens[i], autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 0.55, ease: easeOut }, 6.75 + i * 0.16));
+
+        // Recolhe anel externo e dock antes de scene-10 assumir aos 75.85s (10.60s local) mantendo núcleo branco ancorado
+        tl.to(wheel.node(), { scale: 0.88, opacity: 0, duration: 0.36, ease: "power2.inOut" }, 10.22);
+        tl.to(cue, { y: 14, opacity: 0, duration: 0.32, ease: "power2.inOut" }, 10.22);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-09"] = tl;
+      })();
+    </script>
+  </div>
+</template>

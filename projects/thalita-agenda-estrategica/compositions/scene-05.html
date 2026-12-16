@@ -1,0 +1,97 @@
+<template id="scene-05-template">
+  <div id="root" data-composition-id="scene-05" data-width="1080" data-height="1920" data-duration="5.55">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #s05-curtain { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 42%, #24211D 0%, #141414 76%); }
+      #s05-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 640px; }
+      #s05-radar-stage {
+        position: absolute; left: 210px; top: 326px; width: 660px; height: 500px; border-radius: 32px;
+        background: linear-gradient(155deg, rgba(38,38,38,0.88) 0%, rgba(20,20,20,0.96) 100%);
+        border: 1.5px solid rgba(172,148,114,0.34); box-shadow: 0 36px 70px -16px rgba(0,0,0,0.85);
+        padding: 30px; overflow: hidden;
+      }
+      #s05-flow-svg { width: 100%; height: 100%; overflow: visible; }
+      #s05-blind-bar {
+        position: absolute; left: 315px; top: 874px; width: 450px; height: 140px; border-radius: 26px;
+        background: #1A1917; border: 1.5px solid rgba(208,208,208,0.22);
+        display: flex; align-items: center; justify-content: space-around; padding: 0 28px;
+      }
+      .s05-gate-dot { width: 32px; height: 32px; border-radius: 50%; border: 2px dashed rgba(208,208,208,0.4); }
+      .s05-gate-dot.gold-blink { border-color: #AC9472; background: rgba(172,148,114,0.24); }
+    </style>
+
+    <div id="s05-curtain">
+      <div id="s05-rig" data-layout-allow-overflow>
+        <div id="s05-radar-stage">
+          <svg id="s05-flow-svg" viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg">
+            <!-- 5 portais de etapa escuros + zonas de sombra com alto contraste mobile -->
+            <rect x="30" y="160" width="76" height="120" rx="16" fill="#2E2D2A" stroke="#F1F1EF" stroke-opacity="0.58" stroke-width="2.2" />
+            <rect x="148" y="160" width="76" height="120" rx="16" fill="#262522" stroke="#D0D0D0" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 5" />
+            <rect x="266" y="160" width="76" height="120" rx="16" fill="#262522" stroke="#AC9472" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 5" />
+            <rect x="384" y="160" width="76" height="120" rx="16" fill="#262522" stroke="#D0D0D0" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 5" />
+            <rect x="502" y="160" width="76" height="120" rx="16" fill="#2E2A22" stroke="#AC9472" stroke-opacity="0.88" stroke-width="2.5" />
+
+            <!-- Silhuetas mais luminosas que somem entre as lacunas -->
+            <g id="s05-sil-1" opacity="0.92"><circle cx="127" cy="212" r="12" fill="#F1F1EF"/><path d="M111 242 C111 228,143 228,143 242 Z" fill="#F1F1EF"/></g>
+            <g id="s05-sil-2" opacity="0.88"><circle cx="245" cy="212" r="12" fill="#D5BE9B"/><path d="M229 242 C229 228,261 228,261 242 Z" fill="#D5BE9B"/></g>
+            <g id="s05-sil-3" opacity="0.82"><circle cx="363" cy="212" r="12" fill="#F1F1EF"/><path d="M347 242 C347 228,379 228,379 242 Z" fill="#F1F1EF"/></g>
+
+            <!-- Lupa / retícula de varredura buscando onde se perderam -->
+            <g id="s05-scanner">
+              <circle cx="186" cy="220" r="68" fill="rgba(172,148,114,0.14)" stroke="#D5BE9B" stroke-width="3.4" />
+              <line x1="186" y1="138" x2="186" y2="162" stroke="#D5BE9B" stroke-width="3" />
+              <line x1="186" y1="278" x2="186" y2="302" stroke="#D5BE9B" stroke-width="3" />
+              <circle cx="186" cy="220" r="16" fill="none" stroke="#F1F1EF" stroke-width="2.4" stroke-dasharray="4 4" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="s05-blind-bar">
+          <div class="s05-gate-dot"></div>
+          <div class="s05-gate-dot gold-blink"></div>
+          <div class="s05-gate-dot"></div>
+          <div class="s05-gate-dot gold-blink"></div>
+          <div class="s05-gate-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) { gsap.registerPlugin(CustomEase); CustomEase.create("studioEase", "M0,0 C0.16,0.92 0.24,1 1,1"); }
+        const easeOut = window.CustomEase ? "studioEase" : "power3.out";
+        const root = document.querySelector('[data-composition-id="scene-05"]');
+        const curtain = root.querySelector("#s05-curtain");
+        const rig = root.querySelector("#s05-rig");
+        const scanner = root.querySelector("#s05-scanner");
+        const sils = [root.querySelector("#s05-sil-1"), root.querySelector("#s05-sil-2"), root.querySelector("#s05-sil-3")];
+        const dots = Array.from(root.querySelectorAll(".s05-gate-dot"));
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 45%)" }, { clipPath: "circle(155% at 50% 45%)", duration: 0.26, ease: "power3.out" }, 0);
+        // Rotação orbital diagnóstica 2.5D (sem sobreposição com rotação de saída em 5.15s)
+        tl.fromTo(rig, { rotateY: -9, rotateX: 6, scale: 0.96 }, { rotateY: 9, rotateX: -3, scale: 1.03, duration: 5.15, ease: "sine.inOut" }, 0);
+
+        // Retícula busca sem saber onde ("ninguém sabe apontar exatamente onde...")
+        tl.fromTo(scanner, { x: -30, opacity: 0.55 }, { x: 220, opacity: 1, duration: 2.35, ease: "power2.inOut" }, 0.08);
+        tl.to(scanner, { x: 40, duration: 1.55, ease: "sine.inOut" }, 2.50);
+        tl.to(scanner, { x: 140, scale: 1.15, duration: 0.90, ease: easeOut }, 4.05);
+
+        // Silhuetas esmaecem nas lacunas
+        sils.forEach((s, idx) => {
+          tl.fromTo(s, { y: -18, opacity: 0.85 }, { y: 42, opacity: 0.12, duration: 2.20, ease: "power2.in" }, 0.45 + idx * 0.75);
+        });
+        tl.fromTo(dots, { scale: 0.6, opacity: 0.3 }, { scale: 1, opacity: 1, stagger: 0.22, duration: 0.55, ease: easeOut }, 0.40);
+
+        // Pausa dramática aos 31.60s globais -> rotação 3D para Cena 06
+        tl.to(rig, { rotateY: 36, scale: 0.92, duration: 0.35, ease: "power2.in" }, 5.15);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-05"] = tl;
+      })();
+    </script>
+  </div>
+</template>

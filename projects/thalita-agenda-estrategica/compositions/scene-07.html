@@ -1,0 +1,112 @@
+<template id="scene-07-template">
+  <div id="root" data-composition-id="scene-07" data-width="1080" data-height="1920" data-duration="14.70">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1300px; }
+      #s07-curtain { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 44%, #F6F6F4 0%, #F1F1EF 58%, #E2E1DC 100%); }
+      #s07-grid {
+        position: absolute; inset: -140px; pointer-events: none;
+        background-image: linear-gradient(to right, rgba(20,20,20,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(20,20,20,0.055) 1px, transparent 1px);
+        background-size: 96px 96px;
+      }
+      #s07-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 680px; }
+      /* Funil diagnóstico de 4 etapas acima de y=840 + etapa final embaixo (<=440px) */
+      #s07-funnel-stack {
+        position: absolute; left: 215px; top: 320px; width: 650px; height: 500px;
+        display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      }
+      .s07-stage-tray {
+        height: 108px; border-radius: 22px; background: linear-gradient(155deg, #FFFFFF 0%, #EAE9E4 100%);
+        border: 1.5px solid #D0D0D0; box-shadow: 0 22px 42px -12px rgba(20,20,20,0.16), inset 0 2px 2px #FFFFFF;
+        display: flex; align-items: center; justify-content: space-between; padding: 0 26px; position: relative;
+      }
+      #s07-tray-1 { width: 640px; }
+      #s07-tray-2 { width: 510px; }
+      #s07-tray-3 { width: 390px; border-color: #AC9472; }
+      .s07-bar-wrap { flex: 1; height: 18px; border-radius: 999px; background: #E4E3DE; margin-left: 20px; overflow: hidden; }
+      .s07-bar-val { height: 100%; border-radius: 999px; background: #262626; transform-origin: left center; }
+      .s07-bar-val.gold { background: linear-gradient(90deg, #AC9472 0%, #C9B391 100%); }
+      /* Tray 4 (Consultas Marcadas) abaixo de y=840 com width 380px <= 480px TikTok */
+      #s07-tray-4 {
+        position: absolute; left: 350px; top: 856px; width: 380px; height: 112px; border-radius: 22px; padding: 0 24px;
+        background: linear-gradient(155deg, #FFFFFF 0%, #EAE9E4 100%); border: 1.5px solid #D0D0D0;
+        box-shadow: 0 22px 42px -12px rgba(20,20,20,0.16); display: flex; align-items: center; justify-content: space-between;
+      }
+      /* Painel inferior de gargalo isolado (width 430px) */
+      #s07-leak-badge {
+        position: absolute; left: 325px; top: 996px; width: 430px; height: 96px; border-radius: 999px;
+        background: #141414; border: 2px solid #AC9472; display: flex; align-items: center; justify-content: center; gap: 20px;
+        box-shadow: 0 20px 44px -10px rgba(20,20,20,0.45);
+      }
+      .s07-pulse-ring { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #AC9472; }
+    </style>
+
+    <div id="s07-curtain">
+      <div id="s07-grid" data-layout-ignore="true"></div>
+      <div id="s07-rig">
+        <div id="s07-funnel-stack">
+          <div id="s07-tray-1" class="s07-stage-tray">
+            <svg width="42" height="32" viewBox="0 0 42 32"><rect x="2" y="2" width="38" height="28" rx="6" fill="none" stroke="#141414" stroke-width="2.6"/><polyline points="4,5 21,18 38,5" fill="none" stroke="#141414" stroke-width="2.6"/></svg>
+            <div class="s07-bar-wrap"><div id="s07-v1" class="s07-bar-val" style="width: 100%"></div></div>
+          </div>
+          <div id="s07-tray-2" class="s07-stage-tray">
+            <svg width="42" height="36" viewBox="0 0 42 36"><path d="M 4 6 H 38 V 26 H 16 L 8 33 V 26 H 4 Z" fill="none" stroke="#262626" stroke-width="2.6" stroke-linejoin="round"/></svg>
+            <div class="s07-bar-wrap"><div id="s07-v2" class="s07-bar-val" style="width: 62%"></div></div>
+          </div>
+          <div id="s07-tray-3" class="s07-stage-tray">
+            <svg width="42" height="38" viewBox="0 0 42 38"><path d="M 21 3 L 38 19 L 21 35 L 4 19 Z" fill="rgba(172,148,114,0.2)" stroke="#AC9472" stroke-width="2.6"/></svg>
+            <div class="s07-bar-wrap"><div id="s07-v3" class="s07-bar-val gold" style="width: 38%"></div></div>
+          </div>
+        </div>
+
+        <div id="s07-tray-4">
+          <svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="6" width="32" height="30" rx="6" fill="none" stroke="#262626" stroke-width="2.6"/><polyline points="12,22 18,28 29,15" fill="none" stroke="#AC9472" stroke-width="3" stroke-linecap="round"/></svg>
+          <div class="s07-bar-wrap"><div id="s07-v4" class="s07-bar-val" style="width: 24%"></div></div>
+        </div>
+
+        <div id="s07-leak-badge">
+          <div id="s07-leak-ring" class="s07-pulse-ring"></div>
+          <svg width="160" height="28" viewBox="0 0 160 28"><line x1="4" y1="14" x2="90" y2="14" stroke="#F1F1EF" stroke-width="3" stroke-dasharray="6 6"/><polyline points="104,6 116,14 104,22" fill="none" stroke="#AC9472" stroke-width="3" stroke-linecap="round"/><circle cx="144" cy="14" r="9" fill="#AC9472"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) { gsap.registerPlugin(CustomEase); CustomEase.create("studioEase", "M0,0 C0.16,0.92 0.24,1 1,1"); }
+        const easeOut = window.CustomEase ? "studioEase" : "power3.out";
+        const root = document.querySelector('[data-composition-id="scene-07"]');
+        const curtain = root.querySelector("#s07-curtain");
+        const rig = root.querySelector("#s07-rig");
+        const grid = root.querySelector("#s07-grid");
+        const trays = [root.querySelector("#s07-tray-1"), root.querySelector("#s07-tray-2"), root.querySelector("#s07-tray-3"), root.querySelector("#s07-tray-4")];
+        const vals = [root.querySelector("#s07-v1"), root.querySelector("#s07-v2"), root.querySelector("#s07-v3"), root.querySelector("#s07-v4")];
+        const badge = root.querySelector("#s07-leak-badge");
+        const ring = root.querySelector("#s07-leak-ring");
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 42%)" }, { clipPath: "circle(155% at 50% 42%)", duration: 0.26, ease: "power3.out" }, 0);
+        tl.fromTo(rig, { rotateX: 3, scale: 0.96 }, { rotateX: 9, rotateY: -4, scale: 1.03, duration: 14.30, ease: "sine.inOut" }, 0);
+        tl.fromTo(grid, { y: 0 }, { y: -80, duration: 14.70, ease: "none" }, 0);
+
+        // 4 etapas exatas da fala: mensagens (0.04s=40.89s), respondidas (2.15s=43.00s), orçamento (3.75s=44.60s), marcadas (5.55s=46.40s)
+        const cues = [0.04, 2.15, 3.75, 5.55];
+        trays.forEach((tr, i) => {
+          tl.fromTo(tr, { y: 20, rotateX: 10, opacity: i === 0 ? 0.55 : 0 }, { y: 0, rotateX: 0, opacity: 1, duration: 0.48, ease: easeOut }, cues[i]);
+          tl.fromTo(vals[i], { scaleX: i === 0 ? 0.22 : 0.05 }, { scaleX: 1, duration: 0.78, ease: easeOut }, cues[i] + 0.10);
+        });
+
+        // "fica mais claro em qual ponto exato estão se perdendo" (8.0s -> 14.2s = 48.85s -> 55.05s)
+        tl.to([trays[0], trays[1], trays[3]], { opacity: 0.42, duration: 0.75, ease: "power2.out" }, 8.00);
+        tl.to(trays[2], { scale: 1.06, boxShadow: "0 30px 60px -12px rgba(172,148,114,0.45)", duration: 0.65, ease: "back.out(1.4)" }, 8.20);
+        tl.fromTo(badge, { y: 28, scale: 0.88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: easeOut }, 8.35);
+        tl.fromTo(ring, { scale: 0.75 }, { scale: 1.18, duration: 0.95, ease: "sine.inOut", yoyo: true, repeat: 4 }, 9.00);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-07"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,106 @@
+<template id="scene-01-template">
+  <div id="root" data-composition-id="scene-01" data-width="1080" data-height="1920" data-duration="4.85">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 42%, #F6F6F4 0%, #F1F1EF 55%, #E3E2DD 100%); perspective: 1300px; }
+      #s01-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 660px; }
+      /* Plano isométrico inspirado na ref 1 (Editorial Minimalista) */
+      #s01-iso-plane {
+        position: absolute; left: -120px; top: 80px; width: 1320px; height: 1560px;
+        transform-style: preserve-3d;
+        background-image: linear-gradient(to right, rgba(38,38,38,0.10) 1px, transparent 1px), linear-gradient(to bottom, rgba(38,38,38,0.10) 1px, transparent 1px);
+        background-size: 132px 132px;
+      }
+      #s01-cal-grid {
+        position: absolute; left: 210px; top: 340px; width: 660px; height: 500px;
+        display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 1fr); gap: 18px;
+        padding: 20px; border-radius: 26px; background: rgba(255,255,255,0.52);
+        border: 1.5px solid #D0D0D0; box-shadow: 0 34px 66px -18px rgba(20,20,20,0.16), inset 0 2px 3px rgba(255,255,255,0.95);
+      }
+      .s01-cell {
+        border-radius: 14px; border: 1.2px dashed rgba(38,38,38,0.16); background: rgba(241,241,239,0.55);
+        display: flex; align-items: center; justify-content: center; position: relative;
+      }
+      /* Cubos 3D brancos extrudados apenas em poucas células */
+      .s01-cube {
+        width: 78%; height: 78%; border-radius: 12px; background: linear-gradient(155deg, #FFFFFF 0%, #EAE9E5 100%);
+        border: 1.5px solid #FFFFFF; box-shadow: 10px 16px 26px -6px rgba(20,20,20,0.20), 3px 5px 0 0 rgba(208,208,208,0.9);
+      }
+      .s01-cube.gold-accent { border-color: #AC9472; background: linear-gradient(155deg, #FDFBF7 0%, #E9DFCF 100%); }
+      /* Caixa receptora inferior (fluxo de mensagens transbordando, largura <= 450px no safe zone) */
+      #s01-inbox-dock {
+        position: absolute; left: 315px; top: 882px; width: 450px; height: 186px; border-radius: 28px; padding: 22px 28px;
+        background: linear-gradient(155deg, #FFFFFF 0%, #EAE9E4 100%); border: 1.5px solid #D0D0D0;
+        box-shadow: 0 28px 52px -14px rgba(20,20,20,0.18), inset 0 2px 2px rgba(255,255,255,0.96);
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      #s01-msg-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .s01-env { width: 64px; height: 46px; border-radius: 10px; border: 2px solid #262626; background: #F1F1EF; display: flex; align-items: center; justify-content: center; }
+      .s01-env.gold { border-color: #AC9472; background: rgba(172,148,114,0.16); }
+      #s01-surge-track { width: 100%; height: 22px; border-radius: 999px; background: #E5E4DF; overflow: hidden; border: 1px solid #D0D0D0; }
+      #s01-surge-fill { width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #262626 0%, #AC9472 100%); transform-origin: left center; }
+      #s01-rings-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+
+    <div id="s01-rig" data-layout-allow-overflow>
+      <div id="s01-iso-plane" data-layout-ignore="true"></div>
+      <svg id="s01-rings-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <circle id="s01-bg-ring" cx="540" cy="640" r="395" fill="none" stroke="rgba(20,20,20,0.08)" stroke-width="12" stroke-linecap="round" stroke-dasharray="1400 1080" />
+      </svg>
+
+      <div id="s01-cal-grid">
+        <div class="s01-cell"></div><div class="s01-cell"><div class="s01-cube"></div></div><div class="s01-cell"></div><div class="s01-cell"></div><div class="s01-cell"></div>
+        <div class="s01-cell"></div><div class="s01-cell"></div><div class="s01-cell"><div class="s01-cube gold-accent"></div></div><div class="s01-cell"></div><div class="s01-cell"></div>
+        <div class="s01-cell"><div class="s01-cube"></div></div><div class="s01-cell"></div><div class="s01-cell"></div><div class="s01-cell"></div><div class="s01-cell"></div>
+        <div class="s01-cell"></div><div class="s01-cell"></div><div class="s01-cell"></div><div class="s01-cell"><div class="s01-cube"></div></div><div class="s01-cell"></div>
+      </div>
+
+      <div id="s01-inbox-dock">
+        <div id="s01-msg-row">
+          <div class="s01-env"><svg width="36" height="24" viewBox="0 0 36 24"><polyline points="2,3 18,15 34,3" fill="none" stroke="#262626" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <div class="s01-env gold"><svg width="36" height="24" viewBox="0 0 36 24"><polyline points="2,3 18,15 34,3" fill="none" stroke="#AC9472" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <div class="s01-env"><svg width="36" height="24" viewBox="0 0 36 24"><polyline points="2,3 18,15 34,3" fill="none" stroke="#262626" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <div class="s01-env gold"><svg width="36" height="24" viewBox="0 0 36 24"><polyline points="2,3 18,15 34,3" fill="none" stroke="#AC9472" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        </div>
+        <div id="s01-surge-track"><div id="s01-surge-fill"></div></div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) { gsap.registerPlugin(CustomEase); CustomEase.create("studioEase", "M0,0 C0.16,0.92 0.24,1 1,1"); }
+        const easeOut = window.CustomEase ? "studioEase" : "power3.out";
+        const root = document.querySelector('[data-composition-id="scene-01"]');
+        const rig = root.querySelector("#s01-rig");
+        const iso = root.querySelector("#s01-iso-plane");
+        const bgRing = root.querySelector("#s01-bg-ring");
+        const cells = Array.from(root.querySelectorAll(".s01-cell"));
+        const cubes = Array.from(root.querySelectorAll(".s01-cube"));
+        const envs = Array.from(root.querySelectorAll(".s01-env"));
+        const fill = root.querySelector("#s01-surge-fill");
+
+        const tl = gsap.timeline({ paused: true });
+        // Frame 0 vivo no plano isométrico 2.5D inclinado; zoom rápido até 4.65s
+        tl.fromTo(rig, { rotateX: 24, rotateY: -10, rotateZ: -11, scale: 0.90 }, { rotateX: 8, rotateY: 4, rotateZ: -3, scale: 1.04, duration: 4.55, ease: "power2.inOut" }, 0);
+        tl.fromTo(iso, { rotateX: 18, rotateZ: -18, y: 40 }, { rotateX: 18, rotateZ: -18, y: -30, duration: 4.85, ease: "none" }, 0);
+        tl.fromTo(bgRing, { rotation: 0, svgOrigin: "540 640" }, { rotation: 36, duration: 4.85, ease: "none" }, 0);
+
+        // Revelação sequencial das células vazias e cubos esparsos
+        tl.fromTo(cells, { scale: 0.85, opacity: 0.35 }, { scale: 1, opacity: 1, stagger: { amount: 1.4, from: "start" }, duration: 0.65, ease: easeOut }, 0);
+        tl.fromTo(cubes, { scale: 0.35, y: -22, opacity: 0 }, { scale: 1, y: 0, opacity: 1, stagger: 0.32, duration: 0.65, ease: "back.out(1.4)" }, 0.35);
+
+        // Fluxo intenso de mensagens ("anúncios, conteúdo, direct, enche de mensagens" 0.4s -> 4.5s)
+        tl.fromTo(envs, { y: 26, scale: 0.72, opacity: 0 }, { y: 0, scale: 1, opacity: 1, stagger: 0.48, duration: 0.48, ease: "back.out(1.6)" }, 0.40);
+        tl.fromTo(fill, { scaleX: 0.14 }, { scaleX: 1, duration: 3.45, ease: "power2.out" }, 0.45);
+
+        // Antecipação sutil para passagem à Cena 02
+        tl.to(rig, { scale: 1.12, opacity: 0.92, duration: 0.28, ease: "power2.in" }, 4.57);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-01"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,450 @@
+<template id="scene-02-template">
+  <div id="root" data-composition-id="scene-02" data-width="1080" data-height="1920" data-duration="4.35">
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: transparent;
+        perspective: 1400px;
+      }
+
+      /* Cortina sólida Alabaster sem transparência fantasma */
+      #s02-curtain {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 44%, #f4f4f2 0%, #ecebe7 56%, #dfded9 100%);
+        overflow: hidden;
+      }
+
+      #s02-grid-svg {
+        position: absolute;
+        left: -200px;
+        top: -200px;
+        width: 1480px;
+        height: 2320px;
+        pointer-events: none;
+      }
+
+      #s02-rings-svg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        pointer-events: none;
+      }
+
+      #s02-rig {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+        transform-origin: 540px 660px;
+      }
+
+      /* Palco comparativo principal acima de y=840 (width: 640px dentro de x:120..888) */
+      #s02-chart-board {
+        position: absolute;
+        left: 220px;
+        top: 332px;
+        width: 640px;
+        height: 486px;
+        border-radius: 36px;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 241, 237, 0.95) 60%, rgba(230, 228, 222, 0.95) 100%);
+        border: 1.8px solid rgba(255, 255, 255, 0.98);
+        box-shadow:
+          0 36px 72px -18px rgba(22, 20, 16, 0.22),
+          0 12px 28px -8px rgba(22, 20, 16, 0.12),
+          0 3px 0 0 rgba(22, 22, 22, 0.08),
+          inset 0 2px 3px rgba(255, 255, 255, 0.98);
+        padding: 28px 34px 26px 34px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      #s02-periods-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .s02-period-pill {
+        width: 240px;
+        height: 48px;
+        border-radius: 999px;
+        background: linear-gradient(160deg, #ffffff 0%, #eae8e2 100%);
+        border: 1.5px solid rgba(22, 22, 22, 0.16);
+        box-shadow:
+          0 8px 18px -6px rgba(22, 20, 16, 0.12),
+          inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .s02-period-pill.active-bronze {
+        border-color: rgba(143, 104, 56, 0.58);
+        background: linear-gradient(160deg, #fdfbf7 0%, #efe6d8 100%);
+      }
+
+      .s02-period-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 32px;
+        font-weight: 700;
+        color: #161616;
+        letter-spacing: 0.08em;
+      }
+
+      .s02-period-pill.active-bronze .s02-period-num {
+        color: #8f6838;
+      }
+
+      #s02-bars-arena {
+        position: relative;
+        width: 100%;
+        height: 342px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 10px 8px 4px 8px;
+        border-bottom: 2px solid rgba(22, 22, 22, 0.22);
+      }
+
+      #s02-center-divider {
+        position: absolute;
+        left: 50%;
+        top: 8px;
+        bottom: 6px;
+        width: 2px;
+        transform: translateX(-1px);
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(22, 22, 22, 0.28) 0px,
+          rgba(22, 22, 22, 0.28) 7px,
+          transparent 7px,
+          transparent 14px
+        );
+      }
+
+      .s02-half-group {
+        width: 244px;
+        height: 312px;
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 0 12px;
+      }
+
+      .s02-pillar-slot {
+        position: relative;
+        width: 56px;
+        height: 300px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      .s02-pillar-ghost {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 56px;
+        border-radius: 16px 16px 6px 6px;
+        border: 2px dashed rgba(143, 104, 56, 0.42);
+        background: rgba(143, 104, 56, 0.05);
+        opacity: 0;
+      }
+
+      .s02-pillar {
+        position: relative;
+        width: 56px;
+        border-radius: 16px 16px 6px 6px;
+        transform-origin: bottom center;
+      }
+
+      .s02-pillar.p-dark {
+        background: linear-gradient(175deg, #2e2d2a 0%, #161616 70%, #0e0e0d 100%);
+        border: 1.5px solid rgba(255, 255, 255, 0.22);
+        box-shadow:
+          0 16px 28px -8px rgba(22, 20, 16, 0.36),
+          inset 0 2px 2px rgba(255, 255, 255, 0.24);
+      }
+
+      .s02-pillar.p-bronze {
+        background: linear-gradient(175deg, #caa062 0%, #8f6838 76%, #6b4c26 100%);
+        border: 1.5px solid rgba(255, 240, 212, 0.55);
+        box-shadow:
+          0 18px 32px -8px rgba(143, 104, 56, 0.42),
+          inset 0 2px 3px rgba(255, 245, 224, 0.52);
+      }
+
+      #s02-drop-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      /* Card inferior abaixo de y=840 (456px <= 480px TikTok seguro): comparação de pilhas de moedas */
+      #s02-coins-dock {
+        position: absolute;
+        left: 312px;
+        top: 866px;
+        width: 456px;
+        height: 204px;
+        border-radius: 30px;
+        background: linear-gradient(160deg, #ffffff 0%, #f1f0ec 65%, #e5e3de 100%);
+        border: 1.5px solid rgba(22, 22, 22, 0.16);
+        box-shadow:
+          0 26px 50px -14px rgba(22, 20, 16, 0.20),
+          0 3px 0 0 rgba(22, 22, 22, 0.08),
+          inset 0 2px 2px rgba(255, 255, 255, 0.96);
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 18px 20px;
+      }
+
+      #s02-coins-divider {
+        width: 1.5px;
+        height: 136px;
+        background: rgba(22, 22, 22, 0.14);
+      }
+
+      .s02-coin-stack-svg {
+        width: 146px;
+        height: 146px;
+        overflow: visible;
+      }
+    </style>
+
+    <div id="s02-curtain">
+      <svg id="s02-grid-svg" viewBox="0 0 1480 2320" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <defs>
+          <pattern id="s02-cross-grid" width="120" height="120" patternUnits="userSpaceOnUse">
+            <path d="M 120 0 L 0 0 0 120" fill="none" stroke="rgba(22,22,22,0.058)" stroke-width="1.2" />
+            <path d="M -5 0 L 5 0 M 0 -5 L 0 5" fill="none" stroke="rgba(22,22,22,0.18)" stroke-width="1.3" />
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="1480" height="2320" fill="url(#s02-cross-grid)" />
+      </svg>
+
+      <svg id="s02-rings-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <circle
+          id="s02-arc-outer"
+          cx="540"
+          cy="660"
+          r="420"
+          fill="none"
+          stroke="rgba(22,22,22,0.085)"
+          stroke-width="14"
+          stroke-linecap="round"
+          stroke-dasharray="1650 980"
+        />
+        <circle
+          id="s02-arc-inner"
+          cx="540"
+          cy="660"
+          r="305"
+          fill="none"
+          stroke="rgba(143,104,56,0.12)"
+          stroke-width="10"
+          stroke-linecap="round"
+          stroke-dasharray="1040 870"
+        />
+      </svg>
+
+      <div id="s02-rig">
+        <div id="s02-chart-board">
+          <div id="s02-periods-row">
+            <div id="s02-pill-1" class="s02-period-pill"><span class="s02-period-num">I</span></div>
+            <div id="s02-pill-2" class="s02-period-pill active-bronze"><span class="s02-period-num">II</span></div>
+          </div>
+
+          <div id="s02-bars-arena">
+            <div id="s02-center-divider" data-layout-ignore="true"></div>
+
+            <!-- Bloco I -->
+            <div class="s02-half-group" id="s02-group-left" data-layout-ignore="true">
+              <div class="s02-pillar-slot">
+                <div class="s02-pillar p-dark s02-bar-l" style="height: 215px"></div>
+              </div>
+              <div class="s02-pillar-slot">
+                <div class="s02-pillar p-dark s02-bar-l" style="height: 278px"></div>
+              </div>
+              <div class="s02-pillar-slot">
+                <div class="s02-pillar p-dark s02-bar-l" style="height: 242px"></div>
+              </div>
+            </div>
+
+            <!-- Bloco II (comprime suavemente quando o áudio fala "menor no segundo semestre") -->
+            <div class="s02-half-group" id="s02-group-right" data-layout-ignore="true">
+              <div class="s02-pillar-slot">
+                <div class="s02-pillar-ghost" style="height: 238px"></div>
+                <div class="s02-pillar p-bronze s02-bar-r" style="height: 238px"></div>
+              </div>
+              <div class="s02-pillar-slot">
+                <div class="s02-pillar-ghost" style="height: 270px"></div>
+                <div class="s02-pillar p-bronze s02-bar-r" style="height: 270px"></div>
+              </div>
+              <div class="s02-pillar-slot">
+                <div class="s02-pillar-ghost" style="height: 230px"></div>
+                <div class="s02-pillar p-bronze s02-bar-r" style="height: 230px"></div>
+              </div>
+            </div>
+
+            <!-- Curva descendente + seta vetorial traçadas sobre o bloco II -->
+            <svg id="s02-drop-svg" viewBox="0 0 572 342" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+              <defs>
+                <filter id="s02-line-glow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#8f6838" flood-opacity="0.35" />
+                </filter>
+              </defs>
+              <path
+                id="s02-drop-curve"
+                d="M 288 76 C 360 76, 396 154, 488 216"
+                fill="none"
+                stroke="#8f6838"
+                stroke-width="4.5"
+                stroke-linecap="round"
+                filter="url(#s02-line-glow)"
+              />
+              <path
+                id="s02-drop-head"
+                d="M 468 220 L 492 219 L 486 196"
+                fill="none"
+                stroke="#8f6838"
+                stroke-width="4.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                filter="url(#s02-line-glow)"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div id="s02-coins-dock" data-layout-ignore="true">
+          <!-- Pilha cheia Bloco I (4 discos) -->
+          <svg class="s02-coin-stack-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+            <g class="s02-coin-left" stroke="#161616" stroke-width="3" fill="#ffffff" stroke-linejoin="round">
+              <ellipse cx="70" cy="112" rx="34" ry="11" />
+              <ellipse cx="70" cy="92" rx="34" ry="11" />
+              <ellipse cx="70" cy="72" rx="34" ry="11" />
+              <ellipse cx="70" cy="52" rx="34" ry="11" fill="#f3f2ee" />
+            </g>
+          </svg>
+
+          <div id="s02-coins-divider"></div>
+
+          <!-- Pilha Bloco II: 2 discos superiores descem e esmaecem -->
+          <svg class="s02-coin-stack-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+            <g stroke-width="3" stroke-linejoin="round">
+              <ellipse cx="70" cy="112" rx="34" ry="11" fill="#fdfbf7" stroke="#8f6838" />
+              <ellipse cx="70" cy="92" rx="34" ry="11" fill="#fdfbf7" stroke="#8f6838" />
+              <ellipse id="s02-r-coin-3" cx="70" cy="72" rx="34" ry="11" fill="#fdfbf7" stroke="#8f6838" />
+              <ellipse id="s02-r-coin-4" cx="70" cy="52" rx="34" ry="11" fill="#efe6d8" stroke="#8f6838" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) {
+          gsap.registerPlugin(CustomEase);
+          CustomEase.create("studioEase", "M0,0 C0.16,0.92 0.24,1 1,1");
+        }
+        const easeOut = window.CustomEase ? "studioEase" : "power3.out";
+        const root = document.querySelector('[data-composition-id="scene-02"]');
+        const curtain = root.querySelector("#s02-curtain");
+        const rig = root.querySelector("#s02-rig");
+        const gridSvg = root.querySelector("#s02-grid-svg");
+        const arcOut = root.querySelector("#s02-arc-outer");
+        const arcIn = root.querySelector("#s02-arc-inner");
+        const board = root.querySelector("#s02-chart-board");
+        const dock = root.querySelector("#s02-coins-dock");
+        const barsL = Array.from(root.querySelectorAll(".s02-bar-l"));
+        const barsR = Array.from(root.querySelectorAll(".s02-bar-r"));
+        const ghostsR = Array.from(root.querySelectorAll(".s02-pillar-ghost"));
+        const dropCurve = root.querySelector("#s02-drop-curve");
+        const dropHead = root.querySelector("#s02-drop-head");
+        const coinR3 = root.querySelector("#s02-r-coin-3");
+        const coinR4 = root.querySelector("#s02-r-coin-4");
+
+        const cLen = dropCurve.getTotalLength();
+        dropCurve.style.strokeDasharray = String(cLen);
+        const hLen = dropHead.getTotalLength();
+        dropHead.style.strokeDasharray = String(hLen);
+
+        const tl = gsap.timeline({ paused: true });
+
+        // Íris Alabaster 100% opaca abre a partir do centro óptico da Cena 01 (0.00 -> 0.34s) sem fenda vazia
+        tl.fromTo(
+          curtain,
+          { clipPath: "circle(0% at 50% 35.4%)" },
+          { clipPath: "circle(145% at 50% 35.4%)", duration: 0.34, ease: "power3.inOut" },
+          0,
+        );
+
+        // Deriva de câmera 3D sutil e paralaxe
+        tl.fromTo(
+          rig,
+          { rotateX: 5, rotateY: 2.5, scale: 0.96 },
+          { rotateX: -2, rotateY: -2, scale: 1.015, duration: 3.80, ease: "sine.inOut" },
+          0,
+        );
+        tl.fromTo(gridSvg, { y: 30 }, { y: -45, duration: 4.35, ease: "none" }, 0);
+        tl.fromTo(arcOut, { rotation: 0, svgOrigin: "540 660" }, { rotation: 28, duration: 4.35, ease: "none" }, 0);
+        tl.fromTo(arcIn, { rotation: 0, svgOrigin: "540 660" }, { rotation: -24, duration: 4.35, ease: "none" }, 0);
+
+        // Placo e moedas já visíveis dentro da íris crescendo até o pico "volumetria" (0.815s local = 2.335s global)
+        tl.fromTo(board, { y: 18, scale: 0.90, opacity: 1 }, { y: 0, scale: 1, opacity: 1, duration: 0.44, ease: easeOut }, 0);
+        tl.fromTo(dock, { y: 24, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.42, ease: easeOut }, 0.08);
+
+        barsL.forEach((b, i) => {
+          tl.fromTo(b, { scaleY: 0.16 }, { scaleY: 1, duration: 0.56, ease: "back.out(1.25)" }, 0.12 + i * 0.08);
+        });
+        barsR.forEach((b, i) => {
+          tl.fromTo(b, { scaleY: 0.16 }, { scaleY: 1, duration: 0.56, ease: "back.out(1.25)" }, 0.18 + i * 0.08);
+        });
+
+        tl.set(dropCurve, { strokeDashoffset: cLen, autoAlpha: 0 }, 0);
+        tl.set(dropHead, { strokeDashoffset: hLen, autoAlpha: 0 }, 0);
+
+        // Aos 2.15s locais (3.67s global -> "menor no segundo semestre"), Bloco II comprime e curva desce!
+        tl.to(ghostsR, { opacity: 1, duration: 0.35, ease: "power2.out" }, 2.10);
+        const dropScales = [0.46, 0.36, 0.32];
+        barsR.forEach((b, i) => {
+          tl.to(b, { scaleY: dropScales[i], duration: 0.72, ease: "power3.inOut" }, 2.18 + i * 0.07);
+        });
+
+        // Atenua Bloco I levemente para focar o olhar na queda do Bloco II
+        tl.to(barsL, { opacity: 0.42, duration: 0.55, ease: "power2.out" }, 2.24);
+
+        // Curva vetorial + seta + redução das moedas do bloco II (sem pontos residuais antes de 2.38s)
+        tl.fromTo(dropCurve, { strokeDashoffset: cLen, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 0.68, ease: easeOut }, 2.38);
+        tl.fromTo(dropHead, { strokeDashoffset: hLen, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 0.28, ease: easeOut }, 2.98);
+
+        tl.to([coinR4, coinR3], { y: 18, opacity: 0.14, duration: 0.52, stagger: 0.08, ease: "power2.inOut" }, 2.45);
+
+        // Breve tensão antes da virada Obsidiana em 5.62s global (4.10s local)
+        tl.to(rig, { scale: 0.95, rotateX: 5, duration: 0.26, ease: "power2.in" }, 3.86);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-02"] = tl;
+      })();
+    </script>
+  </div>
+</template>

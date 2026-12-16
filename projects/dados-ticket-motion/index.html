@@ -1,0 +1,178 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-variables='[
+    {"id":"color-ground-light","type":"color","label":"Alabaster Ground","default":"#f3f3f1"},
+    {"id":"color-ground-dark","type":"color","label":"Obsidian Bronze Ground","default":"#17130e"},
+    {"id":"color-ink-light","type":"color","label":"Ink Primary","default":"#161616"},
+    {"id":"color-accent-bronze","type":"color","label":"Bronze Accent","default":"#8f6838"},
+    {"id":"color-accent-gold","type":"color","label":"Gold Accent","default":"#e2c596"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Montserrat"},
+    {"id":"font-mono","type":"string","label":"Mono Font","default":"JetBrains Mono"},
+    {"id":"metric-gain","type":"string","label":"Payoff Metric","default":"+30%"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+    <title>Dados &amp; Ticket Motion — HyperFrames Studio Pro</title>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script src="assets/vendor/d3/d3.min.js"></script>
+
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/Inter-400.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/Inter-700.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "EB Garamond";
+        src: url("assets/fonts/EBGaramond-400.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "EB Garamond";
+        src: url("assets/fonts/EBGaramond-700.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--color-ground-light, #f3f3f1);
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--color-ground-light, #f3f3f1);
+      }
+
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="8.832"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <!-- Cena 01: Auditoria Óptica em Grade 3D (0.000s - 1.650s) -->
+      <div
+        id="scene-01"
+        class="scene-host"
+        style="z-index: 1"
+        data-composition-id="scene-01"
+        data-composition-src="compositions/scene-01.html"
+        data-start="0"
+        data-duration="1.65"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Cena 02: Volumetria e Queda na Segunda Metade (1.520s - 5.870s) -->
+      <div
+        id="scene-02"
+        class="scene-host"
+        style="z-index: 2"
+        data-composition-id="scene-02"
+        data-composition-src="compositions/scene-02.html"
+        data-start="1.52"
+        data-duration="4.35"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Cena 03: Virada Obsidiana/Bronze & Salto +30% (5.620s - 8.832s) -->
+      <div
+        id="scene-03"
+        class="scene-host"
+        style="z-index: 3"
+        data-composition-id="scene-03"
+        data-composition-src="compositions/scene-03.html"
+        data-start="5.62"
+        data-duration="3.212"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Narração Original Intacta (8.832s, 48kHz stereo, sem alterações) -->
+      <audio
+        id="voiceover"
+        class="clip"
+        data-start="0"
+        data-duration="8.832"
+        data-track-index="0"
+        data-volume="1"
+        src="assets/audio/voiceover.wav"
+      ></audio>
+    </div>
+
+    <script>
+      if (window.gsap && window.CustomEase) {
+        gsap.registerPlugin(CustomEase);
+        CustomEase.create("studioEase", "M0,0 C0.16,0.92 0.24,1 1,1");
+      }
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

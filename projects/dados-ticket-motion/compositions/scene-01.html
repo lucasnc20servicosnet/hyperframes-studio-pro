@@ -1,0 +1,359 @@
+<template id="scene-01-template">
+  <div id="root" data-composition-id="scene-01" data-width="1080" data-height="1920" data-duration="1.65">
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #f5f5f3 0%, #ecebe7 56%, #dfded9 100%);
+        perspective: 1400px;
+      }
+
+      #s01-rig {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+        transform-origin: 540px 700px;
+      }
+
+      /* Grade técnica inclinada inspirada nas referências 01..04.mp4 */
+      #s01-grid-svg {
+        position: absolute;
+        left: -260px;
+        top: -220px;
+        width: 1600px;
+        height: 2360px;
+        pointer-events: none;
+      }
+
+      /* Anéis concêntricos sutis estilo img_2 */
+      #s01-rings-svg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        pointer-events: none;
+      }
+
+      /* Palco central óptico estritamente dentro do safe-zone (x: 190..890, y: 360..1080) */
+      #s01-optical-wrap {
+        position: absolute;
+        left: 240px;
+        top: 380px;
+        width: 600px;
+        height: 600px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      #s01-reticle-svg {
+        width: 560px;
+        height: 560px;
+        overflow: visible;
+      }
+
+      #s01-specimen-plaque {
+        position: absolute;
+        left: 425px;
+        top: 565px;
+        width: 230px;
+        height: 230px;
+        border-radius: 56px;
+        background: linear-gradient(155deg, #ffffff 0%, #f1f0ec 58%, #e5e3de 100%);
+        border: 2px solid rgba(255, 255, 255, 0.96);
+        box-shadow:
+          0 32px 62px -16px rgba(22, 20, 16, 0.24),
+          0 10px 24px -8px rgba(22, 20, 16, 0.14),
+          0 3px 0 0 rgba(22, 22, 22, 0.10),
+          inset 0 2px 3px rgba(255, 255, 255, 0.98);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #s01-specimen-svg {
+        width: 146px;
+        height: 146px;
+        overflow: visible;
+      }
+
+      /* Bloco de barras-sonda abaixo de y=840 com largura compacta (380px <= 480px TikTok) */
+      #s01-probe-tray {
+        position: absolute;
+        left: 350px;
+        top: 905px;
+        width: 380px;
+        height: 128px;
+        padding: 18px 28px;
+        border-radius: 28px;
+        background: linear-gradient(160deg, #ffffff 0%, #f1f0ec 65%, #e6e4de 100%);
+        border: 1.5px solid rgba(22, 22, 22, 0.16);
+        box-shadow:
+          0 22px 44px -14px rgba(22, 20, 16, 0.18),
+          inset 0 2px 2px rgba(255, 255, 255, 0.96);
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .s01-probe-col {
+        flex: 1;
+        height: 86px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      .s01-probe-bar {
+        width: 36px;
+        border-radius: 10px 10px 6px 6px;
+        background: linear-gradient(180deg, #2b2b29 0%, #161616 100%);
+        box-shadow:
+          0 8px 14px -6px rgba(22, 22, 22, 0.35),
+          inset 0 1.5px 1px rgba(255, 255, 255, 0.25);
+        transform-origin: bottom center;
+      }
+
+      .s01-probe-bar.bronze {
+        background: linear-gradient(180deg, #c99d5e 0%, #8f6838 100%);
+        box-shadow:
+          0 10px 20px -6px rgba(143, 104, 56, 0.45),
+          inset 0 1.5px 1px rgba(255, 244, 220, 0.6);
+      }
+
+      /* Linha divisória central de match-cut para Cena 02 */
+      #s01-split-spine {
+        position: absolute;
+        left: 539px;
+        top: 320px;
+        width: 2px;
+        height: 820px;
+        background: linear-gradient(180deg, transparent 0%, #8f6838 25%, #161616 50%, #8f6838 75%, transparent 100%);
+        transform-origin: center center;
+        opacity: 0;
+      }
+    </style>
+
+    <div id="s01-rig">
+      <svg id="s01-grid-svg" viewBox="0 0 1600 2360" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <defs>
+          <pattern id="s01-cross-grid" width="120" height="120" patternUnits="userSpaceOnUse">
+            <path d="M 120 0 L 0 0 0 120" fill="none" stroke="rgba(22,22,22,0.065)" stroke-width="1.2" />
+            <path d="M -6 0 L 6 0 M 0 -6 L 0 6" fill="none" stroke="rgba(22,22,22,0.20)" stroke-width="1.4" />
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="1600" height="2360" fill="url(#s01-cross-grid)" />
+      </svg>
+
+      <svg id="s01-rings-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <circle
+          id="s01-bg-arc-outer"
+          cx="540"
+          cy="680"
+          r="380"
+          fill="none"
+          stroke="rgba(22,22,22,0.09)"
+          stroke-width="14"
+          stroke-linecap="round"
+          stroke-dasharray="1520 860"
+        />
+        <circle
+          id="s01-bg-arc-inner"
+          cx="540"
+          cy="680"
+          r="270"
+          fill="none"
+          stroke="rgba(143,104,56,0.14)"
+          stroke-width="10"
+          stroke-linecap="round"
+          stroke-dasharray="920 770"
+        />
+      </svg>
+
+      <div id="s01-optical-wrap" data-layout-ignore="true">
+        <svg id="s01-reticle-svg" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="s01-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#161616" flood-opacity="0.14" />
+            </filter>
+          </defs>
+          <g id="s01-reticle-rot-a" filter="url(#s01-shadow)">
+            <circle
+              cx="280"
+              cy="280"
+              r="240"
+              fill="none"
+              stroke="#161616"
+              stroke-opacity="0.22"
+              stroke-width="2"
+              stroke-dasharray="10 14"
+            />
+            <line x1="280" y1="16" x2="280" y2="44" stroke="#8f6838" stroke-width="3" stroke-linecap="round" />
+            <line x1="280" y1="516" x2="280" y2="544" stroke="#8f6838" stroke-width="3" stroke-linecap="round" />
+            <line x1="16" y1="280" x2="44" y2="280" stroke="#8f6838" stroke-width="3" stroke-linecap="round" />
+            <line x1="516" y1="280" x2="544" y2="280" stroke="#8f6838" stroke-width="3" stroke-linecap="round" />
+          </g>
+          <circle
+            id="s01-sweep-arc"
+            cx="280"
+            cy="280"
+            r="196"
+            fill="none"
+            stroke="#8f6838"
+            stroke-width="5"
+            stroke-linecap="round"
+            transform="rotate(-90 280 280)"
+          />
+          <circle
+            id="s01-fine-arc"
+            cx="280"
+            cy="280"
+            r="164"
+            fill="none"
+            stroke="#161616"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            transform="rotate(90 280 280)"
+          />
+        </svg>
+      </div>
+
+      <div id="s01-specimen-plaque" data-layout-ignore="true">
+        <svg id="s01-specimen-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ícone de moedas + diamante fiel à referência img_4 -->
+          <path
+            id="s01-coin-1"
+            d="M 24 80 C 24 72 64 72 64 80 L 64 96 C 64 104 24 104 24 96 Z M 24 80 C 24 88 64 88 64 80"
+            fill="none"
+            stroke="#161616"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            id="s01-coin-2"
+            d="M 24 66 C 24 58 64 58 64 66 L 64 78 C 64 86 24 86 24 78 Z M 24 66 C 24 74 64 74 64 66"
+            fill="none"
+            stroke="#161616"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            id="s01-coin-3"
+            d="M 74 88 C 74 81 114 81 114 88 L 114 98 C 114 105 74 105 74 98 Z M 74 88 C 74 95 114 95 114 88"
+            fill="none"
+            stroke="#161616"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            id="s01-diamond"
+            d="M 94 26 L 116 48 L 94 70 L 72 48 Z"
+            fill="rgba(143,104,56,0.16)"
+            stroke="#8f6838"
+            stroke-width="3.4"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <div id="s01-probe-tray" data-layout-ignore="true">
+        <div class="s01-probe-col"><div class="s01-probe-bar" style="height: 44px"></div></div>
+        <div class="s01-probe-col"><div class="s01-probe-bar" style="height: 62px"></div></div>
+        <div class="s01-probe-col"><div class="s01-probe-bar" style="height: 54px"></div></div>
+        <div class="s01-probe-col"><div class="s01-probe-bar bronze" style="height: 78px"></div></div>
+        <div class="s01-probe-col"><div class="s01-probe-bar" style="height: 68px"></div></div>
+      </div>
+
+      <div id="s01-split-spine" data-layout-ignore="true"></div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) {
+          gsap.registerPlugin(CustomEase);
+          CustomEase.create("studioEase", "M0,0 C0.16,0.92 0.24,1 1,1");
+        }
+        const easeOut = window.CustomEase ? "studioEase" : "power3.out";
+        const root = document.querySelector('[data-composition-id="scene-01"]');
+        const rig = root.querySelector("#s01-rig");
+        const gridSvg = root.querySelector("#s01-grid-svg");
+        const bgOuter = root.querySelector("#s01-bg-arc-outer");
+        const bgInner = root.querySelector("#s01-bg-arc-inner");
+        const reticleA = root.querySelector("#s01-reticle-rot-a");
+        const sweepArc = root.querySelector("#s01-sweep-arc");
+        const fineArc = root.querySelector("#s01-fine-arc");
+        const plaque = root.querySelector("#s01-specimen-plaque");
+        const diamond = root.querySelector("#s01-diamond");
+        const coins = [
+          root.querySelector("#s01-coin-1"),
+          root.querySelector("#s01-coin-2"),
+          root.querySelector("#s01-coin-3"),
+        ];
+        const bars = Array.from(root.querySelectorAll(".s01-probe-bar"));
+        const tray = root.querySelector("#s01-probe-tray");
+        const spine = root.querySelector("#s01-split-spine");
+
+        const sLen = sweepArc.getTotalLength();
+        sweepArc.style.strokeDasharray = String(sLen);
+        const fLen = fineArc.getTotalLength();
+        fineArc.style.strokeDasharray = String(fLen);
+        const dLen = diamond.getTotalLength();
+        diamond.style.strokeDasharray = String(dLen);
+        const cLens = coins.map((p) => {
+          const l = p.getTotalLength();
+          p.style.strokeDasharray = String(l);
+          return l;
+        });
+
+        const tl = gsap.timeline({ paused: true });
+
+        // Frame 0 já vivo na mesa 3D inclinada (ref. 01..04.mp4) -> nivela suavemente para match-cut
+        tl.fromTo(
+          rig,
+          { rotateX: 11, rotateY: -7, rotateZ: -4.5, scale: 1.03 },
+          { rotateX: 0, rotateY: 0, rotateZ: 0, scale: 1.0, duration: 1.48, ease: "power2.inOut" },
+          0,
+        );
+        tl.fromTo(gridSvg, { y: 40 }, { y: -35, duration: 1.65, ease: "none" }, 0);
+        tl.fromTo(bgOuter, { rotation: -12, svgOrigin: "540 680" }, { rotation: 24, duration: 1.65, ease: "none" }, 0);
+        tl.fromTo(bgInner, { rotation: 16, svgOrigin: "540 680" }, { rotation: -22, duration: 1.65, ease: "none" }, 0);
+        tl.fromTo(reticleA, { rotation: -15, svgOrigin: "280 280" }, { rotation: 45, duration: 1.65, ease: "power1.inOut" }, 0);
+
+        // Calibração dos arcos & ícones sincronizada à crista "apurou" (1.15s - 1.33s)
+        tl.fromTo(sweepArc, { strokeDashoffset: sLen * 0.72 }, { strokeDashoffset: 0, duration: 1.24, ease: easeOut }, 0);
+        tl.fromTo(fineArc, { strokeDashoffset: fLen * 0.65 }, { strokeDashoffset: 0, duration: 1.18, ease: easeOut }, 0.04);
+        tl.fromTo(plaque, { scale: 0.94, rotateX: 8 }, { scale: 1.02, rotateX: 0, duration: 1.15, ease: easeOut }, 0);
+        coins.forEach((c, idx) => {
+          tl.fromTo(c, { strokeDashoffset: cLens[idx] * 0.4 }, { strokeDashoffset: 0, duration: 0.65, ease: easeOut }, 0.02 + idx * 0.08);
+        });
+        tl.fromTo(diamond, { strokeDashoffset: dLen * 0.35, scale: 0.92, svgOrigin: "94 48" }, { strokeDashoffset: 0, scale: 1.08, duration: 0.95, ease: "back.out(1.6)" }, 0.15);
+
+        // Barras-sonda ascendem em cascata no pico "apurou" (1.15s - 1.35s)
+        tl.fromTo(tray, { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.62, ease: easeOut }, 0.06);
+        bars.forEach((b, i) => {
+          tl.fromTo(b, { scaleY: 0.25 + i * 0.05 }, { scaleY: 1, duration: 0.52, ease: "back.out(1.5)" }, 0.24 + i * 0.12);
+        });
+
+        // Prepara eixo mediano para o match-cut simétrico da Cena 02 em 1.52s
+        tl.fromTo(spine, { opacity: 0, scaleY: 0.1 }, { opacity: 1, scaleY: 1, duration: 0.28, ease: "power3.out" }, 1.26);
+        tl.to(rig, { scale: 1.08, duration: 0.17, ease: "power2.in" }, 1.48);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-01"] = tl;
+      })();
+    </script>
+  </div>
+</template>

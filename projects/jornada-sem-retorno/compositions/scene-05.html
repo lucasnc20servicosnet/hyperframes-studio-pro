@@ -1,0 +1,136 @@
+<template id="scene-05-template">
+  <div id="root" data-composition-id="scene-05" data-width="1080" data-height="1920" data-duration="7.05">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #s05-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 44%, #F7F7F5 0%, #F1F1EF 56%, #E2E1DC 100%);
+      }
+      /* BG 0.4x: Papel técnico com cruzes */
+      #s05-grid {
+        position: absolute; left: -140px; top: -140px; width: 1360px; height: 2200px; pointer-events: none;
+        background-image: linear-gradient(to right, rgba(20,20,20,0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(20,20,20,0.065) 1px, transparent 1px);
+        background-size: 112px 112px;
+      }
+      #s05-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 640px; }
+      #s05-stage {
+        position: absolute; left: 205px; top: 320px; width: 670px; height: 500px; border-radius: 32px;
+        background: linear-gradient(155deg, rgba(255,255,255,0.95) 0%, rgba(235,234,228,0.92) 100%);
+        border: 1.5px solid #D0D0D0; box-shadow: 0 38px 72px -18px rgba(20,20,20,0.18), inset 0 2px 3px #FFFFFF;
+        overflow: hidden;
+      }
+      #s05-svg { width: 100%; height: 100%; overflow: visible; }
+      /* Esteira inferior sincronizada (440px <= 480px TikTok abaixo de y=840) */
+      #s05-conveyor-dock {
+        position: absolute; left: 320px; top: 866px; width: 440px; height: 184px; border-radius: 28px;
+        background: #141414; border: 1.5px solid #AC9472;
+        box-shadow: 0 28px 54px -14px rgba(20,20,20,0.35);
+        display: flex; align-items: center; justify-content: center;
+      }
+      #s05-fg-beam {
+        position: absolute; left: -120px; top: 280px; width: 1320px; height: 18px; pointer-events: none;
+        background: linear-gradient(90deg, transparent, rgba(172,148,114,0.22), transparent);
+      }
+    </style>
+
+    <div id="s05-curtain">
+      <div id="s05-grid" data-layout-ignore="true"></div>
+      <div id="s05-rig" data-layout-allow-overflow>
+        <div id="s05-stage">
+          <svg id="s05-svg" viewBox="0 0 670 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Conectores Bézier dinâmicos atualizados quadro a quadro no hf-seek -->
+            <path id="s05-w01" fill="none" stroke="#AC9472" stroke-width="3.5" stroke-linecap="round" />
+            <path id="s05-w12" fill="none" stroke="#262626" stroke-width="3.5" stroke-linecap="round" />
+            <path id="s05-w23" fill="none" stroke="#AC9472" stroke-width="3.5" stroke-linecap="round" />
+            <path id="s05-w34" fill="none" stroke="#AC9472" stroke-width="3.8" stroke-linecap="round" />
+
+            <!-- 5 módulos arquitetônicos de serviços complementares -->
+            <g id="s05-mod-0"><rect x="-34" y="-34" width="68" height="68" rx="16" fill="#141414" stroke="#AC9472" stroke-width="2.5"/><circle cx="0" cy="0" r="12" fill="#AC9472"/></g>
+            <g id="s05-mod-1"><rect x="-34" y="-34" width="68" height="68" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/><polygon points="0,-13 13,0 0,13 -13,0" fill="#141414"/></g>
+            <g id="s05-mod-2"><rect x="-34" y="-34" width="68" height="68" rx="16" fill="#F1F1EF" stroke="#AC9472" stroke-width="2.8"/><circle cx="0" cy="0" r="11" fill="none" stroke="#AC9472" stroke-width="3"/></g>
+            <g id="s05-mod-3"><rect x="-34" y="-34" width="68" height="68" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/><rect x="-11" y="-11" width="22" height="22" rx="6" fill="#AC9472"/></g>
+            <g id="s05-mod-4"><rect x="-38" y="-38" width="76" height="76" rx="18" fill="#141414" stroke="#AC9472" stroke-width="3"/><polyline points="-14,1 -3,12 16,-9" fill="none" stroke="#AC9472" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </svg>
+        </div>
+
+        <div id="s05-conveyor-dock">
+          <svg width="360" height="120" viewBox="0 0 360 120">
+            <rect x="24" y="48" width="312" height="24" rx="12" fill="#262626" stroke="#AC9472" stroke-width="1.8" />
+            <circle class="s05-bead" cx="62" cy="60" r="11" fill="#F1F1EF" />
+            <circle class="s05-bead" cx="121" cy="60" r="11" fill="#AC9472" />
+            <circle class="s05-bead" cx="180" cy="60" r="11" fill="#F1F1EF" />
+            <circle class="s05-bead" cx="239" cy="60" r="11" fill="#AC9472" />
+            <circle class="s05-bead" cx="298" cy="60" r="12" fill="#AC9472" stroke="#FFFFFF" stroke-width="2.2" />
+          </svg>
+        </div>
+      </div>
+      <div id="s05-fg-beam" data-layout-ignore="true"></div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) { gsap.registerPlugin(CustomEase); CustomEase.create("studioCin", "M0,0 C0.22,0 0.14,1 1,1"); }
+        const easeCin = window.CustomEase ? "studioCin" : "power2.inOut";
+        const root = document.querySelector('[data-composition-id="scene-05"]');
+        const curtain = root.querySelector("#s05-curtain");
+        const grid = root.querySelector("#s05-grid");
+        const rig = root.querySelector("#s05-rig");
+        const fgBeam = root.querySelector("#s05-fg-beam");
+        const mods = ["#s05-mod-0", "#s05-mod-1", "#s05-mod-2", "#s05-mod-3", "#s05-mod-4"].map((sel) => root.querySelector(sel));
+        const wires = [root.querySelector("#s05-w01"), root.querySelector("#s05-w12"), root.querySelector("#s05-w23"), root.querySelector("#s05-w34")];
+        const beads = Array.from(root.querySelectorAll(".s05-bead"));
+
+        // Posições iniciais espalhadas -> destinos finais alinhados em esteira diagonal
+        const startPos = [[110, 120], [220, 390], [340, 100], [450, 395], [560, 140]];
+        const endPos   = [[110, 320], [222, 275], [335, 230], [448, 185], [560, 140]];
+
+        function ease5(u) {
+          const t = Math.max(0, Math.min(1, u));
+          if (t < 0.12) return -0.04 * Math.sin((t / 0.12) * Math.PI);
+          const k = (t - 0.12) / 0.88;
+          return 1 - Math.pow(1 - k, 3) * (1 + Math.sin(k * Math.PI) * 0.14);
+        }
+
+        function updateAssembly(tRaw) {
+          const t = Math.max(0, Math.min(7.05, tRaw));
+          const pts = [];
+          for (let i = 0; i < 5; i++) {
+            // Encaixe progressivo motivado por "soluções complementares" (2.0s) -> "continuidade" (4.8s)
+            const localDelay = 0.25 + i * 0.72;
+            const u = ease5((t - localDelay) / 1.55);
+            const x = startPos[i][0] + (endPos[i][0] - startPos[i][0]) * u;
+            const yArc = Math.sin(Math.max(0, Math.min(1, (t - localDelay) / 1.55)) * Math.PI) * -32;
+            const y = startPos[i][1] + (endPos[i][1] - startPos[i][1]) * u + yArc;
+            const sc = 0.76 + 0.24 * Math.min(1, Math.max(0.2, (t - i * 0.15) / 0.55));
+            const rot = (1 - Math.min(1, Math.max(0, (t - localDelay) / 1.55))) * (i % 2 === 0 ? -14 : 14);
+            mods[i].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
+            pts.push([x, y]);
+          }
+          for (let w = 0; w < 4; w++) {
+            const p0 = pts[w], p1 = pts[w + 1];
+            const mx = (p0[0] + p1[0]) / 2;
+            wires[w].setAttribute("d", `M ${p0[0].toFixed(1)} ${p0[1].toFixed(1)} C ${mx.toFixed(1)} ${p0[1].toFixed(1)}, ${mx.toFixed(1)} ${p1[1].toFixed(1)}, ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`);
+          }
+        }
+
+        updateAssembly(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const asmState = { t: 0 };
+        tl.fromTo(asmState, { t: 0 }, { t: 7.05, duration: 7.05, ease: "none", onUpdate: () => updateAssembly(asmState.t) }, 0);
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 42%)" }, { clipPath: "circle(158% at 50% 42%)", duration: 0.25, ease: "power3.out" }, 0);
+        tl.fromTo(grid, { y: 0 }, { y: -70, duration: 7.05, ease: "none" }, 0);
+        tl.fromTo(rig, { rotateX: 6, rotateY: -6, scale: 0.94 }, { rotateX: -2, rotateY: 4, scale: 1.03, duration: 6.65, ease: easeCin }, 0);
+        tl.fromTo(fgBeam, { y: -80, opacity: 0.25 }, { y: 640, opacity: 0.65, duration: 7.05, ease: "power1.inOut" }, 0);
+        tl.fromTo(beads, { scale: 0.4, opacity: 0.3, svgOrigin: "180 60" }, { scale: 1, opacity: 1, stagger: 0.55, duration: 0.6, ease: "back.out(1.4)" }, 0.85);
+        tl.to(rig, { scale: 0.92, rotateY: 14, duration: 0.40, ease: "power3.in" }, 6.65);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-05"] = tl;
+      })();
+    </script>
+  </div>
+</template>

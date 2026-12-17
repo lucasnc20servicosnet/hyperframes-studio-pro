@@ -1,0 +1,102 @@
+<template id="scene-06-template">
+  <div id="root" data-composition-id="scene-06" data-width="1080" data-height="1920" data-duration="10.95">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #a6-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #F6F6F3 0%, #EAEAE5 78%);
+      }
+      #a6-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 600px; }
+      #a6-card {
+        position: absolute; left: 190px; top: 318px; width: 700px; height: 500px; border-radius: 34px;
+        background: linear-gradient(155deg, #FFFFFF 0%, #EFEFEA 100%);
+        border: 1.5px solid #D0D0D0;
+        box-shadow: 0 38px 72px -18px rgba(20,20,20,0.22);
+        overflow: hidden;
+      }
+      #a6-dock {
+        position: absolute; left: 320px; top: 868px; width: 440px; height: 144px; border-radius: 26px;
+        background: #141414; border: 1.5px solid rgba(172,148,114,0.52);
+        display: flex; align-items: center; justify-content: center; padding: 0 36px;
+      }
+      #a6-meter-rail { width: 100%; height: 14px; border-radius: 7px; background: rgba(241,241,239,0.16); overflow: hidden; }
+      #a6-meter-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #F1F1EF 0%, #AC9472 100%); transform-origin: left center; }
+    </style>
+
+    <div id="a6-curtain">
+      <div id="a6-rig" data-layout-allow-overflow>
+        <div id="a6-card">
+          <svg id="a6-svg" viewBox="0 0 700 500" width="700" height="500" xmlns="http://www.w3.org/2000/svg">
+            <line x1="90" y1="380" x2="610" y2="380" stroke="#D0D0D0" stroke-width="2" />
+            <!-- 6 colunas de campanhas/serviços com destaque dinâmico (rack focus) -->
+            <g id="a6-cols"></g>
+            <!-- Elemento seletor que percorre e trava nos pilares de CAC, campanhas qualificadas e retorno -->
+            <g id="a6-selector">
+              <circle cx="0" cy="0" r="40" fill="none" stroke="#AC9472" stroke-width="3" stroke-dasharray="10 6" />
+              <line x1="0" y1="40" x2="0" y2="210" stroke="rgba(172,148,114,0.45)" stroke-width="2" stroke-dasharray="5 5" />
+              <circle cx="0" cy="0" r="7" fill="#141414" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="a6-dock">
+          <div id="a6-meter-rail"><div id="a6-meter-fill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script type="module">
+      const DUR = 10.95;
+      const root = document.querySelector('[data-composition-id="scene-06"]');
+      const curtain = root.querySelector("#a6-curtain");
+      const rig = root.querySelector("#a6-rig");
+      const colsG = root.querySelector("#a6-cols");
+      const selector = root.querySelector("#a6-selector");
+      const meterFill = root.querySelector("#a6-meter-fill");
+
+      const colXs = [130, 218, 306, 394, 482, 570];
+      const baseHeights = [108, 178, 92, 216, 250, 124];
+      const cols = colXs.map((cx, i) => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", "-26"); rect.setAttribute("y", String(-baseHeights[i]));
+        rect.setAttribute("width", "52"); rect.setAttribute("height", String(baseHeights[i])); rect.setAttribute("rx", "12");
+        rect.setAttribute("fill", (i === 1 || i === 3 || i === 4) ? "#141414" : "#D0D0D0");
+        g.appendChild(rect); colsG.appendChild(g);
+        return { g, rect, cx, h: baseHeights[i] };
+      });
+
+      function updateFocusSweep(tRaw) {
+        const t = Math.max(0, Math.min(DUR, tRaw));
+        // Scanner viaja progressivamente pelos nós até travar em retorno real (col 4 = index 4 aos 8.2s / 59.7s global)
+        const u = Math.min(1, t / 9.2);
+        const sx = 130 + 352 * (1 - Math.pow(1 - u, 2.1));
+        selector.setAttribute("transform", `translate(${sx.toFixed(1)} 108)`);
+
+        cols.forEach((c, i) => {
+          const dist = Math.abs(sx - c.cx);
+          const focus = Math.max(0, 1 - dist / 145);
+          const sc = 0.84 + 0.24 * focus;
+          const op = 0.34 + 0.66 * focus;
+          c.g.setAttribute("transform", `translate(${c.cx} 380) scale(${sc.toFixed(3)})`);
+          c.g.setAttribute("opacity", op.toFixed(3));
+          c.rect.setAttribute("fill", focus > 0.65 ? "#AC9472" : ((i === 1 || i === 3 || i === 4) ? "#141414" : "#C8C8C4"));
+        });
+      }
+
+      updateFocusSweep(0);
+
+      const tl = gsap.timeline({ paused: true });
+      const swProxy = { t: 0 };
+      tl.fromTo(swProxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateFocusSweep(swProxy.t) }, 0);
+      tl.fromTo(curtain, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.26, ease: "power3.out" }, 0);
+      tl.fromTo(rig, { rotateY: -7, scale: 0.94 }, { rotateY: 5, scale: 1.03, duration: 10.4, ease: "sine.inOut" }, 0);
+      tl.fromTo(meterFill, { scaleX: 0.12 }, { scaleX: 1, duration: 9.2, ease: "power2.inOut" }, 0.8);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-06"] = tl;
+    </script>
+  </div>
+</template>

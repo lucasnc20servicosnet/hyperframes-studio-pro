@@ -1,0 +1,128 @@
+<template id="scene-05-template">
+  <div id="root" data-composition-id="scene-05" data-width="1080" data-height="1920" data-duration="13.55">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #a5-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #28221A 0%, #141414 78%);
+      }
+      #a5-bg { position: absolute; inset: -100px; width: 1280px; height: 2120px; pointer-events: none; }
+      #a5-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 620px; }
+      #a5-card {
+        position: absolute; left: 190px; top: 318px; width: 700px; height: 500px; border-radius: 34px;
+        background: linear-gradient(155deg, #252420 0%, #141414 100%);
+        border: 1.5px solid rgba(208,208,208,0.26);
+        box-shadow: 0 38px 72px -16px rgba(0,0,0,0.85);
+        overflow: hidden;
+      }
+      #a5-dock {
+        position: absolute; left: 320px; top: 868px; width: 440px; height: 144px; border-radius: 26px;
+        background: rgba(20, 20, 20, 0.90); border: 1.5px solid rgba(172,148,114,0.48);
+        display: flex; align-items: center; justify-content: center; gap: 20px;
+      }
+      .a5-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #AC9472; background: #262626; }
+      .a5-dot.on { background: #AC9472; }
+    </style>
+
+    <div id="a5-curtain">
+      <svg id="a5-bg" viewBox="0 0 1280 2120" data-layout-ignore="true">
+        <circle cx="640" cy="640" r="460" fill="none" stroke="rgba(172,148,114,0.14)" stroke-width="2" stroke-dasharray="10 10" />
+        <circle cx="640" cy="640" r="340" fill="none" stroke="rgba(241,241,239,0.08)" stroke-width="1.5" />
+      </svg>
+
+      <div id="a5-rig" data-layout-allow-overflow>
+        <div id="a5-card">
+          <svg id="a5-svg" viewBox="0 0 700 500" width="700" height="500" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="350" cy="250" r="168" fill="none" stroke="rgba(241,241,239,0.18)" stroke-width="2" stroke-dasharray="8 8" />
+            <!-- Ponte de vedação do vazamento tributário (sela aos ~4.6s local / 42.8s global) -->
+            <path id="a5-leak-seal" d="M 270 400 L 430 400" fill="none" stroke="#AC9472" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Conexões rastreadas em perspectiva entre os 4 nós orbitais -->
+            <g id="a5-links"></g>
+            <g id="a5-nodes"></g>
+            <!-- Pulso de anúncios pagos convergindo em funil (50.92s global = 12.72s local) -->
+            <circle id="a5-ad-wave" cx="350" cy="250" r="32" fill="none" stroke="#F1F1EF" stroke-width="3" opacity="0" />
+          </svg>
+        </div>
+
+        <div id="a5-dock">
+          <div class="a5-dot on"></div><div class="a5-dot"></div><div class="a5-dot"></div><div class="a5-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script type="module">
+      const DUR = 13.55;
+      const root = document.querySelector('[data-composition-id="scene-05"]');
+      const curtain = root.querySelector("#a5-curtain");
+      const rig = root.querySelector("#a5-rig");
+      const linksG = root.querySelector("#a5-links");
+      const nodesG = root.querySelector("#a5-nodes");
+      const seal = root.querySelector("#a5-leak-seal");
+      const adWave = root.querySelector("#a5-ad-wave");
+      const dots = Array.from(root.querySelectorAll(".a5-dot"));
+
+      const linkEls = [];
+      for (let i = 0; i < 4; i++) {
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("fill", "none"); p.setAttribute("stroke", i === 0 ? "#AC9472" : "rgba(241,241,239,0.52)");
+        p.setAttribute("stroke-width", "3");
+        linksG.appendChild(p); linkEls.push(p);
+      }
+
+      const nodeEls = [];
+      for (let i = 0; i < 4; i++) {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        r.setAttribute("x", "-32"); r.setAttribute("y", "-32"); r.setAttribute("width", "64"); r.setAttribute("height", "64"); r.setAttribute("rx", "18");
+        r.setAttribute("fill", i === 2 ? "#AC9472" : "#262626");
+        r.setAttribute("stroke", "#F1F1EF"); r.setAttribute("stroke-width", "2.6");
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("r", "8"); c.setAttribute("fill", i === 2 ? "#141414" : "#AC9472");
+        g.appendChild(r); g.appendChild(c);
+        nodesG.appendChild(g); nodeEls.push(g);
+      }
+
+      function updateSystem(tRaw) {
+        const t = Math.max(0, Math.min(DUR, tRaw));
+        const sealU = Math.max(0, Math.min(1, (t - 4.4) / 1.2));
+        seal.setAttribute("opacity", (0.2 + 0.8 * sealU).toFixed(2));
+        seal.setAttribute("transform", `scale(${(0.35 + 0.65 * sealU).toFixed(3)} 1)`);
+
+        const pts = [];
+        const baseRot = t * 0.48;
+        for (let i = 0; i < 4; i++) {
+          const ang = -Math.PI / 2 + baseRot + (i * Math.PI * 2) / 4;
+          const rx = 166;
+          const ry = 122 + 24 * Math.sin(t * 0.6); // Simula perspectiva orbital 2.5D
+          const x = 350 + Math.cos(ang) * rx;
+          const y = 240 + Math.sin(ang) * ry;
+          const depthScale = 0.82 + 0.24 * (Math.sin(ang) * 0.5 + 0.5);
+          nodeEls[i].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${depthScale.toFixed(3)})`);
+          pts.push([x, y]);
+        }
+
+        for (let i = 0; i < 4; i++) {
+          const a = pts[i], b = pts[(i + 1) % 4];
+          const cx = (a[0] + b[0]) / 2 + (350 - (a[0] + b[0]) / 2) * 0.25;
+          const cy = (a[1] + b[1]) / 2 + (240 - (a[1] + b[1]) / 2) * 0.25;
+          linkEls[i].setAttribute("d", `M ${a[0].toFixed(1)} ${a[1].toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`);
+        }
+      }
+
+      updateSystem(0);
+
+      const tl = gsap.timeline({ paused: true });
+      const sysProxy = { t: 0 };
+      tl.fromTo(sysProxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateSystem(sysProxy.t) }, 0);
+      tl.fromTo(curtain, { clipPath: "circle(0% at 50% 42%)" }, { clipPath: "circle(158% at 50% 42%)", duration: 0.26, ease: "power3.out" }, 0);
+      tl.fromTo(rig, { rotateY: 6, scale: 0.94 }, { rotateY: -6, scale: 1.03, duration: 12.8, ease: "sine.inOut" }, 0);
+      tl.fromTo(dots, { scale: 0.65, opacity: 0.35 }, { scale: 1, opacity: 1, backgroundColor: "#AC9472", stagger: 2.2, duration: 0.55, ease: "back.out(1.4)" }, 4.5);
+      tl.fromTo(adWave, { attr: { r: 28 }, opacity: 0.9 }, { attr: { r: 230 }, opacity: 0, duration: 1.15, ease: "power2.out" }, 11.8);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-05"] = tl;
+    </script>
+  </div>
+</template>

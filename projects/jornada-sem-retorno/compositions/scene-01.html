@@ -1,0 +1,213 @@
+<template id="scene-01-template">
+  <div id="root" data-composition-id="scene-01" data-width="1080" data-height="1920" data-duration="3.80">
+    <style>
+      * { box-sizing: border-box; }
+      #root {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 44%, #F7F7F5 0%, #F1F1EF 56%, #E2E1DC 100%);
+        perspective: 1400px;
+      }
+      /* Background 0.4x parallax: SE7EN paper grid com cruzes de registro (+) */
+      #s01-bg-grid {
+        position: absolute; left: -160px; top: -160px; width: 1400px; height: 2240px;
+        pointer-events: none; transform-style: preserve-3d;
+      }
+      /* Midground 1.0x: Portal arquitetônico + silhueta 3D + retícula de tracking procedural */
+      #s01-rig {
+        position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 660px;
+      }
+      #s01-portal-stage {
+        position: absolute; left: 210px; top: 320px; width: 660px; height: 500px;
+        border-radius: 34px; border: 1.5px solid #D0D0D0;
+        background: linear-gradient(155deg, rgba(255,255,255,0.92) 0%, rgba(235,234,228,0.88) 100%);
+        box-shadow: 0 38px 72px -18px rgba(20,20,20,0.18), inset 0 2px 3px #FFFFFF;
+        overflow: hidden;
+      }
+      #s01-scene-svg { width: 100%; height: 100%; overflow: visible; }
+      /* Barra inferior abaixo de y=840 (440px <= 480px TikTok safe width): selo de satisfação */
+      #s01-crest-dock {
+        position: absolute; left: 320px; top: 866px; width: 440px; height: 204px;
+        border-radius: 28px; border: 1.5px solid #D0D0D0;
+        background: linear-gradient(155deg, #FFFFFF 0%, #ECEBE6 100%);
+        box-shadow: 0 28px 56px -14px rgba(20,20,20,0.16), inset 0 2px 2px #FFFFFF;
+        display: flex; align-items: center; justify-content: center;
+      }
+      /* Foreground 1.4x: molduras angulares óticas próximas à lente */
+      #s01-fg-frame { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+
+    <svg id="s01-bg-grid" viewBox="0 0 1400 2240" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+      <g id="s01-crosshair-layer" stroke="rgba(20,20,20,0.09)" stroke-width="1.2" fill="none"></g>
+    </svg>
+
+    <div id="s01-rig" data-layout-allow-overflow>
+      <div id="s01-portal-stage">
+        <svg id="s01-scene-svg" viewBox="0 0 660 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="s01-arch-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#262626" />
+              <stop offset="100%" stop-color="#141414" />
+            </linearGradient>
+            <linearGradient id="s01-gold-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D6C2A3" />
+              <stop offset="100%" stop-color="#AC9472" />
+            </linearGradient>
+          </defs>
+          <!-- Piso em perspectiva sob o portal -->
+          <ellipse id="s01-portal-shadow" cx="330" cy="402" rx="180" ry="22" fill="rgba(20,20,20,0.12)" />
+          <!-- Arco arquitetônico chanfrado 2.5D -->
+          <g id="s01-portal-arch">
+            <rect x="206" y="76" width="248" height="320" rx="124" fill="none" stroke="url(#s01-arch-grad)" stroke-width="16" />
+            <rect x="224" y="94" width="212" height="284" rx="106" fill="rgba(172,148,114,0.07)" stroke="#AC9472" stroke-width="2" />
+          </g>
+          <!-- Sombra dinâmica vinculada por tracking ao paciente -->
+          <ellipse id="s01-fig-shadow" cx="330" cy="396" rx="44" ry="9" fill="rgba(20,20,20,0.22)" />
+          <!-- Silhueta 3D geométrica do paciente atravessando o portal -->
+          <g id="s01-figure">
+            <circle cx="0" cy="-42" r="24" fill="url(#s01-arch-grad)" stroke="#AC9472" stroke-width="2.5" />
+            <path d="M -38 26 C -38 -12, 38 -12, 38 26 L 30 72 L -30 72 Z" fill="url(#s01-arch-grad)" />
+            <circle cx="0" cy="-42" r="8" fill="#AC9472" />
+          </g>
+          <!-- Anel de tracking + cabo de amarração procedural presos ao centro da silhueta -->
+          <line id="s01-tether" x1="330" y1="396" x2="330" y2="250" stroke="rgba(172,148,114,0.55)" stroke-width="1.8" stroke-dasharray="5 4" />
+          <g id="s01-reticle">
+            <circle cx="0" cy="0" r="76" fill="none" stroke="#AC9472" stroke-width="2.4" stroke-dasharray="14 8" />
+            <circle cx="0" cy="0" r="92" fill="none" stroke="rgba(20,20,20,0.25)" stroke-width="1.4" />
+            <line x1="-102" y1="0" x2="-82" y2="0" stroke="#AC9472" stroke-width="2.8" />
+            <line x1="82" y1="0" x2="102" y2="0" stroke="#AC9472" stroke-width="2.8" />
+          </g>
+          <!-- Emblema prisma dourado de satisfação ("satisfeitos" 2.88s) -->
+          <g id="s01-sat-badge">
+            <polygon points="0,-46 38,0 0,46 -38,0" fill="url(#s01-gold-grad)" stroke="#FFFFFF" stroke-width="2.5" />
+            <polyline id="s01-sat-chk" points="-14,1 -3,12 16,-9" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+
+      <div id="s01-crest-dock">
+        <svg width="340" height="140" viewBox="0 0 340 140" xmlns="http://www.w3.org/2000/svg">
+          <circle id="s01-d-l" cx="76" cy="70" r="24" fill="#F1F1EF" stroke="#141414" stroke-width="2.5" />
+          <circle id="s01-d-c" cx="170" cy="70" r="34" fill="#141414" stroke="#AC9472" stroke-width="3" />
+          <polyline points="156,70 166,80 185,59" fill="none" stroke="#AC9472" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+          <line id="s01-d-line1" x1="100" y1="70" x2="136" y2="70" stroke="#AC9472" stroke-width="3" />
+          <circle id="s01-d-r" cx="264" cy="70" r="24" fill="none" stroke="#BEBDB7" stroke-width="2.5" stroke-dasharray="6 5" />
+          <line id="s01-d-line2" x1="204" y1="70" x2="240" y2="70" stroke="#D0D0D0" stroke-width="2.5" stroke-dasharray="6 5" />
+        </svg>
+      </div>
+    </div>
+
+    <svg id="s01-fg-frame" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+      <circle id="s01-fg-arc" cx="540" cy="640" r="465" fill="none" stroke="rgba(172,148,114,0.16)" stroke-width="3" stroke-dasharray="420 1200" />
+    </svg>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) {
+          gsap.registerPlugin(CustomEase);
+          CustomEase.create("studioCin", "M0,0 C0.22,0 0.14,1 1,1");
+          CustomEase.create("studioEnter", "M0,0 C0.12,0.88 0.22,1.03 1,1");
+        }
+        const root = document.querySelector('[data-composition-id="scene-01"]');
+        const chLayer = root.querySelector("#s01-crosshair-layer");
+        for (let x = 0; x <= 1400; x += 140) {
+          const v = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          v.setAttribute("x1", x); v.setAttribute("y1", 0); v.setAttribute("x2", x); v.setAttribute("y2", 2240);
+          chLayer.appendChild(v);
+        }
+        for (let y = 0; y <= 2240; y += 140) {
+          const h = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          h.setAttribute("x1", 0); h.setAttribute("y1", y); h.setAttribute("x2", 1400); h.setAttribute("y2", y);
+          chLayer.appendChild(h);
+        }
+        for (let x = 140; x <= 1260; x += 280) {
+          for (let y = 140; y <= 2100; y += 280) {
+            const p1 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            p1.setAttribute("x1", x - 9); p1.setAttribute("y1", y); p1.setAttribute("x2", x + 9); p1.setAttribute("y2", y);
+            p1.setAttribute("stroke", "rgba(20,20,20,0.28)"); p1.setAttribute("stroke-width", "1.6");
+            const p2 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            p2.setAttribute("x1", x); p2.setAttribute("y1", y - 9); p2.setAttribute("x2", x); p2.setAttribute("y2", y + 9);
+            p2.setAttribute("stroke", "rgba(20,20,20,0.28)"); p2.setAttribute("stroke-width", "1.6");
+            chLayer.appendChild(p1); chLayer.appendChild(p2);
+          }
+        }
+
+        const bgGrid = root.querySelector("#s01-bg-grid");
+        const rig = root.querySelector("#s01-rig");
+        const fgFrame = root.querySelector("#s01-fg-frame");
+        const fgArc = root.querySelector("#s01-fg-arc");
+        const fig = root.querySelector("#s01-figure");
+        const figShadow = root.querySelector("#s01-fig-shadow");
+        const reticle = root.querySelector("#s01-reticle");
+        const tether = root.querySelector("#s01-tether");
+        const satBadge = root.querySelector("#s01-sat-badge");
+        const satChk = root.querySelector("#s01-sat-chk");
+        const dockCenter = root.querySelector("#s01-d-c");
+
+        const chkLen = satChk.getTotalLength();
+        satChk.style.strokeDasharray = String(chkLen);
+
+        // Tracking procedural determinístico vinculando silhueta + retícula + selo em hf-seek
+        function smooth5(u) {
+          const t = Math.max(0, Math.min(1, u));
+          if (t < 0.14) { const k = t / 0.14; return -0.05 * Math.sin(k * Math.PI); }
+          const k = (t - 0.14) / 0.86;
+          return 1 - Math.pow(1 - k, 3) * (1 + Math.sin(k * Math.PI) * 0.18);
+        }
+
+        function updateTracking(tRaw) {
+          const t = Math.max(0, Math.min(3.80, tRaw));
+          // Silhueta entra pela profundidade central do portal (0s -> 2.15s) e desloca para foco central
+          const uMove = smooth5(t / 2.20);
+          const fx = 230 + 100 * uMove;
+          const fy = 264 - 16 * Math.sin(Math.min(1, t / 2.20) * Math.PI) + (t > 2.2 ? Math.sin((t - 2.2) * 2.2) * 3 : 0);
+          const fScale = 0.72 + 0.34 * Math.min(1, uMove) + (t > 2.88 ? 0.04 * Math.sin(Math.min(1, (t - 2.88) / 0.45) * Math.PI) : 0);
+
+          fig.setAttribute("transform", `translate(${fx.toFixed(2)} ${fy.toFixed(2)}) scale(${fScale.toFixed(3)})`);
+          figShadow.setAttribute("cx", fx.toFixed(2));
+          figShadow.setAttribute("rx", (38 * fScale).toFixed(2));
+
+          // Retícula travada no centro exato da silhueta com giro suave
+          const rRot = t * 34;
+          const rScale = t < 0.25 ? 1.35 - 0.35 * (t / 0.25) : 1;
+          reticle.setAttribute("transform", `translate(${fx.toFixed(2)} ${(fy - 10).toFixed(2)}) rotate(${rRot.toFixed(2)}) scale(${rScale.toFixed(3)})`);
+          tether.setAttribute("x1", fx.toFixed(2));
+          tether.setAttribute("y1", (fy + 82).toFixed(2));
+          tether.setAttribute("x2", fx.toFixed(2));
+          tether.setAttribute("y2", "396");
+
+          // Badge de satisfação ("satisfeitos" 2.88s) acompanha ponto superior da figura com overshoot de 5 estágios
+          const sWin = Math.max(0, Math.min(1, (t - 2.55) / 0.65));
+          const bScale = sWin === 0 ? 0.01 : (sWin < 0.65 ? (sWin / 0.65) * 1.12 : 1.12 - 0.12 * ((sWin - 0.65) / 0.35));
+          const bx = fx + 88;
+          const by = fy - 62;
+          satBadge.setAttribute("transform", `translate(${bx.toFixed(2)} ${by.toFixed(2)}) scale(${bScale.toFixed(3)})`);
+          satBadge.setAttribute("opacity", sWin > 0.02 ? "1" : "0");
+        }
+
+        updateTracking(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const trackState = { t: 0 };
+        tl.fromTo(trackState, { t: 0 }, { t: 3.80, duration: 3.80, ease: "none", onUpdate: () => updateTracking(trackState.t) }, 0);
+        // Parallax em 3 camadas: BG 0.4x, MG 1.0x, FG 1.4x
+        tl.fromTo(bgGrid, { rotateX: 26, rotateZ: -12, y: 20 }, { rotateX: 16, rotateZ: -6, y: -48, duration: 3.80, ease: window.CustomEase ? "studioCin" : "power2.inOut" }, 0);
+        tl.fromTo(rig, { rotateX: 18, rotateY: -8, scale: 0.88 }, { rotateX: 3, rotateY: 2, scale: 1.02, duration: 3.25, ease: window.CustomEase ? "studioCin" : "power3.out" }, 0);
+        tl.fromTo(fgFrame, { scale: 0.92 }, { scale: 1.14, duration: 3.80, ease: "power2.inOut" }, 0);
+        tl.fromTo(fgArc, { rotation: -22, svgOrigin: "540 640" }, { rotation: 28, duration: 3.80, ease: "none" }, 0);
+
+        // Antecipação e entrada do check na satisfação (~2.68s) + pulso no dock inferior
+        tl.fromTo(satChk, { strokeDashoffset: chkLen, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 0.42, ease: "power3.out" }, 2.68);
+        tl.fromTo(dockCenter, { scale: 0.78, svgOrigin: "170 70" }, { scale: 1.06, duration: 0.45, ease: window.CustomEase ? "studioEnter" : "back.out(1.4)" }, 2.72);
+        tl.to(dockCenter, { scale: 1, duration: 0.35, ease: "power2.out" }, 3.17);
+
+        // Antecipação final de saída: câmera mergulha para match cut em 3.55s-3.80s
+        tl.to(rig, { scale: 1.10, y: -18, duration: 0.50, ease: "power3.in" }, 3.28);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-01"] = tl;
+      })();
+    </script>
+  </div>
+</template>

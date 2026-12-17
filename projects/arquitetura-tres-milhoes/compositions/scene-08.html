@@ -1,0 +1,102 @@
+<template id="scene-08-template">
+  <div id="root" data-composition-id="scene-08" data-width="1080" data-height="1920" data-duration="13.85">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #a8-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #F6F6F3 0%, #EAEAE5 78%);
+      }
+      #a8-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 600px; }
+      #a8-card {
+        position: absolute; left: 190px; top: 318px; width: 700px; height: 500px; border-radius: 34px;
+        background: linear-gradient(155deg, #FFFFFF 0%, #EFEFEA 100%);
+        border: 1.5px solid #D0D0D0;
+        box-shadow: 0 38px 72px -18px rgba(20,20,20,0.22);
+        overflow: hidden;
+      }
+      #a8-dock {
+        position: absolute; left: 320px; top: 868px; width: 440px; height: 144px; border-radius: 26px;
+        background: #141414; border: 1.5px solid rgba(172,148,114,0.52);
+        display: flex; align-items: center; justify-content: center;
+      }
+    </style>
+
+    <div id="a8-curtain">
+      <div id="a8-rig" data-layout-allow-overflow>
+        <div id="a8-card">
+          <svg id="a8-svg" viewBox="0 0 700 500" width="700" height="500" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="350" cy="250" r="186" fill="none" stroke="rgba(20,20,20,0.12)" stroke-width="2" stroke-dasharray="7 7" />
+            <!-- Vetores entrantes comprimindo o nó central único (#1 "centralizar tudo em você" em 88.22s = 12.52s local) -->
+            <g id="a8-vectors"></g>
+            <g id="a8-center-hub">
+              <circle cx="0" cy="0" r="56" fill="#141414" stroke="#AC9472" stroke-width="4" />
+              <circle cx="0" cy="0" r="16" fill="#AC9472" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="a8-dock">
+          <svg width="260" height="80" viewBox="0 0 260 80">
+            <line x1="20" y1="40" x2="108" y2="40" stroke="#AC9472" stroke-width="3" />
+            <circle id="a8-load-ring" cx="130" cy="40" r="22" fill="none" stroke="#F1F1EF" stroke-width="3.5" />
+            <line x1="152" y1="40" x2="240" y2="40" stroke="#AC9472" stroke-width="3" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script type="module">
+      const DUR = 13.85;
+      const root = document.querySelector('[data-composition-id="scene-08"]');
+      const curtain = root.querySelector("#a8-curtain");
+      const rig = root.querySelector("#a8-rig");
+      const vectorsG = root.querySelector("#a8-vectors");
+      const hub = root.querySelector("#a8-center-hub");
+      const loadRing = root.querySelector("#a8-load-ring");
+
+      const arrows = [];
+      for (let i = 0; i < 8; i++) {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        l.setAttribute("x1", "110"); l.setAttribute("y1", "0"); l.setAttribute("x2", "205"); l.setAttribute("y2", "0");
+        l.setAttribute("stroke", i % 2 === 0 ? "#AC9472" : "#262626");
+        l.setAttribute("stroke-width", "3.4"); l.setAttribute("stroke-linecap", "round");
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", "110"); c.setAttribute("cy", "0"); c.setAttribute("r", "9"); c.setAttribute("fill", "#141414");
+        g.appendChild(l); g.appendChild(c);
+        vectorsG.appendChild(g); arrows.push({ g, l, c });
+      }
+
+      function updateBottleneck(tRaw) {
+        const t = Math.max(0, Math.min(DUR, tRaw));
+        // 0..8.6s ("perder oportunidade por falta de atendimento"): setas escapam; 9.5s ("1º lugar"): comprimem tudo no centro ("centralizar" 12.5s = 88.22s)
+        const clampU = Math.max(0, Math.min(1, (t - 9.2) / 3.4));
+        const eClamp = 1 - Math.pow(1 - clampU, 3);
+        arrows.forEach(({ g, c }, i) => {
+          const baseAng = (i * 45) + t * (i % 2 === 0 ? 12 : -8);
+          const radOffset = t < 9.2 ? Math.sin(t * 1.4 + i) * 18 : -44 * eClamp;
+          g.setAttribute("transform", `translate(350 250) rotate(${baseAng.toFixed(1)}) translate(${radOffset.toFixed(1)} 0)`);
+          c.setAttribute("fill", clampU > 0.6 ? "#AC9472" : "#141414");
+        });
+
+        const stressVib = clampU > 0.7 ? Math.sin(t * 28) * 3 : 0;
+        const hScale = 0.85 + 0.30 * eClamp;
+        hub.setAttribute("transform", `translate(${(350 + stressVib).toFixed(1)} 250) scale(${hScale.toFixed(3)})`);
+        loadRing.setAttribute("r", (22 - 8 * eClamp).toFixed(1));
+      }
+
+      updateBottleneck(0);
+
+      const tl = gsap.timeline({ paused: true });
+      const bProxy = { t: 0 };
+      tl.fromTo(bProxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateBottleneck(bProxy.t) }, 0);
+      tl.fromTo(curtain, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.28, ease: "power3.out" }, 0);
+      tl.fromTo(rig, { scale: 0.94, rotateY: -6 }, { scale: 1.05, rotateY: 5, duration: 13.0, ease: "sine.inOut" }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-08"] = tl;
+    </script>
+  </div>
+</template>

@@ -1,0 +1,127 @@
+<template id="scene-07-template">
+  <div id="root" data-composition-id="scene-07" data-width="1080" data-height="1920" data-duration="13.75">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #a7-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #28221A 0%, #141414 78%);
+      }
+      #a7-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 600px; }
+      #a7-card {
+        position: absolute; left: 190px; top: 318px; width: 700px; height: 500px; border-radius: 34px;
+        background: linear-gradient(155deg, #252420 0%, #141414 100%);
+        border: 1.5px solid rgba(208,208,208,0.26);
+        box-shadow: 0 38px 72px -16px rgba(0,0,0,0.85);
+        overflow: hidden;
+      }
+      #a7-dock {
+        position: absolute; left: 320px; top: 868px; width: 440px; height: 144px; border-radius: 26px;
+        background: rgba(20, 20, 20, 0.90); border: 1.5px solid rgba(172,148,114,0.48);
+        display: flex; align-items: center; justify-content: center; gap: 22px;
+      }
+      .a7-pill { width: 62px; height: 16px; border-radius: 8px; background: rgba(208,208,208,0.28); }
+    </style>
+
+    <div id="a7-curtain">
+      <div id="a7-rig" data-layout-allow-overflow>
+        <div id="a7-card">
+          <svg id="a7-svg" viewBox="0 0 700 500" width="700" height="500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Conduíte curvo da esteira comercial (#2) -->
+            <path id="a7-arc" d="M 118 250 C 230 130, 470 370, 582 250" fill="none" stroke="rgba(172,148,114,0.42)" stroke-width="3.2" stroke-dasharray="8 8" />
+            <circle id="a7-solo-wave" cx="350" cy="250" r="64" fill="none" stroke="#AC9472" stroke-width="2.4" stroke-dasharray="10 6" />
+            <g id="a7-pipes" stroke="#AC9472" stroke-width="3" fill="none"></g>
+            <!-- 4 estágios comerciais (processos, treinamento, conversão, acompanhamento) -->
+            <g id="a7-stages"></g>
+            <!-- Bolha solitária de chat inicial ("apenas responde o WhatsApp" ~69s = 6.8s) -->
+            <g id="a7-solo-ping">
+              <rect x="-44" y="-44" width="88" height="88" rx="26" fill="#F1F1EF" stroke="#AC9472" stroke-width="3.5" />
+              <circle cx="-14" cy="0" r="6" fill="#141414" /><circle cx="0" cy="0" r="6" fill="#141414" /><circle cx="14" cy="0" r="6" fill="#141414" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="a7-dock">
+          <div class="a7-pill"></div><div class="a7-pill"></div><div class="a7-pill"></div><div class="a7-pill"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script type="module">
+      const DUR = 13.75;
+      const root = document.querySelector('[data-composition-id="scene-07"]');
+      const curtain = root.querySelector("#a7-curtain");
+      const rig = root.querySelector("#a7-rig");
+      const solo = root.querySelector("#a7-solo-ping");
+      const soloWave = root.querySelector("#a7-solo-wave");
+      const stagesG = root.querySelector("#a7-stages");
+      const pipesG = root.querySelector("#a7-pipes");
+      const pills = Array.from(root.querySelectorAll(".a7-pill"));
+
+      const destPts = [[130, 250], [276, 178], [424, 322], [570, 250]];
+      const nodes = destPts.map((_, i) => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        r.setAttribute("x", "-32"); r.setAttribute("y", "-32"); r.setAttribute("width", "64"); r.setAttribute("height", "64"); r.setAttribute("rx", "18");
+        r.setAttribute("fill", i === 3 ? "#AC9472" : "#262626");
+        r.setAttribute("stroke", "#F1F1EF"); r.setAttribute("stroke-width", "2.6");
+        const d = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        d.setAttribute("r", "7"); d.setAttribute("fill", i === 3 ? "#141414" : "#AC9472");
+        g.appendChild(r); g.appendChild(d);
+        stagesG.appendChild(g);
+        return g;
+      });
+
+      const pipes = [];
+      for (let i = 0; i < 3; i++) {
+        const l = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        pipesG.appendChild(l); pipes.push(l);
+      }
+
+      function easeOver(u) {
+        const t = Math.max(0, Math.min(1, u));
+        return t < 0.72 ? (t / 0.72) * 1.07 : 1.07 - 0.07 * ((t - 0.72) / 0.28);
+      }
+
+      function updatePipeline(tRaw) {
+        const t = Math.max(0, Math.min(DUR, tRaw));
+        const splitU = Math.max(0, Math.min(1, (t - 7.5) / 1.4));
+        const soloSc = 1 - 0.55 * splitU + 0.06 * Math.sin(t * 2.5);
+        solo.setAttribute("transform", `translate(350 250) scale(${soloSc.toFixed(3)})`);
+        solo.setAttribute("opacity", (1 - splitU).toFixed(3));
+        const wCycle = (t * 0.75) % 1;
+        soloWave.setAttribute("r", (62 + wCycle * 96).toFixed(1));
+        soloWave.setAttribute("opacity", ((1 - wCycle) * (1 - splitU) * 0.75).toFixed(3));
+
+        const pts = destPts.map((dp, i) => {
+          const delay = 7.6 + i * 1.15;
+          const u = easeOver((t - delay) / 1.25);
+          const x = 350 + (dp[0] - 350) * u;
+          const y = 250 + (dp[1] - 250) * u;
+          nodes[i].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(0.35 + 0.65 * Math.min(1, u)).toFixed(3)})`);
+          nodes[i].setAttribute("opacity", (t > delay - 0.1 ? 1 : 0).toFixed(2));
+          return [x, y];
+        });
+
+        for (let i = 0; i < 3; i++) {
+          const a = pts[i], b = pts[i + 1], mx = (a[0] + b[0]) / 2;
+          pipes[i].setAttribute("d", `M ${a[0].toFixed(1)} ${a[1].toFixed(1)} C ${mx.toFixed(1)} ${a[1].toFixed(1)}, ${mx.toFixed(1)} ${b[1].toFixed(1)}, ${b[0].toFixed(1)} ${b[1].toFixed(1)}`);
+          pipes[i].setAttribute("opacity", (t > 8.2 + i * 1.15 ? 0.85 : 0.15).toFixed(2));
+        }
+      }
+
+      updatePipeline(0);
+
+      const tl = gsap.timeline({ paused: true });
+      const pipeProxy = { t: 0 };
+      tl.fromTo(pipeProxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updatePipeline(pipeProxy.t) }, 0);
+      tl.fromTo(curtain, { clipPath: "circle(0% at 50% 42%)" }, { clipPath: "circle(158% at 50% 42%)", duration: 0.26, ease: "power3.out" }, 0);
+      tl.fromTo(rig, { rotateY: 7, scale: 0.94 }, { rotateY: -5, scale: 1.03, duration: 13.0, ease: "sine.inOut" }, 0);
+      tl.fromTo(pills, { scaleX: 0.35, opacity: 0.35 }, { scaleX: 1, opacity: 1, backgroundColor: "#AC9472", stagger: 1.15, duration: 0.55, ease: "back.out(1.4)" }, 8.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-07"] = tl;
+    </script>
+  </div>
+</template>

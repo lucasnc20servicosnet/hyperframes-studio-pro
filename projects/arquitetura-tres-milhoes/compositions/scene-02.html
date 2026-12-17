@@ -1,0 +1,139 @@
+<template id="scene-02-template">
+  <div id="root" data-composition-id="scene-02" data-width="1080" data-height="1920" data-duration="9.75">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #a2-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #F8F8F6 0%, #EFEFEC 78%);
+      }
+      #a2-bg-grid { position: absolute; inset: -120px; width: 1320px; height: 2160px; pointer-events: none; }
+      #a2-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 640px; }
+      #a2-card {
+        position: absolute; left: 190px; top: 318px; width: 700px; height: 500px; border-radius: 34px;
+        background: linear-gradient(155deg, #FFFFFF 0%, #ECECE8 100%);
+        border: 1.5px solid #D0D0D0;
+        box-shadow: 0 38px 72px -18px rgba(20,20,20,0.22), inset 0 2px 3px rgba(255,255,255,0.9);
+        overflow: hidden;
+      }
+      #a2-svg { width: 100%; height: 100%; overflow: visible; }
+      #a2-dock {
+        position: absolute; left: 320px; top: 868px; width: 440px; height: 148px; border-radius: 26px;
+        background: #141414; border: 1.5px solid rgba(172,148,114,0.48);
+        box-shadow: 0 26px 50px -14px rgba(20,20,20,0.34);
+        display: flex; align-items: center; justify-content: center; gap: 22px; padding: 0 32px;
+      }
+      .a2-cell { width: 64px; height: 48px; border-radius: 12px; border: 2px solid rgba(208,208,208,0.35); background: #262626; }
+      .a2-cell.gold { border-color: #AC9472; background: #AC9472; }
+      #a2-fg-ring { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+
+    <div id="a2-curtain">
+      <!-- BG 0.4x -->
+      <svg id="a2-bg-grid" viewBox="0 0 1320 2160" data-layout-ignore="true">
+        <g stroke="#D0D0D0" stroke-opacity="0.45" stroke-width="1.2" fill="none">
+          <line x1="0" y1="420" x2="1320" y2="420" /><line x1="0" y1="740" x2="1320" y2="740" />
+          <line x1="0" y1="1060" x2="1320" y2="1060" /><line x1="340" y1="0" x2="340" y2="2160" />
+          <line x1="660" y1="0" x2="660" y2="2160" /><line x1="980" y1="0" x2="980" y2="2160" />
+        </g>
+      </svg>
+
+      <!-- MG 1.0x -->
+      <div id="a2-rig" data-layout-allow-overflow>
+        <div id="a2-card">
+          <svg id="a2-svg" viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="350" cy="250" r="176" fill="none" stroke="rgba(20,20,20,0.08)" stroke-width="1.5" stroke-dasharray="6 6" />
+            <g id="a2-wires" stroke="#AC9472" stroke-width="2.4" fill="none"></g>
+            <!-- Núcleo central da meta (convergência aos 4.0-5.4s -> abre camadas de saldo/custos/margem) -->
+            <polygon id="a2-core-diamond" points="350,186 414,250 350,314 286,250" fill="#AC9472" stroke="#141414" stroke-width="3" />
+            <!-- 3 camadas internas ocultas atrás do "saldo bancário" reveladas após 5.2s -->
+            <g id="a2-satellites"></g>
+          </svg>
+        </div>
+
+        <div id="a2-dock">
+          <div class="a2-cell"></div>
+          <div class="a2-cell"></div>
+          <div class="a2-cell"></div>
+          <div class="a2-cell gold"></div>
+        </div>
+      </div>
+
+      <!-- FG 1.4x -->
+      <svg id="a2-fg-ring" viewBox="0 0 1080 1920" data-layout-ignore="true">
+        <circle id="a2-fg-arc" cx="540" cy="568" r="420" fill="none" stroke="rgba(172,148,114,0.22)" stroke-width="2" stroke-dasharray="28 18" />
+      </svg>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script type="module">
+      const DUR = 9.75;
+      const root = document.querySelector('[data-composition-id="scene-02"]');
+      const curtain = root.querySelector("#a2-curtain");
+      const bg = root.querySelector("#a2-bg-grid");
+      const rig = root.querySelector("#a2-rig");
+      const fgArc = root.querySelector("#a2-fg-arc");
+      const wiresG = root.querySelector("#a2-wires");
+      const satsG = root.querySelector("#a2-satellites");
+      const core = root.querySelector("#a2-core-diamond");
+      const cells = Array.from(root.querySelectorAll(".a2-cell"));
+
+      const satTargets = [[-175, -75], [175, -75], [0, 128]];
+      const satNodes = satTargets.map((_, idx) => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", "-36"); rect.setAttribute("y", "-36");
+        rect.setAttribute("width", "72"); rect.setAttribute("height", "72"); rect.setAttribute("rx", "18");
+        rect.setAttribute("fill", idx === 2 ? "#AC9472" : "#141414");
+        rect.setAttribute("stroke", idx === 2 ? "#141414" : "#AC9472");
+        rect.setAttribute("stroke-width", "2.6");
+        const inner = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        inner.setAttribute("r", "9"); inner.setAttribute("fill", "#F1F1EF");
+        g.appendChild(rect); g.appendChild(inner);
+        satsG.appendChild(g);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", "350"); line.setAttribute("y1", "250");
+        wiresG.appendChild(line);
+        return { g, line };
+      });
+
+      function updateOrbit(tRaw) {
+        const t = Math.max(0, Math.min(DUR, tRaw));
+        const convergeU = Math.min(1, t / 0.95);
+        const expandU = Math.max(0, Math.min(1, (t - 2.6) / 3.2));
+        const eExp = 1 - Math.pow(1 - expandU, 3);
+        const orbitAng = t * 0.65;
+
+        satNodes.forEach(({ g, line }, i) => {
+          const baseAng = orbitAng + (i * Math.PI * 2) / 3;
+          const rPre = 165 * (1 - Math.pow(convergeU, 2));
+          const sx = 350 + Math.cos(baseAng) * rPre + satTargets[i][0] * eExp;
+          const sy = 250 + Math.sin(baseAng) * rPre + satTargets[i][1] * eExp;
+          const sc = 0.55 + 0.45 * Math.max(0.4, convergeU) + 0.15 * eExp;
+          g.setAttribute("transform", `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${sc.toFixed(3)})`);
+          line.setAttribute("x2", sx.toFixed(1));
+          line.setAttribute("y2", sy.toFixed(1));
+        });
+
+        const corePulse = 1 + 0.12 * Math.sin(t * 2.2) - 0.18 * eExp;
+        core.setAttribute("transform", `translate(350 250) rotate(${(t * 18).toFixed(1)}) scale(${corePulse.toFixed(3)}) translate(-350 -250)`);
+      }
+
+      updateOrbit(0);
+
+      const tl = gsap.timeline({ paused: true });
+      const orbProxy = { t: 0 };
+      tl.fromTo(orbProxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateOrbit(orbProxy.t) }, 0);
+      tl.fromTo(curtain, { clipPath: "circle(0% at 50% 42%)" }, { clipPath: "circle(158% at 50% 42%)", duration: 0.28, ease: "power3.out" }, 0);
+      tl.fromTo(bg, { y: 0, rotateZ: -3 }, { y: -90, rotateZ: 3, duration: DUR, ease: "none" }, 0);
+      tl.fromTo(rig, { rotateX: 8, rotateY: -6, scale: 0.94 }, { rotateX: -2, rotateY: 5, scale: 1.03, duration: 9.20, ease: "sine.inOut" }, 0);
+      tl.fromTo(fgArc, { rotation: 0, svgOrigin: "540 568" }, { rotation: 110, duration: DUR, ease: "none" }, 0);
+      // Desdobra as células financeiras (custos, margem, equilíbrio, lucro) sincronizado em 6.2s..8.6s
+      tl.fromTo(cells, { y: 20, opacity: 0.25 }, { y: 0, opacity: 1, stagger: 0.35, duration: 0.55, ease: "back.out(1.4)" }, 5.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-02"] = tl;
+    </script>
+  </div>
+</template>

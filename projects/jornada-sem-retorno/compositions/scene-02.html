@@ -1,0 +1,151 @@
+<template id="scene-02-template">
+  <div id="root" data-composition-id="scene-02" data-width="1080" data-height="1920" data-duration="5.60">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #s02-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 44%, #25221D 0%, #141414 74%);
+      }
+      /* BG 0.4x: linhas arquitetônicas horizontais e grade técnica minimalista */
+      #s02-bg-track { position: absolute; inset: -80px; width: 1240px; height: 2080px; pointer-events: none; }
+      #s02-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 670px; }
+      #s02-path-card {
+        position: absolute; left: 196px; top: 320px; width: 688px; height: 500px; border-radius: 32px;
+        background: linear-gradient(155deg, #282622 0%, #161614 100%);
+        border: 1.5px solid rgba(208,208,208,0.28);
+        box-shadow: 0 38px 72px -16px rgba(0,0,0,0.85), inset 0 2px 3px rgba(255,255,255,0.08);
+        overflow: hidden;
+      }
+      #s02-svg { width: 100%; height: 100%; overflow: visible; }
+      /* Barra inferior abaixo de y=840 (440px <= 480px TikTok) mostrando ruptura de retorno */
+      #s02-gap-dock {
+        position: absolute; left: 320px; top: 866px; width: 440px; height: 186px; border-radius: 28px;
+        background: linear-gradient(155deg, #28241E 0%, #161614 100%);
+        border: 1.5px solid rgba(172,148,114,0.48);
+        box-shadow: 0 28px 54px -14px rgba(0,0,0,0.75);
+        display: flex; align-items: center; justify-content: center;
+      }
+      #s02-fg-vignette {
+        position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(circle at 50% 45%, transparent 56%, rgba(10,10,10,0.55) 100%);
+      }
+    </style>
+
+    <div id="s02-curtain">
+      <svg id="s02-bg-track" viewBox="0 0 1240 2080" data-layout-ignore="true">
+        <g stroke="rgba(241,241,239,0.08)" stroke-width="1.4" fill="none">
+          <line x1="0" y1="420" x2="1240" y2="420" />
+          <line x1="0" y1="680" x2="1240" y2="680" />
+          <line x1="0" y1="960" x2="1240" y2="960" />
+          <line x1="0" y1="1240" x2="1240" y2="1240" />
+          <line x1="310" y1="0" x2="310" y2="2080" />
+          <line x1="620" y1="0" x2="620" y2="2080" />
+          <line x1="930" y1="0" x2="930" y2="2080" />
+        </g>
+      </svg>
+
+      <div id="s02-rig" data-layout-allow-overflow>
+        <div id="s02-path-card">
+          <svg id="s02-svg" viewBox="0 0 688 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Trilho sólido inicial (satisfação passada) -->
+            <path d="M 60 280 C 150 280, 210 250, 296 250" fill="none" stroke="#AC9472" stroke-width="5.5" stroke-linecap="round" />
+            <circle cx="90" cy="276" r="10" fill="#F1F1EF" />
+            <!-- Fenda de interrupção exata (3.88s "sem nenhuma perspectiva de retorno") -->
+            <line id="s02-crack-a" x1="296" y1="210" x2="316" y2="290" stroke="#AC9472" stroke-width="4" stroke-linecap="round" />
+            <!-- Trilhos vazios quebrados adiante -->
+            <path id="s02-ghost-1" d="M 334 250 C 400 250, 440 242, 480 242" fill="none" stroke="rgba(208,208,208,0.44)" stroke-width="3.5" stroke-dasharray="9 9" />
+            <circle cx="480" cy="242" r="24" fill="rgba(241,241,239,0.04)" stroke="rgba(208,208,208,0.45)" stroke-width="2.4" stroke-dasharray="6 6" />
+            <circle cx="592" cy="232" r="24" fill="rgba(241,241,239,0.03)" stroke="rgba(208,208,208,0.34)" stroke-width="2.4" stroke-dasharray="6 6" />
+            <path id="s02-ghost-2" d="M 504 240 L 568 234" fill="none" stroke="rgba(208,208,208,0.34)" stroke-width="3" stroke-dasharray="7 9" />
+
+            <!-- Corda vinculada procedural + nó corredor rastreado + retícula HUD -->
+            <line id="s02-tether-line" x1="90" y1="276" x2="90" y2="276" stroke="rgba(241,241,239,0.65)" stroke-width="2.4" />
+            <g id="s02-beacon">
+              <circle cx="0" cy="0" r="22" fill="#F1F1EF" stroke="#AC9472" stroke-width="3.5" />
+              <circle cx="0" cy="0" r="8" fill="#141414" />
+            </g>
+            <g id="s02-lock-reticle">
+              <circle cx="0" cy="0" r="46" fill="none" stroke="#AC9472" stroke-width="2.5" stroke-dasharray="10 6" />
+              <line x1="-58" y1="0" x2="-40" y2="0" stroke="#F1F1EF" stroke-width="2.4" />
+              <line x1="40" y1="0" x2="58" y2="0" stroke="#F1F1EF" stroke-width="2.4" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="s02-gap-dock">
+          <svg width="350" height="120" viewBox="0 0 350 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="64" cy="60" r="22" fill="#AC9472" />
+            <polyline points="54,60 61,67 74,52" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round" />
+            <line x1="96" y1="60" x2="146" y2="60" stroke="#F1F1EF" stroke-width="3" />
+            <line x1="158" y1="40" x2="148" y2="80" stroke="#AC9472" stroke-width="3.5" stroke-linecap="round" />
+            <line x1="176" y1="40" x2="166" y2="80" stroke="#AC9472" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="222" cy="60" r="18" fill="none" stroke="rgba(241,241,239,0.44)" stroke-width="2.4" stroke-dasharray="5 5" />
+            <circle cx="288" cy="60" r="18" fill="none" stroke="rgba(241,241,239,0.32)" stroke-width="2.4" stroke-dasharray="5 5" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="s02-fg-vignette" data-layout-ignore="true"></div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) { gsap.registerPlugin(CustomEase); CustomEase.create("studioCin", "M0,0 C0.22,0 0.14,1 1,1"); }
+        const root = document.querySelector('[data-composition-id="scene-02"]');
+        const curtain = root.querySelector("#s02-curtain");
+        const bgTrack = root.querySelector("#s02-bg-track");
+        const rig = root.querySelector("#s02-rig");
+        const beacon = root.querySelector("#s02-beacon");
+        const reticle = root.querySelector("#s02-lock-reticle");
+        const tether = root.querySelector("#s02-tether-line");
+        const crack = root.querySelector("#s02-crack-a");
+        const ghosts = [root.querySelector("#s02-ghost-1"), root.querySelector("#s02-ghost-2")];
+
+        // Tracking procedural no trilho com parada de choque na fenda aos 0.8s (4.35s global)
+        function updatePathTrack(tRaw) {
+          const t = Math.max(0, Math.min(5.60, tRaw));
+          let bx = 90, by = 276, rScale = 1, rot = t * 42;
+          if (t < 1.35) {
+            const u = t / 1.35;
+            const e = 1 - Math.pow(1 - u, 3);
+            bx = 90 + 196 * e;
+            by = 276 - 26 * e;
+          } else if (t < 2.25) {
+            // Micro recuo de choque ao encontrar a ruptura ("sem nenhuma perspectiva de retorno")
+            const u = (t - 1.35) / 0.90;
+            bx = 286 - 18 * Math.sin(u * Math.PI);
+            by = 250;
+            rScale = 1 + 0.24 * Math.sin(u * Math.PI);
+          } else {
+            bx = 286 + 6 * Math.sin((t - 2.25) * 1.4);
+            by = 250;
+          }
+          beacon.setAttribute("transform", `translate(${bx.toFixed(2)} ${by.toFixed(2)})`);
+          reticle.setAttribute("transform", `translate(${bx.toFixed(2)} ${by.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${rScale.toFixed(3)})`);
+          tether.setAttribute("x2", bx.toFixed(2));
+          tether.setAttribute("y2", by.toFixed(2));
+        }
+
+        updatePathTrack(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const trackState = { t: 0 };
+        tl.fromTo(trackState, { t: 0 }, { t: 5.60, duration: 5.60, ease: "none", onUpdate: () => updatePathTrack(trackState.t) }, 0);
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 42%)" }, { clipPath: "circle(158% at 50% 42%)", duration: 0.24, ease: "power3.out" }, 0);
+        tl.fromTo(bgTrack, { x: 48 }, { x: -72, duration: 5.60, ease: "none" }, 0);
+        // Pan lateral 3/4 acompanhando a perda de continuidade
+        tl.fromTo(rig, { rotateY: -10, x: 52, scale: 0.95 }, { rotateY: 8, x: -34, scale: 1.03, duration: 5.15, ease: window.CustomEase ? "studioCin" : "sine.inOut" }, 0);
+        tl.fromTo(crack, { scaleY: 0, autoAlpha: 0, svgOrigin: "305 250" }, { scaleY: 1, autoAlpha: 1, duration: 0.42, ease: "back.out(1.6)" }, 1.15);
+        tl.fromTo(ghosts, { opacity: 0.15 }, { opacity: 0.72, stagger: 0.28, duration: 0.65, ease: "power2.out" }, 1.55);
+        // Antecipação de saída lateral para corte em divisão da Cena 03
+        tl.to(rig, { x: -84, rotateY: 16, duration: 0.40, ease: "power3.in" }, 5.18);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-02"] = tl;
+      })();
+    </script>
+  </div>
+</template>

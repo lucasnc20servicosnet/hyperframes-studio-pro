@@ -1,0 +1,148 @@
+<template id="scene-03-template">
+  <div id="root" data-composition-id="scene-03" data-width="1080" data-height="1920" data-duration="6.10">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #s03-curtain { position: absolute; inset: 0; overflow: hidden; background: #141414; }
+      /* Plano dividido em polaridades opostas dentro da zona segura */
+      #s03-top-world {
+        position: absolute; left: 0; right: 0; top: 0; height: 700px;
+        background: radial-gradient(circle at 50% 60%, #F7F7F5 0%, #EAE9E3 100%);
+      }
+      #s03-bot-world {
+        position: absolute; left: 0; right: 0; top: 700px; bottom: 0;
+        background: radial-gradient(circle at 50% 25%, #23201B 0%, #141414 78%);
+      }
+      /* Divisor metálico escovado SE7EN separando satisfação pontual vs ausência de retorno */
+      #s03-divider {
+        position: absolute; left: 120px; top: 694px; width: 768px; height: 12px; border-radius: 999px;
+        background: linear-gradient(90deg, #F1F1EF 0%, #AC9472 50%, #262626 100%);
+        box-shadow: 0 6px 22px rgba(0,0,0,0.45);
+      }
+      #s03-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 700px; }
+      /* Câmara superior (Satisfação única: "oferece consultas") */
+      #s03-top-card {
+        position: absolute; left: 220px; top: 326px; width: 640px; height: 318px; border-radius: 30px;
+        background: linear-gradient(155deg, #FFFFFF 0%, #EDECE6 100%); border: 1.5px solid #D0D0D0;
+        box-shadow: 0 32px 62px -14px rgba(20,20,20,0.18), inset 0 2px 3px #FFFFFF;
+        display: flex; align-items: center; justify-content: space-between; padding: 0 46px;
+      }
+      /* Câmara inferior (Ausência de jornada completa e recepção/espera - largura <= 440px abaixo de y=840) */
+      #s03-bot-card {
+        position: absolute; left: 320px; top: 752px; width: 440px; height: 356px; border-radius: 30px;
+        background: linear-gradient(155deg, #262626 0%, #141414 100%); border: 1.5px solid rgba(172,148,114,0.42);
+        box-shadow: 0 34px 66px -16px rgba(0,0,0,0.8);
+        padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+      }
+      #s03-caliper-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+
+    <div id="s03-curtain">
+      <div id="s03-top-world" data-layout-ignore="true"></div>
+      <div id="s03-bot-world" data-layout-ignore="true"></div>
+      <div id="s03-divider" data-layout-ignore="true"></div>
+
+      <div id="s03-rig" data-layout-allow-overflow>
+        <div id="s03-top-card">
+          <!-- Plinto elevado com emblema dourado ativo de consulta unitária -->
+          <svg width="240" height="220" viewBox="0 0 240 220">
+            <circle cx="120" cy="110" r="82" fill="rgba(172,148,114,0.12)" stroke="#AC9472" stroke-width="2" />
+            <rect x="64" y="54" width="112" height="112" rx="28" fill="#141414" stroke="#AC9472" stroke-width="3" />
+            <polyline id="s03-single-chk" points="94,112 112,130 148,90" fill="none" stroke="#AC9472" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <!-- Barra única cheia isolada -->
+          <svg width="250" height="140" viewBox="0 0 250 140">
+            <rect x="10" y="34" width="220" height="26" rx="13" fill="#141414" />
+            <rect x="10" y="84" width="220" height="20" rx="10" fill="rgba(20,20,20,0.10)" />
+          </svg>
+        </div>
+
+        <div id="s03-bot-card">
+          <!-- 4 encaixes escuros vazios ("não uma jornada completa do cuidado") -->
+          <svg width="384" height="136" viewBox="0 0 384 136">
+            <circle class="s03-sock" cx="48" cy="68" r="24" fill="#141414" stroke="#AC9472" stroke-width="2.5" />
+            <line x1="72" y1="68" x2="112" y2="68" stroke="rgba(208,208,208,0.25)" stroke-width="2.5" stroke-dasharray="5 5" />
+            <circle class="s03-sock" cx="136" cy="68" r="24" fill="none" stroke="rgba(208,208,208,0.34)" stroke-width="2.5" stroke-dasharray="6 5" />
+            <line x1="160" y1="68" x2="200" y2="68" stroke="rgba(208,208,208,0.20)" stroke-width="2.5" stroke-dasharray="5 5" />
+            <circle class="s03-sock" cx="224" cy="68" r="24" fill="none" stroke="rgba(208,208,208,0.28)" stroke-width="2.5" stroke-dasharray="6 5" />
+            <line x1="248" y1="68" x2="288" y2="68" stroke="rgba(208,208,208,0.16)" stroke-width="2.5" stroke-dasharray="5 5" />
+            <circle class="s03-sock" cx="312" cy="68" r="24" fill="none" stroke="rgba(208,208,208,0.22)" stroke-width="2.5" stroke-dasharray="6 5" />
+          </svg>
+          <!-- 3 planos de recepção e espera entrando em 3.6s ("vai além de recepção e tempo de espera") -->
+          <svg width="384" height="128" viewBox="0 0 384 128">
+            <rect id="s03-rec-1" x="18" y="24" width="98" height="80" rx="14" fill="#2A2926" stroke="#D0D0D0" stroke-width="2" />
+            <rect id="s03-rec-2" x="142" y="24" width="98" height="80" rx="14" fill="#2A2926" stroke="#AC9472" stroke-width="2.2" />
+            <circle cx="191" cy="64" r="18" fill="none" stroke="#AC9472" stroke-width="2.5" />
+            <line x1="191" y1="64" x2="191" y2="52" stroke="#F1F1EF" stroke-width="2.5" stroke-linecap="round" />
+            <rect id="s03-rec-3" x="266" y="24" width="98" height="80" rx="14" fill="#2A2926" stroke="#D0D0D0" stroke-width="2" />
+          </svg>
+        </div>
+
+        <!-- Paquímetro / fio vertical conectando dinamicamente plano superior e inferior -->
+        <svg id="s03-caliper-svg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+          <line id="s03-span-wire" x1="366" y1="538" x2="366" y2="820" stroke="#AC9472" stroke-width="3" stroke-dasharray="6 6" />
+          <circle id="s03-pin-top" cx="366" cy="538" r="9" fill="#AC9472" />
+          <circle id="s03-pin-bot" cx="366" cy="820" r="9" fill="#F1F1EF" stroke="#AC9472" stroke-width="2.5" />
+        </svg>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) { gsap.registerPlugin(CustomEase); CustomEase.create("studioCin", "M0,0 C0.22,0 0.14,1 1,1"); }
+        const easeCin = window.CustomEase ? "studioCin" : "power2.inOut";
+        const root = document.querySelector('[data-composition-id="scene-03"]');
+        const curtain = root.querySelector("#s03-curtain");
+        const divider = root.querySelector("#s03-divider");
+        const rig = root.querySelector("#s03-rig");
+        const topCard = root.querySelector("#s03-top-card");
+        const botCard = root.querySelector("#s03-bot-card");
+        const chk = root.querySelector("#s03-single-chk");
+        const socks = Array.from(root.querySelectorAll(".s03-sock"));
+        const recs = [root.querySelector("#s03-rec-1"), root.querySelector("#s03-rec-2"), root.querySelector("#s03-rec-3")];
+        const spanWire = root.querySelector("#s03-span-wire");
+        const pinTop = root.querySelector("#s03-pin-top");
+        const pinBot = root.querySelector("#s03-pin-bot");
+
+        const chkLen = chk.getTotalLength();
+        chk.style.strokeDasharray = String(chkLen);
+
+        // Tracking procedural do pino medidor ligando plano superior ao inferior mesmo com movimento lateral
+        function updateCaliper(tRaw) {
+          const t = Math.max(0, Math.min(6.10, tRaw));
+          const uTop = Math.min(1, t / 0.85);
+          const xTop = 366 - 30 * (1 - uTop);
+          const xBot = 366 + (t > 1.2 ? 90 * Math.min(1, (t - 1.2) / 2.2) : 0);
+          pinTop.setAttribute("cx", xTop.toFixed(2));
+          pinBot.setAttribute("cx", xBot.toFixed(2));
+          spanWire.setAttribute("x1", xTop.toFixed(2));
+          spanWire.setAttribute("x2", xBot.toFixed(2));
+        }
+
+        updateCaliper(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const calState = { t: 0 };
+        tl.fromTo(calState, { t: 0 }, { t: 6.10, duration: 6.10, ease: "none", onUpdate: () => updateCaliper(calState.t) }, 0);
+        tl.fromTo(curtain, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.25, ease: "power3.out" }, 0);
+        tl.fromTo(divider, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.08);
+        tl.fromTo(rig, { rotateX: 5, rotateY: -6, scale: 0.95 }, { rotateX: -2, rotateY: 5, scale: 1.03, duration: 5.65, ease: easeCin }, 0);
+
+        tl.fromTo(topCard, { x: -46, opacity: 0.4 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.05);
+        tl.fromTo(chk, { strokeDashoffset: chkLen, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 0.50, ease: "power3.out" }, 0.20);
+        tl.fromTo(botCard, { y: 36, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.35);
+        tl.fromTo(socks, { scale: 0.6, opacity: 0.2, svgOrigin: "180 68" }, { scale: 1, opacity: 1, stagger: 0.18, duration: 0.45, ease: "back.out(1.3)" }, 1.15);
+
+        // "vai além de recepção e tempo de espera" (12.48s = 3.58s local)
+        tl.fromTo(recs, { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.22, duration: 0.55, ease: "power3.out" }, 3.45);
+        // Antecipação final para mergulho 3D WebGL2 da Cena 04
+        tl.to(rig, { scale: 1.14, y: -24, duration: 0.45, ease: "power3.in" }, 5.65);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-03"] = tl;
+      })();
+    </script>
+  </div>
+</template>

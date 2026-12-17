@@ -1,0 +1,124 @@
+<template id="scene-04-template">
+  <div id="root" data-composition-id="scene-04" data-width="1080" data-height="1920" data-duration="13.45">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #a4-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #F6F6F3 0%, #EAEAE5 78%);
+      }
+      #a4-bg { position: absolute; inset: -100px; width: 1280px; height: 2120px; pointer-events: none; }
+      #a4-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 600px; }
+      #a4-card {
+        position: absolute; left: 190px; top: 318px; width: 700px; height: 500px; border-radius: 34px;
+        background: linear-gradient(155deg, #FFFFFF 0%, #EFEFEA 100%);
+        border: 1.5px solid #D0D0D0;
+        box-shadow: 0 38px 72px -18px rgba(20,20,20,0.22);
+        overflow: hidden;
+      }
+      #a4-dock {
+        position: absolute; left: 320px; top: 868px; width: 440px; height: 148px; border-radius: 26px;
+        background: #141414; border: 1.5px solid rgba(172,148,114,0.52);
+        display: flex; align-items: center; justify-content: center; gap: 26px;
+      }
+      .a4-seg { width: 88px; height: 18px; border-radius: 9px; background: rgba(241,241,239,0.18); overflow: hidden; }
+      .a4-seg-fill { width: 100%; height: 100%; background: #AC9472; transform-origin: left center; }
+    </style>
+
+    <div id="a4-curtain">
+      <svg id="a4-bg" viewBox="0 0 1280 2120" data-layout-ignore="true">
+        <g stroke="#D0D0D0" stroke-opacity="0.48" stroke-width="1.2" fill="none">
+          <line x1="0" y1="420" x2="1280" y2="420" /><line x1="0" y1="740" x2="1280" y2="740" />
+          <line x1="0" y1="1060" x2="1280" y2="1060" /><line x1="320" y1="0" x2="320" y2="2120" />
+          <line x1="640" y1="0" x2="640" y2="2120" /><line x1="960" y1="0" x2="960" y2="2120" />
+        </g>
+      </svg>
+
+      <div id="a4-rig" data-layout-allow-overflow>
+        <div id="a4-card">
+          <svg id="a4-svg" viewBox="0 0 700 500" width="700" height="500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="a4-aperture-mask">
+                <circle id="a4-mask-c" cx="350" cy="250" r="0" />
+              </clipPath>
+            </defs>
+            <!-- Moldura do pilar #4 sob macro-aproximação -->
+            <rect x="86" y="74" width="528" height="352" rx="28" fill="none" stroke="rgba(20,20,20,0.12)" stroke-width="2" />
+            <!-- 3 prismas giratórios de regime tributário ("regime tributário" 29.82s = 4.82s) -->
+            <g id="a4-prisms"></g>
+            <!-- Diafragma dourado com revelação por máscara ("benefício fiscal" 35.12s = 10.12s) -->
+            <g clip-path="url(#a4-aperture-mask)">
+              <circle cx="350" cy="250" r="146" fill="rgba(172,148,114,0.18)" stroke="#AC9472" stroke-width="3" />
+              <polygon points="350,152 440,250 350,348 260,250" fill="none" stroke="#141414" stroke-width="3.5" />
+            </g>
+            <!-- Brackets societários fechando aos 36.33s ("estrutura societária" = 11.33s) -->
+            <path id="a4-br-l" d="M 190 156 L 146 156 L 146 344 L 190 344" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" />
+            <path id="a4-br-r" d="M 510 156 L 554 156 L 554 344 L 510 344" fill="none" stroke="#AC9472" stroke-width="5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div id="a4-dock">
+          <div class="a4-seg"><div class="a4-seg-fill" id="a4-f1"></div></div>
+          <div class="a4-seg"><div class="a4-seg-fill" id="a4-f2"></div></div>
+          <div class="a4-seg"><div class="a4-seg-fill" id="a4-f3"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script type="module">
+      const DUR = 13.45;
+      const root = document.querySelector('[data-composition-id="scene-04"]');
+      const curtain = root.querySelector("#a4-curtain");
+      const bg = root.querySelector("#a4-bg");
+      const rig = root.querySelector("#a4-rig");
+      const prismsG = root.querySelector("#a4-prisms");
+      const maskC = root.querySelector("#a4-mask-c");
+      const brL = root.querySelector("#a4-br-l");
+      const brR = root.querySelector("#a4-br-r");
+      const fills = [root.querySelector("#a4-f1"), root.querySelector("#a4-f2"), root.querySelector("#a4-f3")];
+
+      const pX = [220, 350, 480];
+      const prisms = pX.map((cx, i) => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        r.setAttribute("x", "-38"); r.setAttribute("y", "-74"); r.setAttribute("width", "76"); r.setAttribute("height", "148"); r.setAttribute("rx", "18");
+        r.setAttribute("fill", i === 1 ? "#AC9472" : "#141414");
+        r.setAttribute("stroke", i === 1 ? "#141414" : "#AC9472"); r.setAttribute("stroke-width", "3");
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("r", "10"); dot.setAttribute("fill", "#F1F1EF");
+        g.appendChild(r); g.appendChild(dot);
+        prismsG.appendChild(g);
+        return g;
+      });
+
+      function updateTax(tRaw) {
+        const t = Math.max(0, Math.min(DUR, tRaw));
+        // Regime tributário seleciona prisma central (~4.8s); máscara fiscal abre (~9.5s); colchetes bloqueiam (~11.1s)
+        prisms.forEach((g, i) => {
+          const rot = Math.max(0, t - 2.2) * (i === 1 ? 32 : -22);
+          const sc = (i === 1 && t > 4.6) ? 1.16 : (t > 4.6 ? 0.88 : 1.0);
+          g.setAttribute("transform", `translate(${pX[i]} 250) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
+        });
+        const mU = Math.max(0, Math.min(1, (t - 9.2) / 1.4));
+        maskC.setAttribute("r", (152 * (1 - Math.pow(1 - mU, 3))).toFixed(1));
+      }
+
+      updateTax(0);
+
+      const tl = gsap.timeline({ paused: true });
+      const taxProxy = { t: 0 };
+      tl.fromTo(taxProxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateTax(taxProxy.t) }, 0);
+      tl.fromTo(curtain, { clipPath: "circle(0% at 50% 42%)" }, { clipPath: "circle(158% at 50% 42%)", duration: 0.28, ease: "power3.out" }, 0);
+      tl.fromTo(bg, { y: 0 }, { y: -96, duration: DUR, ease: "none" }, 0);
+      // Macro zoom espacial aproximando do pilar 4 durante os 3 questionamentos
+      tl.fromTo(rig, { scale: 0.90, rotateX: 8 }, { scale: 1.06, rotateX: 0, duration: 12.6, ease: "power2.inOut" }, 0);
+      tl.fromTo(brL, { x: -48, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: "back.out(1.4)" }, 10.9);
+      tl.fromTo(brR, { x: 48, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: "back.out(1.4)" }, 10.9);
+      tl.fromTo(fills, { scaleX: 0.06 }, { scaleX: 1, stagger: 3.4, duration: 3.2, ease: "power2.out" }, 1.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-04"] = tl;
+    </script>
+  </div>
+</template>

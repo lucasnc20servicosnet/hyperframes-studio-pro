@@ -1,0 +1,143 @@
+<template id="scene-01-template">
+  <div id="root" data-composition-id="scene-01" data-width="1080" data-height="1920" data-duration="4.25">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 42%, #2B241A 0%, #141414 78%); }
+      #a1-webgl { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #a1-hud { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #a1-dock {
+        position: absolute; left: 320px; top: 1086px; width: 440px; height: 116px; border-radius: 26px;
+        background: rgba(20, 20, 20, 0.88); border: 1.5px solid rgba(172,148,114,0.52);
+        box-shadow: 0 28px 54px -14px rgba(0,0,0,0.85);
+        display: flex; align-items: center; justify-content: center; gap: 16px;
+      }
+      .a1-bar { width: 14px; border-radius: 7px; background: #D0D0D0; opacity: 0.45; }
+    </style>
+
+    <canvas id="a1-webgl" width="1080" height="1920" data-layout-ignore="true"></canvas>
+
+    <svg id="a1-hud" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+      <line id="a1-track-wire" x1="540" y1="620" x2="540" y2="1086" stroke="rgba(172,148,114,0.55)" stroke-width="2.2" stroke-dasharray="6 6" />
+      <g id="a1-reticle">
+        <circle cx="0" cy="0" r="38" fill="none" stroke="#AC9472" stroke-width="2.5" stroke-dasharray="10 6" />
+        <line x1="-54" y1="0" x2="-32" y2="0" stroke="#F1F1EF" stroke-width="2.4" />
+        <line x1="32" y1="0" x2="54" y2="0" stroke="#F1F1EF" stroke-width="2.4" />
+        <circle cx="0" cy="0" r="6" fill="#AC9472" />
+      </g>
+    </svg>
+
+    <div id="a1-dock">
+      <div class="a1-bar" style="height: 22px"></div>
+      <div class="a1-bar" style="height: 32px"></div>
+      <div class="a1-bar" style="height: 44px"></div>
+      <div class="a1-bar" style="height: 58px"></div>
+      <div class="a1-bar" style="height: 72px; background: #AC9472; opacity: 1"></div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script type="module">
+      import * as THREE from "./assets/vendor/three/three.module.js";
+
+      const DUR = 4.25;
+      const root = document.querySelector('[data-composition-id="scene-01"]');
+      const canvas = root.querySelector("#a1-webgl");
+      const reticle = root.querySelector("#a1-reticle");
+      const trackWire = root.querySelector("#a1-track-wire");
+      const dock = root.querySelector("#a1-dock");
+      const bars = Array.from(root.querySelectorAll(".a1-bar"));
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+      renderer.setSize(1080, 1920, false);
+      renderer.setPixelRatio(1);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, 1080 / 1920, 0.1, 80);
+
+      const key = new THREE.DirectionalLight(0xf6efe4, 2.9);
+      key.position.set(4, 7, 6);
+      const rim = new THREE.DirectionalLight(0xac9472, 2.4);
+      rim.position.set(-5, 2, -2);
+      scene.add(key, rim, new THREE.AmbientLight(0x524c42, 1.45));
+
+      const gridHelper = new THREE.GridHelper(10, 16, 0xac9472, 0x35322d);
+      gridHelper.position.set(0, 0.35, -0.8);
+      scene.add(gridHelper);
+
+      const marbleMat = new THREE.MeshStandardMaterial({ color: 0xf1f1ef, metalness: 0.18, roughness: 0.36 });
+      const graphiteMat = new THREE.MeshStandardMaterial({ color: 0x353431, metalness: 0.45, roughness: 0.54 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xac9472, metalness: 0.78, roughness: 0.42 });
+
+      // 5 plataformas arquitetônicas escalonadas em relevo acima do dock inferior
+      const specs = [
+        { x: -0.92, z: -0.45, h: 0.58, mat: graphiteMat, delay: 0.06 },
+        { x: -0.46, z: -0.22, h: 0.88, mat: marbleMat, delay: 0.16 },
+        { x: 0.00, z: 0.00, h: 1.20, mat: marbleMat, delay: 0.28 },
+        { x: 0.46, z: -0.22, h: 1.54, mat: graphiteMat, delay: 0.42 },
+        { x: 0.92, z: -0.45, h: 1.92, mat: goldMat, delay: 0.58 }
+      ];
+
+      const pillars = specs.map((sp) => {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.36, sp.h, 0.36), sp.mat);
+        mesh.position.set(sp.x, 0.35 + sp.h * 0.5, sp.z);
+        scene.add(mesh);
+        return { mesh, spec: sp };
+      });
+
+      const crown = new THREE.Mesh(new THREE.OctahedronGeometry(0.20, 0), goldMat);
+      scene.add(crown);
+
+      function renderAt(tRaw) {
+        const t = Math.max(0, Math.min(DUR, tRaw));
+        const uCam = Math.min(1, t / 3.9);
+        const easeCam = 1 - Math.pow(1 - uCam, 3);
+
+        camera.position.set(-0.22 + 0.22 * easeCam, 0.82 + 1.05 * easeCam, 6.4 - 1.05 * easeCam);
+        camera.lookAt(0, 0.82 + 0.14 * easeCam, -0.2);
+        camera.updateMatrixWorld();
+
+        pillars.forEach(({ mesh, spec }) => {
+          const u = Math.max(0, Math.min(1, (t - spec.delay) / 0.85));
+          const ease = u < 0.7 ? (u / 0.7) * 1.06 : 1.06 - 0.06 * ((u - 0.7) / 0.3);
+          const sc = Math.max(0.04, ease);
+          mesh.scale.y = sc;
+          mesh.position.y = 0.35 + (spec.h * sc) * 0.5;
+          mesh.rotation.y = (1 - easeCam) * -0.22 + t * 0.14;
+        });
+
+        const topTarget = pillars[4].mesh;
+        const crownU = Math.max(0, Math.min(1, (t - 0.85) / 1.1));
+        crown.position.set(0.92, 0.35 + 1.92 * topTarget.scale.y + 0.36 + Math.sin(t * 2.4) * 0.04, -0.45);
+        crown.scale.setScalar(Math.max(0.02, 1 - Math.pow(1 - crownU, 3)));
+        crown.rotation.y = t * 1.1;
+
+        renderer.render(scene, camera);
+
+        const pProj = crown.getWorldPosition(new THREE.Vector3()).project(camera);
+        const px = (pProj.x * 0.5 + 0.5) * 1080;
+        const py = (-pProj.y * 0.5 + 0.5) * 1920;
+        reticle.setAttribute("transform", `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(t * 42).toFixed(1)})`);
+        trackWire.setAttribute("x1", px.toFixed(1));
+        trackWire.setAttribute("y1", py.toFixed(1));
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const state3d = { t: 0 };
+      tl.fromTo(state3d, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(state3d.t) }, 0);
+      tl.fromTo(dock, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.35);
+      tl.fromTo(bars, { scaleY: 0.15, transformOrigin: "bottom center" }, { scaleY: 1, stagger: 0.16, duration: 0.55, ease: "back.out(1.4)" }, 0.55);
+
+      window.__hf.buildReady["scene-01"] = (async () => {
+        await renderer.compileAsync(scene, camera);
+        renderAt(0);
+        const gl = renderer.getContext();
+        gl.readPixels(540, 960, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+      })();
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-01"] = tl;
+    </script>
+  </div>
+</template>

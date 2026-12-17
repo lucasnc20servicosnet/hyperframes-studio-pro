@@ -1,0 +1,151 @@
+<template id="scene-09-template">
+  <div id="root" data-composition-id="scene-09" data-width="1080" data-height="1920" data-duration="16.55">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 40%, #2D261C 0%, #141414 78%); }
+      #a9-webgl { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #a9-hud { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #a9-dock {
+        position: absolute; left: 320px; top: 1110px; width: 440px; height: 112px; border-radius: 26px;
+        background: rgba(20, 20, 20, 0.90); border: 1.5px solid rgba(172,148,114,0.52);
+        box-shadow: 0 28px 54px -14px rgba(0,0,0,0.85);
+        display: flex; align-items: center; justify-content: center; gap: 28px;
+      }
+      .a9-node { width: 28px; height: 28px; border-radius: 8px; border: 2px solid #F1F1EF; background: #262626; }
+    </style>
+
+    <canvas id="a9-webgl" width="1080" height="1920" data-layout-ignore="true"></canvas>
+
+    <svg id="a9-hud" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+      <circle id="a9-orbit-hud" cx="540" cy="590" r="320" fill="none" stroke="rgba(172,148,114,0.28)" stroke-width="1.8" stroke-dasharray="16 12" />
+      <line id="a9-truss-l" x1="540" y1="600" x2="320" y2="600" stroke="#AC9472" stroke-width="2.4" stroke-dasharray="6 5" />
+      <line id="a9-truss-r" x1="540" y1="600" x2="760" y2="600" stroke="#F1F1EF" stroke-width="2.4" stroke-dasharray="6 5" />
+      <g id="a9-lock-center">
+        <circle cx="0" cy="0" r="38" fill="none" stroke="#AC9472" stroke-width="2.5" stroke-dasharray="9 6" />
+      </g>
+    </svg>
+
+    <div id="a9-dock">
+      <div class="a9-node"></div><div class="a9-node"></div><div class="a9-node"></div><div class="a9-node"></div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script type="module">
+      import * as THREE from "./assets/vendor/three/three.module.js";
+
+      const DUR = 16.55;
+      const root = document.querySelector('[data-composition-id="scene-09"]');
+      const canvas = root.querySelector("#a9-webgl");
+      const orbitHud = root.querySelector("#a9-orbit-hud");
+      const dock = root.querySelector("#a9-dock");
+      const trussL = root.querySelector("#a9-truss-l");
+      const trussR = root.querySelector("#a9-truss-r");
+      const lockCenter = root.querySelector("#a9-lock-center");
+      const dockNodes = Array.from(root.querySelectorAll(".a9-node"));
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+      renderer.setSize(1080, 1920, false);
+      renderer.setPixelRatio(1);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.1, 80);
+
+      const spot = new THREE.DirectionalLight(0xf6efe4, 2.2);
+      spot.position.set(2.5, 7, 5);
+      const rim = new THREE.DirectionalLight(0xac9472, 2.6);
+      rim.position.set(-4, 2, -2);
+      scene.add(spot, rim, new THREE.AmbientLight(0x4a443b, 1.3));
+
+      const marbleMat = new THREE.MeshStandardMaterial({ color: 0xf1f1ef, metalness: 0.18, roughness: 0.36 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xac9472, metalness: 0.78, roughness: 0.42 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x2a2a28, metalness: 0.45, roughness: 0.56 });
+
+      const group = new THREE.Group();
+      group.position.set(0, 1.82, 0);
+      scene.add(group);
+
+      const centerTower = new THREE.Mesh(new THREE.BoxGeometry(0.56, 1.56, 0.56), goldMat);
+      group.add(centerTower);
+
+      // 4 torres de delegação compactas dentro da zona segura lateral (x <= 0.84)
+      const satCoords = [[-0.84, -0.35], [0.84, -0.35], [-0.64, 0.52], [0.64, 0.52]];
+      const satTowers = satCoords.map(([x, z], i) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.15, 0.36), i % 2 === 0 ? marbleMat : darkMat);
+        m.position.set(x, -0.20, z);
+        group.add(m);
+        return m;
+      });
+
+      const beamRing = new THREE.Mesh(new THREE.TorusGeometry(0.96, 0.042, 16, 72), goldMat);
+      beamRing.rotation.x = Math.PI / 2;
+      group.add(beamRing);
+
+      function proj(obj) {
+        const v = obj.getWorldPosition(new THREE.Vector3()).project(camera);
+        return { x: (v.x * 0.5 + 0.5) * 1080, y: (-v.y * 0.5 + 0.5) * 1920 };
+      }
+
+      function renderAt(tRaw) {
+        const t = Math.max(0, Math.min(DUR, tRaw));
+        const uCam = Math.min(1, t / 15.5);
+        camera.position.set(Math.sin(t * 0.32) * 0.65, 2.25 - 0.25 * uCam, 7.1 - 1.05 * uCam);
+        camera.lookAt(0, 1.44, 0);
+        camera.updateMatrixWorld();
+
+        spot.intensity = 2.1 + 1.1 * Math.max(0, Math.min(1, (t - 9.2) / 3.5));
+
+        const spreadU = Math.max(0, Math.min(1, (t - 9.6) / 4.2));
+        const eSpread = 1 - Math.pow(1 - spreadU, 3);
+        centerTower.rotation.y = t * 0.28;
+        centerTower.scale.y = 1.0 - 0.24 * eSpread;
+
+        satTowers.forEach((m, i) => {
+          const rise = Math.max(0, Math.min(1, (t - (10.8 + i * 0.85)) / 1.2));
+          m.scale.setScalar(0.25 + 0.75 * rise);
+          m.position.x = satCoords[i][0] * (0.35 + 0.65 * eSpread);
+          m.position.z = satCoords[i][1] * (0.35 + 0.65 * eSpread);
+          m.rotation.y = -t * 0.35 + i * 0.5;
+        });
+
+        beamRing.scale.setScalar(Math.max(0.15, eSpread));
+        beamRing.rotation.z = t * 0.3;
+
+        renderer.render(scene, camera);
+
+        const cP = proj(centerTower);
+        const lP = proj(satTowers[0]);
+        const rP = proj(satTowers[1]);
+        lockCenter.setAttribute("transform", `translate(${cP.x.toFixed(1)} ${cP.y.toFixed(1)}) rotate(${(t * 32).toFixed(1)})`);
+        trussL.setAttribute("x1", cP.x.toFixed(1)); trussL.setAttribute("y1", cP.y.toFixed(1));
+        trussL.setAttribute("x2", lP.x.toFixed(1)); trussL.setAttribute("y2", lP.y.toFixed(1));
+        trussR.setAttribute("x1", cP.x.toFixed(1)); trussR.setAttribute("y1", cP.y.toFixed(1));
+        trussR.setAttribute("x2", rP.x.toFixed(1)); trussR.setAttribute("y2", rP.y.toFixed(1));
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const s9 = { t: 0 };
+      tl.fromTo(s9, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(s9.t) }, 0);
+      tl.fromTo(orbitHud, { rotation: -20, scale: 0.88, svgOrigin: "540 590" }, { rotation: 65, scale: 1.04, duration: 15.8, ease: "sine.inOut" }, 0.1);
+      tl.fromTo(dock, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.45);
+      tl.fromTo(dockNodes, { scale: 0.45, opacity: 0.3 }, { scale: 1, opacity: 1, backgroundColor: "#AC9472", stagger: 2.2, duration: 0.65, ease: "back.out(1.4)" }, 2.2);
+      // Pulso individual nos 4 pilares de governança (processos, lideranças, metas, pessoas responsáveis: 11.2..15.6s)
+      dockNodes.forEach((dn, idx) => {
+        tl.to(dn, { scale: 1.28, borderRadius: "14px", duration: 0.45, ease: "power2.out" }, 11.0 + idx * 1.15);
+        tl.to(dn, { scale: 1, borderRadius: "8px", duration: 0.55, ease: "power2.out" }, 11.55 + idx * 1.15);
+      });
+
+      window.__hf.buildReady["scene-09"] = (async () => {
+        await renderer.compileAsync(scene, camera);
+        renderAt(0);
+        const gl = renderer.getContext();
+        gl.readPixels(540, 960, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+      })();
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-09"] = tl;
+    </script>
+  </div>
+</template>

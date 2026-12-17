@@ -1,0 +1,175 @@
+<template id="scene-04-template">
+  <div id="root" data-composition-id="scene-04" data-width="1080" data-height="1920" data-duration="9.60">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+      #s04-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 44%, #262018 0%, #141414 78%);
+      }
+      #s04-webgl {
+        position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none;
+      }
+      /* Camada SVG de tracking 3D->2D projetado (zero deslize entre pilares WebGL2 e miras SVG) */
+      #s04-track-overlay {
+        position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none;
+      }
+      /* Indicador inferior abaixo de y=840 (440px <= 480px TikTok safe width): progresso da esteira */
+      #s04-belt-dock {
+        position: absolute; left: 320px; top: 988px; width: 440px; height: 124px; border-radius: 26px;
+        background: rgba(20, 20, 20, 0.88); border: 1.5px solid rgba(172,148,114,0.52);
+        box-shadow: 0 28px 54px -14px rgba(0,0,0,0.8);
+        display: flex; align-items: center; justify-content: center; padding: 0 28px;
+      }
+      #s04-belt-rail { width: 100%; height: 14px; border-radius: 999px; background: rgba(241,241,239,0.16); overflow: hidden; }
+      #s04-belt-fill { width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #F1F1EF 0%, #AC9472 100%); transform-origin: left center; }
+    </style>
+
+    <div id="s04-curtain">
+      <canvas id="s04-webgl" width="1080" height="1920" data-layout-ignore="true"></canvas>
+
+      <svg id="s04-track-overlay" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <line id="s04-t-link1" x1="540" y1="540" x2="540" y2="540" stroke="rgba(172,148,114,0.68)" stroke-width="2.2" stroke-dasharray="6 5" />
+        <line id="s04-t-link2" x1="540" y1="540" x2="540" y2="540" stroke="rgba(241,241,239,0.55)" stroke-width="2" />
+        <g id="s04-hud-a">
+          <circle cx="0" cy="0" r="36" fill="none" stroke="#AC9472" stroke-width="2.6" stroke-dasharray="10 6" />
+          <circle cx="0" cy="0" r="6" fill="#AC9472" />
+        </g>
+        <g id="s04-hud-b">
+          <rect x="-24" y="-24" width="48" height="48" rx="12" fill="none" stroke="#F1F1EF" stroke-width="2.4" />
+          <circle cx="0" cy="0" r="5" fill="#F1F1EF" />
+        </g>
+      </svg>
+
+      <div id="s04-belt-dock">
+        <div id="s04-belt-rail"><div id="s04-belt-fill"></div></div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script type="module">
+      import * as THREE from "./assets/vendor/three/three.module.js";
+
+      const SCENE_START = 14.70;
+      const DUR = 9.60;
+      const root = document.querySelector('[data-composition-id="scene-04"]');
+      const curtain = root.querySelector("#s04-curtain");
+      const canvas = root.querySelector("#s04-webgl");
+      const beltFill = root.querySelector("#s04-belt-fill");
+      const beltDock = root.querySelector("#s04-belt-dock");
+      const hudA = root.querySelector("#s04-hud-a");
+      const hudB = root.querySelector("#s04-hud-b");
+      const link1 = root.querySelector("#s04-t-link1");
+      const link2 = root.querySelector("#s04-t-link2");
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+      renderer.setSize(1080, 1920, false);
+      renderer.setPixelRatio(1);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, 1080 / 1920, 0.1, 80);
+
+      // Iluminação cinematográfica key + rim em cima dos volumes metálicos SE7EN
+      const keyLight = new THREE.DirectionalLight(0xf6efe4, 2.7);
+      keyLight.position.set(4, 6, 6);
+      const rimLight = new THREE.DirectionalLight(0xac9472, 2.5);
+      rimLight.position.set(-5, -3, 2);
+      scene.add(keyLight, rimLight, new THREE.AmbientLight(0x524c42, 1.5));
+
+      const ringMat = new THREE.MeshStandardMaterial({ color: 0xac9472, metalness: 0.72, roughness: 0.42 });
+      const graphiteMat = new THREE.MeshStandardMaterial({ color: 0x353431, metalness: 0.45, roughness: 0.54 });
+      const marbleMat = new THREE.MeshStandardMaterial({ color: 0xf1f1ef, metalness: 0.18, roughness: 0.38 });
+
+      // 3 anéis concêntricos de profundidade criando o túnel espacial dentro do recorte seguro (r<=1.62)
+      const rings = [0, -3.2, -6.4].map((zPos, i) => {
+        const mesh = new THREE.Mesh(
+          new THREE.TorusGeometry(1.58 - i * 0.12, 0.052, 16, 72),
+          i === 1 ? graphiteMat : ringMat
+        );
+        mesh.position.set(0, 1.48, zPos);
+        scene.add(mesh);
+        return mesh;
+      });
+
+      // 4 pilares prismáticos elevados para projetar acima da barra inferior (y~540..760px)
+      const pillars = [-1.26, -0.42, 0.42, 1.26].map((xPos, idx) => {
+        const p = new THREE.Mesh(
+          new THREE.BoxGeometry(0.42, 1.05 + idx * 0.12, 0.42),
+          idx === 3 ? ringMat : (idx % 2 === 0 ? marbleMat : graphiteMat)
+        );
+        p.position.set(xPos, 1.28, -3.4 - idx * 0.45);
+        scene.add(p);
+        return p;
+      });
+
+      const spineBeam = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.14, 0.22), ringMat);
+      spineBeam.position.set(0, 0.76, -4.1);
+      scene.add(spineBeam);
+
+      function proj2D(vec3) {
+        const v = vec3.clone().project(camera);
+        return { x: (v.x * 0.5 + 0.5) * 1080, y: (-v.y * 0.5 + 0.5) * 1920 };
+      }
+
+      function renderAt(tRaw) {
+        const t = Math.max(0, Math.min(DUR, tRaw));
+        // Câmera virtual: mergulho progressivo através dos anéis -> órbita revelando esteira elevada
+        const uDive = Math.min(1, t / 6.0);
+        const camZ = 6.5 - 4.9 * (1 - Math.pow(1 - uDive, 2.2));
+        const camX = Math.sin(t * 0.48) * 1.05;
+        const camY = 1.10 - 0.28 * Math.min(1, t / 4.5);
+        camera.position.set(camX, camY, camZ);
+        camera.lookAt(0, 0.65, -4.0);
+        camera.updateMatrixWorld();
+
+        rings.forEach((r, idx) => {
+          r.rotation.z = t * (0.28 + idx * 0.12) * (idx % 2 === 0 ? 1 : -1);
+          r.rotation.x = Math.sin(t * 0.45 + idx) * 0.18;
+        });
+
+        pillars.forEach((p, idx) => {
+          const rise = Math.max(0, Math.min(1, (t - 0.55 * idx) / 1.2));
+          p.scale.y = 0.25 + 0.75 * (1 - Math.pow(1 - rise, 3));
+          p.rotation.y = t * 0.24 + idx * 0.4;
+        });
+
+        // Trave da esteira cresce aos 6.1s local (20.8s global: "ter uma esteira")
+        const beamU = Math.max(0, Math.min(1, (t - 5.9) / 1.35));
+        spineBeam.scale.x = Math.max(0.01, 1 - Math.pow(1 - beamU, 3));
+        spineBeam.visible = beamU > 0.01;
+
+        renderer.render(scene, camera);
+
+        // Projeção 3D->2D garantindo tracking 0px-jitter das miras SVG sobre os pilares elevados
+        const pA = proj2D(pillars[0].position.clone().add(new THREE.Vector3(0, 0.52, 0)));
+        const pB = proj2D(pillars[3].position.clone().add(new THREE.Vector3(0, 0.64, 0)));
+        hudA.setAttribute("transform", `translate(${pA.x.toFixed(1)} ${pA.y.toFixed(1)}) rotate(${(t * 36).toFixed(1)})`);
+        hudB.setAttribute("transform", `translate(${pB.x.toFixed(1)} ${pB.y.toFixed(1)}) rotate(${(-t * 28).toFixed(1)})`);
+        link1.setAttribute("x1", pA.x.toFixed(1)); link1.setAttribute("y1", pA.y.toFixed(1));
+        link1.setAttribute("x2", pB.x.toFixed(1)); link1.setAttribute("y2", pB.y.toFixed(1));
+        link2.setAttribute("x1", pB.x.toFixed(1)); link2.setAttribute("y1", pB.y.toFixed(1));
+        link2.setAttribute("x2", "540"); link2.setAttribute("y2", "988");
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const renderState = { t: 0 };
+      tl.fromTo(renderState, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(renderState.t) }, 0);
+      tl.fromTo(curtain, { clipPath: "circle(0% at 50% 42%)" }, { clipPath: "circle(158% at 50% 42%)", duration: 0.24, ease: "power3.out" }, 0);
+      tl.fromTo(beltDock, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.25);
+      tl.fromTo(beltFill, { scaleX: 0.08 }, { scaleX: 1, duration: 7.40, ease: "power2.inOut" }, 1.20);
+
+      window.__hf.buildReady["scene-04"] = (async () => {
+        await renderer.compileAsync(scene, camera);
+        renderAt(0);
+        const gl = renderer.getContext();
+        gl.readPixels(540, 960, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+      })();
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-04"] = tl;
+    </script>
+  </div>
+</template>

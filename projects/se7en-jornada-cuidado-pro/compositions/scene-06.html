@@ -1,0 +1,190 @@
+<template id="scene-06-template">
+  <div id="root" data-composition-id="scene-06" data-width="1080" data-height="1920" data-duration="6.80">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #j6-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #2F261A 0%, #1C1813 48%, #141414 88%);
+      }
+      #j6-mg-rig {
+        position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 700px;
+      }
+      #j6-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #j6-fg-dots { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+
+    <div id="j6-curtain">
+      <div id="j6-mg-rig" data-layout-allow-overflow="true">
+        <svg id="j6-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <defs>
+            <linearGradient id="j6-sector-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(42,36,28,0.92)" />
+              <stop offset="100%" stop-color="rgba(22,20,18,0.95)" />
+            </linearGradient>
+            <filter id="j6-rack-blur" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur id="j6-blur-node" stdDeviation="7" />
+            </filter>
+          </defs>
+
+          <!-- Camada externa com rack focus (desfocada durante "só consultas avulsas", nítida após pico 35.08s) -->
+          <g id="j6-outer-layer" filter="url(#j6-rack-blur)">
+            <circle cx="520" cy="700" r="405" fill="none" stroke="rgba(172,148,114,0.18)" stroke-width="1.6" stroke-dasharray="10 10" />
+            <!-- 5 setores radiais arquitetônicos (ref_img_1.jpg) gerados via D3.arc -->
+            <g id="j6-sectors"></g>
+            <!-- Nós orbitais e tangentes rastreadas entre os 5 setores -->
+            <g id="j6-sector-nodes"></g>
+          </g>
+
+          <!-- Onda expansiva dourada no pico global (t=3.42..4.35s local = 34.17..35.10s global) -->
+          <circle id="j6-peak-wave" cx="520" cy="700" r="68" fill="none" stroke="#AC9472" stroke-width="8" opacity="0" />
+
+          <!-- Núcleo central (cubo solitário branco -> centro orbital unificado) -->
+          <g id="j6-center-hub">
+            <circle cx="520" cy="700" r="108" fill="#181715" stroke="#AC9472" stroke-width="2.5" />
+            <rect id="j6-solo-cube" x="478" y="658" width="84" height="84" rx="20" fill="#F1F1EF" stroke="#AC9472" stroke-width="3" />
+            <circle cx="520" cy="700" r="12" fill="#141414" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- FG 1.55x: Partículas bokeh determinísticas mulberry32 em bronze suave (ref_img_1) -->
+      <svg id="j6-fg-dots" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true"></svg>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/d3/d3.min.js"></script>
+    <script>
+      (function () {
+        const DUR = 6.80;
+        const root = document.querySelector('[data-composition-id="scene-06"]');
+        const curtain = root.querySelector("#j6-curtain");
+        const mgRig = root.querySelector("#j6-mg-rig");
+        const sectorsG = root.querySelector("#j6-sectors");
+        const nodesG = root.querySelector("#j6-sector-nodes");
+        const blurNode = root.querySelector("#j6-blur-node");
+        const peakWave = root.querySelector("#j6-peak-wave");
+        const soloCube = root.querySelector("#j6-solo-cube");
+        const fgDots = root.querySelector("#j6-fg-dots");
+
+        const ns = "http://www.w3.org/2000/svg";
+        // PRNG determinístico mulberry32 para bokeh atmosférico fiel à ref_img_1
+        function mulberry32(a) {
+          return function () {
+            let t = a += 0x6D2B79F5;
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+        const rng = mulberry32(7072027);
+        const bokehItems = [];
+        for (let i = 0; i < 18; i++) {
+          const c = document.createElementNS(ns, "circle");
+          const cx = 120 + rng() * 840;
+          const cy = 220 + rng() * 1160;
+          const r = 6 + rng() * 14;
+          c.setAttribute("cx", cx.toFixed(1));
+          c.setAttribute("cy", cy.toFixed(1));
+          c.setAttribute("r", r.toFixed(1));
+          c.setAttribute("fill", "#AC9472");
+          c.setAttribute("opacity", (0.10 + rng() * 0.16).toFixed(2));
+          fgDots.appendChild(c);
+          bokehItems.push({ el: c, x: cx, y: cy, spd: 12 + rng() * 26 });
+        }
+
+        // 5 Setores arquitetônicos com d3.arc() exatamente como ref_img_1.jpg (5 gomos curvos ao redor do núcleo)
+        const arcGen = d3.arc().innerRadius(132).outerRadius(316).cornerRadius(20).padAngle(0.065);
+        const sectorEls = [];
+        const nodeEls = [];
+        for (let i = 0; i < 5; i++) {
+          const a0 = (i * Math.PI * 2) / 5 - Math.PI / 2;
+          const a1 = ((i + 1) * Math.PI * 2) / 5 - Math.PI / 2;
+          const d = arcGen({ startAngle: a0, endAngle: a1 });
+          const p = document.createElementNS(ns, "path");
+          p.setAttribute("d", d);
+          p.setAttribute("transform", "translate(520 700)");
+          p.setAttribute("fill", "url(#j6-sector-fill)");
+          p.setAttribute("stroke", "#AC9472");
+          p.setAttribute("stroke-width", "2.4");
+          sectorsG.appendChild(p);
+          sectorEls.push(p);
+
+          const mid = (a0 + a1) * 0.5;
+          const nr = 236;
+          const nx = 520 + Math.cos(mid - Math.PI / 2 + Math.PI / 2) * nr;
+          // D3 arc angle 0 is 12 o'clock (sin, -cos)
+          const ax = 520 + Math.sin(mid) * nr;
+          const ay = 700 - Math.cos(mid) * nr;
+          const g = document.createElementNS(ns, "g");
+          g.setAttribute("transform", `translate(${ax.toFixed(1)} ${ay.toFixed(1)})`);
+          const ring = document.createElementNS(ns, "circle");
+          ring.setAttribute("r", "24");
+          ring.setAttribute("fill", "#181715");
+          ring.setAttribute("stroke", i === 4 ? "#F1F1EF" : "#AC9472");
+          ring.setAttribute("stroke-width", "2.5");
+          const dot = document.createElementNS(ns, "circle");
+          dot.setAttribute("r", "8");
+          dot.setAttribute("fill", i === 4 ? "#AC9472" : "#F1F1EF");
+          g.append(ring, dot);
+          nodesG.appendChild(g);
+          nodeEls.push(g);
+        }
+
+        function updateOrbital(tRaw) {
+          const t = Math.max(0, Math.min(DUR, tRaw));
+          // 0..3.25s: cubo solitário pulsa com silhueta externa em rack-focus; 3.25s+: pico global abre 5 setores nítidos!
+          const expandU = Math.max(0, Math.min(1, (t - 3.25) / 1.10));
+          const focusBlur = Math.max(0, 6.0 * (1 - Math.min(1, expandU * 1.45)));
+          blurNode.setAttribute("stdDeviation", focusBlur.toFixed(2));
+
+          // Antecipação de isolamento antes de 3.25s e giro suave contínuo após 3.25s
+          const rotAng = t < 3.25 ? Math.sin(t * 2.2) * 3 : (t - 3.25) * 26;
+          sectorsG.setAttribute("transform", `rotate(${rotAng.toFixed(2)} 520 700)`);
+          nodesG.setAttribute("transform", `rotate(${rotAng.toFixed(2)} 520 700)`);
+
+          sectorEls.forEach((el, i) => {
+            const stU = Math.max(0, Math.min(1, (t - (3.20 + i * 0.12)) / 0.68));
+            const c4 = (2 * Math.PI) / 4.2;
+            const sc = stU <= 0 ? 0.72 : 0.72 + 0.28 * (1 + Math.pow(2, -9 * stU) * Math.sin((stU * 10 - 0.75) * c4) * 0.05);
+            el.setAttribute("opacity", (0.28 + 0.72 * Math.min(1, stU * 2.2)).toFixed(2));
+            el.setAttribute("transform", `translate(520 700) scale(${sc.toFixed(3)})`);
+          });
+
+          nodeEls.forEach((g, i) => {
+            const stU = Math.max(0, Math.min(1, (t - (3.35 + i * 0.12)) / 0.62));
+            g.setAttribute("opacity", (0.22 + 0.78 * Math.min(1, stU * 1.8)).toFixed(2));
+          });
+
+          const cubePulse = t < 3.25 ? (1 + Math.sin(t * 5.2) * 0.045) : (1 - expandU * 0.16);
+          soloCube.setAttribute("transform", `translate(520 700) scale(${cubePulse.toFixed(3)}) rotate(${(t * 14).toFixed(1)}) translate(-520 -700)`);
+
+          bokehItems.forEach((b, i) => {
+            const dy = -t * b.spd;
+            b.el.setAttribute("transform", `translate(${(Math.sin(t * 0.8 + i) * 6).toFixed(1)} ${dy.toFixed(1)})`);
+          });
+        }
+
+        updateOrbital(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateOrbital(proxy.t) }, 0);
+
+        // Transição macro da Cena 05
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 42%)" }, { clipPath: "circle(160% at 50% 42%)", duration: 0.28, ease: "power3.out" }, 0);
+
+        // Câmera: close macro em "só consultas avulsas" -> dolly-out explosivo no pico global -> zoom match-cut para Cena 07
+        tl.fromTo(mgRig, { scale: 1.48, rotateZ: -4 }, { scale: 1.56, rotateZ: 2, duration: 3.25, ease: "sine.inOut" }, 0);
+        tl.to(mgRig, { scale: 0.98, rotateZ: 0, duration: 1.35, ease: "power3.out" }, 3.25);
+        tl.to(mgRig, { scale: 1.44, duration: 0.55, ease: "power2.inOut" }, 6.25);
+
+        // Onda de choque no pico global (3.32s = 34.07s)
+        tl.fromTo(peakWave, { attr: { r: 72 }, opacity: 0.95, strokeWidth: 9 }, { attr: { r: 490 }, opacity: 0, strokeWidth: 1.5, duration: 0.95, ease: "power2.out" }, 3.28);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-06"] = tl;
+      })();
+    </script>
+  </div>
+</template>

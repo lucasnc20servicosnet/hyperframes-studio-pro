@@ -1,0 +1,171 @@
+<template id="scene-03-template">
+  <div id="root" data-composition-id="scene-03" data-width="1080" data-height="1920" data-duration="6.15">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #j3-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: #141414;
+      }
+      /* Metade superior clara (#F1F1EF) e inferior obsidiana (#141414) */
+      #j3-top-world {
+        position: absolute; left: 0; top: 0; width: 1080px; height: 740px; overflow: hidden;
+        background: radial-gradient(circle at 50% 62%, #FAF9F6 0%, #E7E6E1 100%);
+      }
+      #j3-bottom-world {
+        position: absolute; left: 0; top: 740px; width: 1080px; height: 1180px; overflow: hidden;
+        background: radial-gradient(circle at 50% 24%, #24201A 0%, #141414 82%);
+      }
+      #j3-horizon-bar {
+        position: absolute; left: 0; top: 731px; width: 1080px; height: 18px;
+        background: linear-gradient(90deg, #262626 0%, #F1F1EF 24%, #AC9472 50%, #F1F1EF 76%, #262626 100%);
+        box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+      }
+      #j3-mg-rig {
+        position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 740px;
+      }
+      #j3-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      /* Portas duplas escovadas de recepção que se abrem em 4.2s revelando o túnel WebGL2 */
+      #j3-door-left, #j3-door-right {
+        position: absolute; top: 0; width: 544px; height: 1920px; pointer-events: none;
+        background: linear-gradient(180deg, #242320 0%, #141414 100%);
+        border: 1.5px solid rgba(172,148,114,0.35);
+      }
+      #j3-door-left { left: -544px; }
+      #j3-door-right { left: 1080px; }
+    </style>
+
+    <div id="j3-curtain">
+      <div id="j3-top-world" data-layout-ignore="true"></div>
+      <div id="j3-bottom-world" data-layout-ignore="true"></div>
+      <div id="j3-horizon-bar" data-layout-ignore="true"></div>
+
+      <!-- MG 1.0x -->
+      <div id="j3-mg-rig" data-layout-allow-overflow="true">
+        <svg id="j3-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <defs>
+            <linearGradient id="j3-metal-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6E6D6A" />
+              <stop offset="50%" stop-color="#F1F1EF" />
+              <stop offset="100%" stop-color="#8C8B87" />
+            </linearGradient>
+            <filter id="j3-shadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#141414" flood-opacity="0.24" />
+            </filter>
+          </defs>
+
+          <!-- Grades BG sutil em ambos os hemisférios -->
+          <g id="j3-bg-lines" stroke="rgba(20,20,20,0.09)" stroke-width="1.2">
+            <line x1="220" y1="0" x2="220" y2="740" /><line x1="540" y1="0" x2="540" y2="740" /><line x1="860" y1="0" x2="860" y2="740" />
+            <line x1="0" y1="420" x2="1080" y2="420" /><line x1="0" y1="580" x2="1080" y2="580" />
+          </g>
+          <g stroke="rgba(241,241,239,0.07)" stroke-width="1.2">
+            <line x1="220" y1="740" x2="220" y2="1920" /><line x1="540" y1="740" x2="540" y2="1920" /><line x1="860" y1="740" x2="860" y2="1920" />
+            <line x1="0" y1="920" x2="1080" y2="920" /><line x1="0" y1="1100" x2="1080" y2="1100" />
+          </g>
+
+          <!-- Hemisfério Superior: 3 quadrados arquitetônicos (ref_img_5) = "oferece consultas" -->
+          <g id="j3-top-trio" filter="url(#j3-shadow)">
+            <rect x="256" y="456" width="128" height="128" rx="14" fill="#F1F1EF" stroke="#D0D0D0" stroke-width="3" />
+            <rect x="696" y="456" width="128" height="128" rx="14" fill="#F1F1EF" stroke="#D0D0D0" stroke-width="3" />
+            <!-- Cubo central elevado inclinado com check geométrico -->
+            <g id="j3-check-tile">
+              <rect x="462" y="426" width="156" height="156" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="4" />
+              <polyline id="j3-check-mark" points="502,506 530,534 584,474" fill="none" stroke="#AC9472" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140" stroke-dashoffset="140" />
+            </g>
+          </g>
+
+          <!-- Hemisfério Inferior: Espinha vertical de 4 soquetes apagados = "não uma jornada completa" -->
+          <line x1="540" y1="740" x2="540" y2="1195" stroke="rgba(208,208,208,0.16)" stroke-width="3" stroke-dasharray="8 10" />
+          <g id="j3-sockets">
+            <circle cx="540" cy="832" r="34" fill="#1C1B19" stroke="rgba(208,208,208,0.28)" stroke-width="2.5" />
+            <circle cx="540" cy="942" r="34" fill="#1C1B19" stroke="rgba(208,208,208,0.24)" stroke-width="2.5" />
+            <circle cx="540" cy="1052" r="34" fill="#1C1B19" stroke="rgba(208,208,208,0.20)" stroke-width="2.5" />
+            <circle cx="540" cy="1162" r="34" fill="#1C1B19" stroke="rgba(208,208,208,0.16)" stroke-width="2.5" />
+          </g>
+
+          <!-- Paquímetro de tracking ligando o módulo superior aos soquetes apagados -->
+          <g id="j3-caliper">
+            <line id="j3-tether" x1="540" y1="582" x2="540" y2="832" stroke="#AC9472" stroke-width="2.5" />
+            <circle id="j3-probe-dot" cx="540" cy="832" r="12" fill="none" stroke="#AC9472" stroke-width="2.8" />
+          </g>
+
+          <!-- Lâminas horizontais de recepção que se abrem em "vai além de recepção" (12.5..15.0s) -->
+          <g id="j3-reception-wings">
+            <rect x="200" y="694" width="320" height="22" rx="11" fill="url(#j3-metal-beam)" opacity="0.92" />
+            <rect x="560" y="694" width="320" height="22" rx="11" fill="url(#j3-metal-beam)" opacity="0.92" />
+          </g>
+        </svg>
+      </div>
+
+      <div id="j3-door-left" data-layout-ignore="true"></div>
+      <div id="j3-door-right" data-layout-ignore="true"></div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) {
+          gsap.registerPlugin(CustomEase);
+          CustomEase.create("se7enLaunch", "M0,0 C0.12,0.88 0.18,1.035 1,1");
+          CustomEase.create("se7enCam", "M0,0 C0.28,0 0.16,1 1,1");
+        }
+        const DUR = 6.15;
+        const root = document.querySelector('[data-composition-id="scene-03"]');
+        const curtain = root.querySelector("#j3-curtain");
+        const mgRig = root.querySelector("#j3-mg-rig");
+        const topWorld = root.querySelector("#j3-top-world");
+        const bottomWorld = root.querySelector("#j3-bottom-world");
+        const horizonBar = root.querySelector("#j3-horizon-bar");
+        const checkTile = root.querySelector("#j3-check-tile");
+        const checkMark = root.querySelector("#j3-check-mark");
+        const sockets = Array.from(root.querySelectorAll("#j3-sockets circle"));
+        const tether = root.querySelector("#j3-tether");
+        const probeDot = root.querySelector("#j3-probe-dot");
+        const wings = Array.from(root.querySelectorAll("#j3-reception-wings rect"));
+        const doorL = root.querySelector("#j3-door-left");
+        const doorR = root.querySelector("#j3-door-right");
+
+        function updateCal(tRaw) {
+          const t = Math.max(0, Math.min(DUR, tRaw));
+          // Sonda desce medindo cada soquete apagado de t=1.25s ("mas não") até t=3.8s
+          const u = Math.max(0, Math.min(1, (t - 1.15) / 2.45));
+          const ease = 1 - Math.pow(1 - u, 2.2);
+          const py = 582 + ease * 580;
+          tether.setAttribute("y2", py.toFixed(1));
+          probeDot.setAttribute("cy", py.toFixed(1));
+          probeDot.setAttribute("r", (11 + Math.sin(t * 5.0) * 2.5).toFixed(1));
+        }
+        updateCal(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateCal(proxy.t) }, 0);
+
+        // Revelação da esquerda para direita casando com a lâmina da Cena 02
+        tl.fromTo(curtain, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.28, ease: "power3.out" }, 0);
+
+        // Tilted vertical travel da câmera descendo pelo eixo ("jornada completa" -> "além de recepção")
+        tl.fromTo(mgRig, { y: 40, rotateX: 8, scale: 0.96 }, { y: -42, rotateX: -3, scale: 1.04, duration: 5.50, ease: "se7enCam" }, 0);
+
+        // Módulo de consulta única dá punch com overshoot em 0.35s ("oferece consultas" 9.28s global)
+        tl.fromTo(checkTile, { rotation: -14, scale: 0.72, svgOrigin: "540 504" }, { rotation: -4, scale: 1.02, duration: 0.65, ease: "se7enLaunch" }, 0.22);
+        tl.fromTo(checkMark, { strokeDashoffset: 140 }, { strokeDashoffset: 0, duration: 0.45, ease: "power3.out" }, 0.38);
+
+        // 4 soquetes pulsam brevemente sem acender
+        tl.fromTo(sockets, { scale: 0.85, opacity: 0.45, transformOrigin: "center" }, { scale: 1, opacity: 0.92, stagger: 0.22, duration: 0.48, ease: "power2.out" }, 1.25);
+
+        // "vai além de recepção" (3.65..6.15s = 12.55..15.05 global): asas se abrem e metades partem revelando o túnel 3D
+        tl.to(wings[0], { x: -240, opacity: 0.15, duration: 0.85, ease: "power3.inOut" }, 3.80);
+        tl.to(wings[1], { x: 240, opacity: 0.15, duration: 0.85, ease: "power3.inOut" }, 3.80);
+        tl.to(topWorld, { y: -760, duration: 0.60, ease: "power3.in" }, 5.48);
+        tl.to(horizonBar, { scaleX: 1.5, opacity: 0, duration: 0.45, ease: "power2.in" }, 5.48);
+        tl.to(bottomWorld, { y: 1200, duration: 0.60, ease: "power3.in" }, 5.48);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-03"] = tl;
+      })();
+    </script>
+  </div>
+</template>

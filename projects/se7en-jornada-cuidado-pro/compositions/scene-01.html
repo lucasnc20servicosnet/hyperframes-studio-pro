@@ -1,0 +1,269 @@
+<template id="scene-01-template">
+  <div id="root" data-composition-id="scene-01" data-width="1080" data-height="1920" data-duration="3.85">
+    <style>
+      * { box-sizing: border-box; }
+      #root {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 40%, #FAF9F6 0%, #F1F1EF 56%, #E1E0DA 100%);
+        perspective: 1400px;
+      }
+      /* Plano BG 0.35x: Grade técnica 3D SE7EN com cruzes + e arcos gigantes ref_img_2 */
+      #j1-bg-rig {
+        position: absolute; left: -240px; top: -220px; width: 1560px; height: 2360px;
+        transform-style: preserve-3d; pointer-events: none;
+      }
+      #j1-grid-svg { width: 100%; height: 100%; }
+      #j1-arcs-svg {
+        position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none;
+      }
+      /* Plano MG 1.0x: Portal arquitetônico em tela cheia + escultura do paciente */
+      #j1-mg-rig {
+        position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 740px;
+      }
+      #j1-stage-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      /* Plano FG 1.55x: barra vertical metálica escovada e marcas ópticas de lente */
+      #j1-fg-rail {
+        position: absolute; right: 42px; top: -60px; width: 44px; height: 2040px;
+        background: linear-gradient(180deg, #F1F1EF 0%, #9A9893 36%, #262626 68%, #B2AFA8 100%);
+        opacity: 0.72; filter: blur(2.4px); pointer-events: none;
+        box-shadow: -12px 0 32px rgba(20,20,20,0.14);
+      }
+      #j1-fg-frame {
+        position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none;
+      }
+    </style>
+
+    <!-- BG 0.35x -->
+    <div id="j1-bg-rig" data-layout-ignore="true">
+      <svg id="j1-grid-svg" viewBox="0 0 1560 2360" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <svg id="j1-arcs-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+      <circle id="j1-arc-outer" cx="540" cy="740" r="590" fill="none" stroke="rgba(208,208,208,0.52)" stroke-width="18" stroke-linecap="round" stroke-dasharray="1950 1760" />
+      <circle id="j1-arc-mid" cx="540" cy="740" r="460" fill="none" stroke="rgba(208,208,208,0.42)" stroke-width="10" stroke-linecap="round" stroke-dasharray="1450 1440" />
+    </svg>
+
+    <!-- MG 1.0x -->
+    <div id="j1-mg-rig" data-layout-allow-overflow="true">
+      <svg id="j1-stage-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <defs>
+          <radialGradient id="j1-portal-glow" cx="50%" cy="46%" r="54%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="68%" stop-color="#ECEBE6" />
+            <stop offset="100%" stop-color="#D7D5CE" />
+          </radialGradient>
+          <linearGradient id="j1-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D4BF9E" />
+            <stop offset="52%" stop-color="#AC9472" />
+            <stop offset="100%" stop-color="#766247" />
+          </linearGradient>
+          <linearGradient id="j1-obsidian-grad" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#343432" />
+            <stop offset="55%" stop-color="#1E1E1D" />
+            <stop offset="100%" stop-color="#141414" />
+          </linearGradient>
+          <filter id="j1-soft-shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="28" stdDeviation="24" flood-color="#141414" flood-opacity="0.22" />
+          </filter>
+        </defs>
+
+        <!-- Piso arquitetônico em perspectiva -->
+        <polygon points="180,1045 900,1045 1030,1220 50,1220" fill="rgba(20,20,20,0.045)" stroke="rgba(20,20,20,0.12)" stroke-width="1.5" />
+        <line x1="540" y1="300" x2="540" y2="1220" stroke="rgba(20,20,20,0.10)" stroke-width="1.4" stroke-dasharray="6 8" />
+
+        <!-- Portal arquitetônico monumental -->
+        <g id="j1-portal" filter="url(#j1-soft-shadow)">
+          <rect x="275" y="340" width="530" height="710" rx="265" fill="url(#j1-portal-glow)" stroke="#D0D0D0" stroke-width="2.5" />
+          <rect x="308" y="373" width="464" height="644" rx="232" fill="#181715" stroke="#AC9472" stroke-width="2.2" />
+          <rect x="336" y="401" width="408" height="588" rx="204" fill="url(#j1-portal-glow)" />
+          <!-- Halo expansivo dourado de transição / satisfação -->
+          <circle id="j1-halo-pulse" cx="540" cy="705" r="140" fill="none" stroke="url(#j1-gold-grad)" stroke-width="6" opacity="0" />
+          <circle id="j1-zoom-ring" cx="540" cy="705" r="228" fill="none" stroke="#AC9472" stroke-width="3.5" opacity="0.88" />
+        </g>
+
+        <!-- Trilha de saída no piso -->
+        <line x1="540" y1="990" x2="540" y2="1185" stroke="#AC9472" stroke-width="3.5" stroke-linecap="round" />
+
+        <!-- Escultura geométrica do paciente (cabeça esférica + busto chanfrado em relevo) -->
+        <g id="j1-subject" filter="url(#j1-soft-shadow)">
+          <ellipse id="j1-subj-shadow" cx="540" cy="968" rx="88" ry="20" fill="rgba(20,20,20,0.22)" />
+          <path d="M448,935 C448,846 490,814 540,814 C590,814 632,846 632,935 L616,955 L464,955 Z" fill="url(#j1-obsidian-grad)" stroke="#AC9472" stroke-width="2.5" />
+          <circle cx="540" cy="738" r="56" fill="url(#j1-obsidian-grad)" stroke="#F1F1EF" stroke-width="2.5" />
+          <circle cx="526" cy="722" r="18" fill="rgba(255,255,255,0.14)" />
+          <!-- Selo dourado de satisfação no peito -->
+          <polygon id="j1-sat-badge" points="540,852 562,874 540,896 518,874" fill="url(#j1-gold-grad)" stroke="#F1F1EF" stroke-width="2" />
+        </g>
+
+        <!-- Sistema de Tracking Procedural vinculado ao sujeito -->
+        <line id="j1-tether" x1="540" y1="738" x2="770" y2="560" stroke="#AC9472" stroke-width="2" stroke-dasharray="6 5" />
+        <g id="j1-reticle">
+          <circle cx="0" cy="0" r="88" fill="none" stroke="#AC9472" stroke-width="2.4" stroke-dasharray="18 10" />
+          <circle cx="0" cy="0" r="108" fill="none" stroke="rgba(20,20,20,0.32)" stroke-width="1.5" />
+          <line x1="-124" y1="0" x2="-96" y2="0" stroke="#141414" stroke-width="2.4" />
+          <line x1="96" y1="0" x2="124" y2="0" stroke="#141414" stroke-width="2.4" />
+          <line x1="0" y1="-124" x2="0" y2="-96" stroke="#141414" stroke-width="2.4" />
+          <line x1="0" y1="96" x2="0" y2="124" stroke="#141414" stroke-width="2.4" />
+        </g>
+        <g id="j1-anchor-chip">
+          <circle cx="0" cy="0" r="24" fill="#141414" stroke="#AC9472" stroke-width="2.5" />
+          <polyline points="-8,0 -2,6 9,-6" fill="none" stroke="#AC9472" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- FG 1.55x -->
+    <div id="j1-fg-rail" data-layout-ignore="true"></div>
+    <svg id="j1-fg-frame" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+      <g id="j1-fg-ticks" stroke="rgba(20,20,20,0.28)" stroke-width="2" fill="none">
+        <line x1="88" y1="300" x2="124" y2="300" /><line x1="88" y1="300" x2="88" y2="336" />
+        <line x1="88" y1="1220" x2="124" y2="1220" /><line x1="88" y1="1220" x2="88" y2="1184" />
+      </g>
+    </svg>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) {
+          gsap.registerPlugin(CustomEase);
+          CustomEase.create("se7enLaunch", "M0,0 C0.12,0.88 0.18,1.035 1,1");
+          CustomEase.create("se7enCam", "M0,0 C0.28,0 0.16,1 1,1");
+        }
+        const DUR = 3.85;
+        const root = document.querySelector('[data-composition-id="scene-01"]');
+        const bgRig = root.querySelector("#j1-bg-rig");
+        const gridSvg = root.querySelector("#j1-grid-svg");
+        const arcOuter = root.querySelector("#j1-arc-outer");
+        const arcMid = root.querySelector("#j1-arc-mid");
+        const mgRig = root.querySelector("#j1-mg-rig");
+        const subject = root.querySelector("#j1-subject");
+        const satBadge = root.querySelector("#j1-sat-badge");
+        const reticle = root.querySelector("#j1-reticle");
+        const tether = root.querySelector("#j1-tether");
+        const anchorChip = root.querySelector("#j1-anchor-chip");
+        const haloPulse = root.querySelector("#j1-halo-pulse");
+        const zoomRing = root.querySelector("#j1-zoom-ring");
+        const fgRail = root.querySelector("#j1-fg-rail");
+        const fgTicks = root.querySelector("#j1-fg-ticks");
+
+        // Gerar malha técnica SE7EN (grade fina + grade principal + cruzes '+')
+        const ns = "http://www.w3.org/2000/svg";
+        const minorG = document.createElementNS(ns, "g");
+        minorG.setAttribute("stroke", "rgba(20,20,20,0.04)");
+        minorG.setAttribute("stroke-width", "1");
+        for (let x = 0; x <= 1560; x += 27) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", x); l.setAttribute("y1", 0); l.setAttribute("x2", x); l.setAttribute("y2", 2360);
+          minorG.appendChild(l);
+        }
+        for (let y = 0; y <= 2360; y += 27) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", 0); l.setAttribute("y1", y); l.setAttribute("x2", 1560); l.setAttribute("y2", y);
+          minorG.appendChild(l);
+        }
+        const majorG = document.createElementNS(ns, "g");
+        majorG.setAttribute("stroke", "rgba(20,20,20,0.13)");
+        majorG.setAttribute("stroke-width", "1.4");
+        const crossG = document.createElementNS(ns, "g");
+        crossG.setAttribute("stroke", "rgba(20,20,20,0.34)");
+        crossG.setAttribute("stroke-width", "1.8");
+        for (let x = 162; x <= 1458; x += 162) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", x); l.setAttribute("y1", 0); l.setAttribute("x2", x); l.setAttribute("y2", 2360);
+          majorG.appendChild(l);
+        }
+        for (let y = 162; y <= 2268; y += 162) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", 0); l.setAttribute("y1", y); l.setAttribute("x2", 1560); l.setAttribute("y2", y);
+          majorG.appendChild(l);
+        }
+        for (let x = 162; x <= 1458; x += 162) {
+          for (let y = 162; y <= 2268; y += 162) {
+            const p = document.createElementNS(ns, "path");
+            p.setAttribute("d", `M${x-8},${y} L${x+8},${y} M${x},${y-8} L${x},${y+8}`);
+            crossG.appendChild(p);
+          }
+        }
+        gridSvg.append(minorG, majorG, crossG);
+
+        // Tracking procedural acoplado ao deslocamento em 5 estágios do sujeito
+        function easeOutOvershoot(u) {
+          if (u <= 0) return 0;
+          if (u >= 1) return 1;
+          const c4 = (2 * Math.PI) / 4.2;
+          return 1 + Math.pow(2, -9 * u) * Math.sin((u * 10 - 0.75) * c4) * 0.04;
+        }
+
+        function updateScene(tRaw) {
+          const t = Math.max(0, Math.min(DUR, tRaw));
+          // 5 estágios do sujeito: t=0..0.22 antecipação (-12px) -> 0.22..2.85 avanço/cruzamento -> 2.85..3.30 estabilização
+          let prog = 0;
+          if (t < 0.22) {
+            prog = -0.05 * Math.sin((t / 0.22) * Math.PI);
+          } else {
+            const u = Math.min(1, (t - 0.22) / 2.60);
+            prog = easeOutOvershoot(u);
+          }
+          const subY = (1 - prog) * -140 + prog * 28;
+          const subScale = 0.78 + prog * 0.26;
+          subject.setAttribute("transform", `translate(540 820) scale(${subScale.toFixed(4)}) translate(-540 ${(-820 + subY).toFixed(2)})`);
+
+          // Coordenada exata rastreada da cabeça (cx=540, cy=738 em espaço local)
+          const headY = 820 + (738 - 820 + subY) * subScale;
+          const headX = 540;
+          const chipX = 768 - prog * 18;
+          const chipY = 556 + Math.sin(t * 1.9) * 8;
+
+          reticle.setAttribute("transform", `translate(${headX.toFixed(1)} ${headY.toFixed(1)}) rotate(${(t * 34).toFixed(1)}) scale(${(0.92 + 0.08 * prog).toFixed(3)})`);
+          anchorChip.setAttribute("transform", `translate(${chipX.toFixed(1)} ${chipY.toFixed(1)}) scale(${Math.min(1.06, Math.max(0.75, 0.75 + prog * 0.30)).toFixed(3)})`);
+          tether.setAttribute("x1", (headX + 64 * subScale).toFixed(1));
+          tether.setAttribute("y1", (headY - 46 * subScale).toFixed(1));
+          tether.setAttribute("x2", (chipX - 20).toFixed(1));
+          tether.setAttribute("y2", (chipY + 14).toFixed(1));
+
+          // Selo "satisfeitos" acende em t=2.85s..3.35s
+          const satU = Math.max(0, Math.min(1, (t - 2.65) / 0.55));
+          const satScale = 0.6 + 0.55 * easeOutOvershoot(satU);
+          satBadge.setAttribute("transform", `translate(540 874) scale(${satScale.toFixed(3)}) rotate(${(satU * 45).toFixed(1)}) translate(-540 -874)`);
+        }
+
+        updateScene(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateScene(proxy.t) }, 0);
+
+        // BG 0.35x: Plano 3D inclinado SE7EN derivando suavemente
+        tl.fromTo(bgRig,
+          { rotateX: 30, rotateY: -9, rotateZ: -11, y: 40, scale: 1.06 },
+          { rotateX: 20, rotateY: 5, rotateZ: -5, y: -32, scale: 1.12, duration: DUR, ease: "sine.inOut" },
+          0
+        );
+        tl.fromTo(arcOuter, { rotation: -22, svgOrigin: "540 740" }, { rotation: 24, duration: DUR, ease: "none" }, 0);
+        tl.fromTo(arcMid, { rotation: 36, svgOrigin: "540 740" }, { rotation: -18, duration: DUR, ease: "none" }, 0);
+
+        // MG 1.0x: Dolly-in suave até 2.95s, depois mergulho acelerado dentro do portal (2.95..3.85s)
+        tl.fromTo(mgRig,
+          { scale: 0.94, rotateY: -5, y: 18 },
+          { scale: 1.08, rotateY: 2, y: -12, duration: 2.95, ease: "se7enCam" },
+          0
+        );
+        tl.to(mgRig, { scale: 4.5, y: 95, duration: 0.90, ease: "power3.in" }, 2.95);
+
+        // Pulso dourado em "satisfeitos" (2.75s)
+        tl.fromTo(haloPulse,
+          { attr: { r: 105 }, opacity: 0.92, strokeWidth: 7 },
+          { attr: { r: 340 }, opacity: 0, strokeWidth: 1.5, duration: 0.70, ease: "power2.out" },
+          2.75
+        );
+        tl.fromTo(zoomRing, { strokeWidth: 3.5 }, { strokeWidth: 18, duration: 0.85, ease: "power2.in" }, 2.95);
+
+        // FG 1.55x parallax oposto mais rápido
+        tl.fromTo(fgRail, { x: 24, y: 50 }, { x: -18, y: -80, duration: DUR, ease: "none" }, 0);
+        tl.fromTo(fgTicks, { x: -14, y: 24 }, { x: 16, y: -36, duration: DUR, ease: "none" }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-01"] = tl;
+      })();
+    </script>
+  </div>
+</template>

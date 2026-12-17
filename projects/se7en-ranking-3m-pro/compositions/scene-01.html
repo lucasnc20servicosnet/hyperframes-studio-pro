@@ -1,0 +1,185 @@
+<template id="scene-01-template">
+  <div id="root" data-composition-id="scene-01" data-width="1080" data-height="1920" data-duration="5.55">
+    <style>
+      * { box-sizing: border-box; }
+      #root {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #282219 0%, #141414 78%);
+      }
+      #r1-webgl { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #r1-hud { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #r1-fg-rail {
+        position: absolute; left: 38px; top: 0; width: 34px; height: 1920px; pointer-events: none;
+        background: linear-gradient(180deg, #F1F1EF 0%, #8E8C87 38%, #1E1E1D 74%, #AC9472 100%);
+        opacity: 0.62; filter: blur(2px);
+      }
+    </style>
+
+    <canvas id="r1-webgl" width="1080" height="1920" data-layout-ignore="true"></canvas>
+
+    <svg id="r1-hud" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow="true">
+      <line id="r1-tether" x1="540" y1="600" x2="540" y2="600" stroke="rgba(172,148,114,0.68)" stroke-width="2.2" stroke-dasharray="7 5" data-layout-ignore="true" />
+      <g id="r1-reticle-top" data-layout-allow-overflow="true">
+        <circle cx="0" cy="0" r="44" fill="none" stroke="#AC9472" stroke-width="2.6" stroke-dasharray="12 7" />
+        <line x1="-62" y1="0" x2="-40" y2="0" stroke="#F1F1EF" stroke-width="2.4" />
+        <line x1="40" y1="0" x2="62" y2="0" stroke="#F1F1EF" stroke-width="2.4" />
+        <circle cx="0" cy="0" r="5" fill="#AC9472" />
+      </g>
+      <g id="r1-reticle-entry" data-layout-allow-overflow="true">
+        <circle cx="0" cy="0" r="32" fill="none" stroke="#F1F1EF" stroke-width="2.2" />
+        <circle cx="0" cy="0" r="6" fill="#AC9472" />
+      </g>
+      <!-- Íris de mergulho no degrau #5 aos 4.8..5.55s -->
+      <circle id="r1-dive-iris" cx="300" cy="840" r="18" fill="#F1F1EF" opacity="0" data-layout-ignore="true" />
+    </svg>
+
+    <div id="r1-fg-rail" data-layout-ignore="true"></div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script type="module">
+      import * as THREE from "./assets/vendor/three/three.module.js";
+
+      const DUR = 5.55;
+      const root = document.querySelector('[data-composition-id="scene-01"]');
+      const canvas = root.querySelector("#r1-webgl");
+      const tether = root.querySelector("#r1-tether");
+      const retTop = root.querySelector("#r1-reticle-top");
+      const retEntry = root.querySelector("#r1-reticle-entry");
+      const diveIris = root.querySelector("#r1-dive-iris");
+      const fgRail = root.querySelector("#r1-fg-rail");
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+      renderer.setSize(1080, 1920, false);
+      renderer.setPixelRatio(1);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, 1080 / 1920, 0.1, 80);
+
+      const key = new THREE.DirectionalLight(0xfaf5ec, 3.1);
+      key.position.set(4, 7, 6);
+      const rim = new THREE.DirectionalLight(0xac9472, 2.7);
+      rim.position.set(-5, 2, -2);
+      scene.add(key, rim, new THREE.AmbientLight(0x4e483d, 1.4));
+
+      const grid = new THREE.GridHelper(16, 20, 0xac9472, 0x2c2924);
+      grid.position.set(0, 0.15, -1.0);
+      scene.add(grid);
+
+      const porcelainMat = new THREE.MeshStandardMaterial({ color: 0xf1f1ef, metalness: 0.16, roughness: 0.34 });
+      const graphiteMat = new THREE.MeshStandardMaterial({ color: 0x2d2c29, metalness: 0.55, roughness: 0.48 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xac9472, metalness: 0.80, roughness: 0.36 });
+
+      const monument = new THREE.Group();
+      scene.add(monument);
+
+      // 5 monumentos escalonados robustos ocupando largura nobre dentro da zona segura
+      const specs = [
+        { x: -0.88, z: -0.32, h: 0.78, mat: graphiteMat, delay: 0.05 },
+        { x: -0.44, z: -0.16, h: 1.14, mat: porcelainMat, delay: 0.16 },
+        { x:  0.00, z:  0.00, h: 1.52, mat: porcelainMat, delay: 0.28 },
+        { x:  0.44, z: -0.16, h: 1.92, mat: graphiteMat, delay: 0.42 },
+        { x:  0.88, z: -0.32, h: 2.34, mat: goldMat, delay: 0.56 }
+      ];
+
+      const pillars = specs.map((sp) => {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.36, sp.h, 0.36), sp.mat);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.065, 0.42), goldMat);
+        cap.position.set(0, sp.h * 0.5 + 0.032, 0);
+        g.add(body, cap);
+        g.position.set(sp.x, 0.15 + sp.h * 0.5, sp.z);
+        monument.add(g);
+        return { g, spec: sp };
+      });
+
+      const crown = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), goldMat);
+      monument.add(crown);
+
+      const portalRing5 = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.024, 14, 48), porcelainMat);
+      portalRing5.position.set(-0.88, 0.58, -0.10);
+      monument.add(portalRing5);
+
+      function proj2D(v) {
+        const p = v.clone().project(camera);
+        return { x: (p.x * 0.5 + 0.5) * 1080, y: (-p.y * 0.5 + 0.5) * 1920 };
+      }
+
+      function renderAt(tRaw) {
+        const t = Math.max(0, Math.min(DUR, tRaw));
+        // 0..4.55s: rasante heroico para revelar todas as 5 torres; 4.55..5.55s: mergulho no pilar #5
+        const uHero = Math.min(1, t / 4.4);
+        const eHero = 1 - Math.pow(1 - uHero, 3);
+        const uDive = Math.max(0, Math.min(1, (t - 4.55) / 1.0));
+        const eDive = uDive * uDive * (3 - 2 * uDive);
+
+        const baseCamX = -0.32 + 0.36 * eHero;
+        const baseCamY = 0.85 + 1.15 * eHero;
+        const baseCamZ = 6.95 - 0.85 * eHero;
+
+        camera.position.set(
+          baseCamX * (1 - eDive) + (-0.88) * eDive,
+          baseCamY * (1 - eDive) + 0.60 * eDive,
+          baseCamZ * (1 - eDive) + 1.42 * eDive
+        );
+        camera.lookAt(
+          0 * (1 - eDive) + (-0.88) * eDive,
+          (1.18 + 0.22 * eHero) * (1 - eDive) + 0.58 * eDive,
+          -0.2 * (1 - eDive) + (-0.32) * eDive
+        );
+        camera.updateMatrixWorld();
+
+        pillars.forEach(({ g, spec }, i) => {
+          const u = Math.max(0, Math.min(1, (t - spec.delay) / 0.90));
+          const c4 = (2 * Math.PI) / 4.2;
+          const sc = u <= 0 ? 0.08 : (0.08 + 0.92 * (1 + Math.pow(2, -9 * u) * Math.sin((u * 10 - 0.75) * c4) * 0.04));
+          g.scale.y = sc;
+          g.position.y = 0.15 + (spec.h * sc) * 0.5;
+          g.rotation.y = (1 - eHero) * -0.18 + t * 0.12 + i * 0.04;
+        });
+
+        const crownU = Math.max(0, Math.min(1, (t - 0.95) / 1.2));
+        crown.position.set(0.88, 0.15 + 2.34 * pillars[4].g.scale.y + 0.38 + Math.sin(t * 2.5) * 0.04, -0.32);
+        crown.scale.setScalar(Math.max(0.05, 1 - Math.pow(1 - crownU, 3)));
+        crown.rotation.y = t * 1.2;
+
+        portalRing5.rotation.z = t * 0.9;
+
+        renderer.render(scene, camera);
+
+        const pTop = proj2D(crown.getWorldPosition(new THREE.Vector3()));
+        const p5 = proj2D(portalRing5.getWorldPosition(new THREE.Vector3()));
+        retTop.setAttribute("transform", `translate(${pTop.x.toFixed(1)} ${pTop.y.toFixed(1)}) rotate(${(t * 42).toFixed(1)})`);
+        retEntry.setAttribute("transform", `translate(${p5.x.toFixed(1)} ${p5.y.toFixed(1)}) rotate(${(-t * 30).toFixed(1)})`);
+        tether.setAttribute("x1", pTop.x.toFixed(1)); tether.setAttribute("y1", pTop.y.toFixed(1));
+        tether.setAttribute("x2", p5.x.toFixed(1)); tether.setAttribute("y2", p5.y.toFixed(1));
+
+        // Íris expande de dentro do anel #5 nos últimos 0.48s ("Em quinto lugar")
+        const irisU = Math.max(0, Math.min(1, (t - 5.05) / 0.50));
+        diveIris.setAttribute("cx", p5.x.toFixed(1));
+        diveIris.setAttribute("cy", p5.y.toFixed(1));
+        diveIris.setAttribute("r", (18 + Math.pow(irisU, 2) * 1400).toFixed(1));
+        diveIris.setAttribute("opacity", irisU > 0 ? Math.min(1, irisU * 2.4).toFixed(2) : "0");
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const proxy = { t: 0 };
+      tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(proxy.t) }, 0);
+      tl.fromTo(fgRail, { y: 80 }, { y: -90, duration: DUR, ease: "none" }, 0);
+
+      window.__hf.buildReady["scene-01"] = (async () => {
+        await renderer.compileAsync(scene, camera);
+        renderAt(0);
+        const gl = renderer.getContext();
+        gl.readPixels(540, 960, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+      })();
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-01"] = tl;
+    </script>
+  </div>
+</template>

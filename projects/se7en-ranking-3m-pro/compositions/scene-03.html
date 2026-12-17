@@ -1,0 +1,134 @@
+<template id="scene-03-template">
+  <div id="root" data-composition-id="scene-03" data-width="1080" data-height="1920" data-duration="11.35">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #r3-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #241F18 0%, #141414 80%);
+      }
+      #r3-bg { position: absolute; left: -200px; top: -180px; width: 1480px; height: 2280px; pointer-events: none; }
+      #r3-mg-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 760px; }
+      #r3-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #r3-blade {
+        position: absolute; left: 1080px; top: 0; width: 1120px; height: 1920px; pointer-events: none;
+        background: linear-gradient(90deg, #F1F1EF 0%, #AC9472 5%, #262626 14%, #141414 100%);
+      }
+    </style>
+
+    <div id="r3-curtain">
+      <svg id="r3-bg" viewBox="0 0 1480 2280" data-layout-ignore="true">
+        <g stroke="rgba(241,241,239,0.06)" stroke-width="1.4" fill="none">
+          <line x1="0" y1="420" x2="1480" y2="420" /><line x1="0" y1="740" x2="1480" y2="740" /><line x1="0" y1="1060" x2="1480" y2="1060" />
+          <line x1="340" y1="0" x2="340" y2="2280" /><line x1="740" y1="0" x2="740" y2="2280" /><line x1="1140" y1="0" x2="1140" y2="2280" />
+        </g>
+      </svg>
+
+      <div id="r3-mg-rig" data-layout-allow-overflow="true">
+        <svg id="r3-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <line x1="110" y1="740" x2="910" y2="740" stroke="rgba(208,208,208,0.18)" stroke-width="2" stroke-dasharray="10 8" />
+
+          <!-- Viga principal da balança em largura total da zona segura (680px) -->
+          <polygon points="510,740 474,820 546,820" fill="#AC9472" />
+          <rect x="466" y="820" width="88" height="22" rx="8" fill="#262626" stroke="#AC9472" stroke-width="2" />
+
+          <g id="r3-beam-rig">
+            <line x1="170" y1="740" x2="850" y2="740" stroke="#F1F1EF" stroke-width="9" stroke-linecap="round" />
+            <!-- Prato esquerdo (sobrecarregado em "empresa desorganizada") -->
+            <rect x="135" y="756" width="120" height="22" rx="8" fill="#262626" stroke="#D0D0D0" stroke-width="2.5" />
+            <!-- Prato direito (lucro real) -->
+            <rect x="765" y="756" width="120" height="22" rx="8" fill="#AC9472" stroke="#F1F1EF" stroke-width="2.5" />
+          </g>
+
+          <!-- Blocos e esferas que se desalinham e caem após 3.8s ("não saber onde o dinheiro está") -->
+          <g id="r3-weights"></g>
+          <g id="r3-reticle">
+            <circle cx="0" cy="0" r="38" fill="none" stroke="#AC9472" stroke-width="2.4" stroke-dasharray="9 6" />
+            <circle cx="0" cy="0" r="5" fill="#AC9472" />
+          </g>
+        </svg>
+      </div>
+
+      <div id="r3-blade" data-layout-ignore="true"></div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const DUR = 11.35;
+        const root = document.querySelector('[data-composition-id="scene-03"]');
+        const curtain = root.querySelector("#r3-curtain");
+        const bg = root.querySelector("#r3-bg");
+        const mgRig = root.querySelector("#r3-mg-rig");
+        const beamRig = root.querySelector("#r3-beam-rig");
+        const weightsG = root.querySelector("#r3-weights");
+        const reticle = root.querySelector("#r3-reticle");
+        const blade = root.querySelector("#r3-blade");
+
+        const ns = "http://www.w3.org/2000/svg";
+        const specs = [
+          { x0: 195, y0: 716, isLeft: true, r: 22, gold: false },
+          { x0: 235, y0: 676, isLeft: true, r: 18, gold: false },
+          { x0: 170, y0: 668, isLeft: true, r: 20, gold: false },
+          { x0: 825, y0: 716, isLeft: false, r: 24, gold: true },
+          { x0: 825, y0: 668, isLeft: false, r: 18, gold: true }
+        ];
+        const nodes = specs.map((s) => {
+          const c = document.createElementNS(ns, "circle");
+          c.setAttribute("r", String(s.r));
+          c.setAttribute("fill", s.gold ? "#AC9472" : "#262626");
+          c.setAttribute("stroke", s.gold ? "#F1F1EF" : "#D0D0D0");
+          c.setAttribute("stroke-width", "2.6");
+          weightsG.appendChild(c);
+          return c;
+        });
+
+        function updateScale(tRaw) {
+          const t = Math.max(0, Math.min(DUR, tRaw));
+          // 0..3.65s: equilibra ("ponto de equilíbrio / sobra de lucro" 13.95..17.60 global)
+          // 3.65..11.35s: colapso gradual de assimetria e dispersão ("empresa desorganizada")
+          let tilt = 0;
+          if (t < 3.65) {
+            tilt = Math.sin(t * 2.6) * (1 - t / 3.65) * 12;
+          } else {
+            const u = Math.min(1, (t - 3.65) / 2.2);
+            const e = 1 - Math.pow(1 - u, 2);
+            tilt = -21 * e + Math.sin((t - 3.65) * 3.1) * 3.5;
+          }
+          beamRig.setAttribute("transform", `rotate(${tilt.toFixed(2)} 510 740)`);
+
+          const rad = (tilt * Math.PI) / 180;
+          const chaos = Math.max(0, Math.min(1, (t - 4.2) / 5.0));
+
+          specs.forEach((s, i) => {
+            const dx = s.x0 - 510;
+            const dy = s.y0 - 740;
+            const rx = 510 + dx * Math.cos(rad) - dy * Math.sin(rad);
+            const ry = 740 + dx * Math.sin(rad) + dy * Math.cos(rad);
+            const scatterX = (s.isLeft ? -1 : 1) * chaos * (40 + i * 28) * Math.sin(t * 1.4 + i);
+            const scatterY = chaos * chaos * (110 + i * 38);
+            nodes[i].setAttribute("cx", (rx + scatterX).toFixed(1));
+            nodes[i].setAttribute("cy", (ry + scatterY).toFixed(1));
+          });
+
+          // Retícula trava no braço direito da viga
+          const rightX = 510 + 340 * Math.cos(rad);
+          const rightY = 740 + 340 * Math.sin(rad);
+          reticle.setAttribute("transform", `translate(${rightX.toFixed(1)} ${rightY.toFixed(1)}) rotate(${(t * 36).toFixed(1)})`);
+        }
+        updateScale(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateScale(proxy.t) }, 0);
+        tl.fromTo(curtain, { clipPath: "inset(50% 0 50% 0)" }, { clipPath: "inset(0% 0 0% 0)", duration: 0.30, ease: "power3.out" }, 0);
+        tl.fromTo(bg, { x: 20, y: 0 }, { x: -70, y: 40, duration: DUR, ease: "none" }, 0);
+        tl.fromTo(mgRig, { scale: 0.96, rotateY: -6 }, { scale: 1.05, rotateY: 5, duration: 10.6, ease: "sine.inOut" }, 0);
+        tl.fromTo(blade, { x: 0 }, { x: -1120, duration: 0.35, ease: "power3.in" }, 11.00);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-03"] = tl;
+      })();
+    </script>
+  </div>
+</template>

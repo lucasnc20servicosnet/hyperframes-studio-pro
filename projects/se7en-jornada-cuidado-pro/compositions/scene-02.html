@@ -1,0 +1,215 @@
+<template id="scene-02-template">
+  <div id="root" data-composition-id="scene-02" data-width="1080" data-height="1920" data-duration="5.65">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #j2-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 46% 42%, #241F18 0%, #141414 78%);
+      }
+      #j2-bg-rig {
+        position: absolute; left: -240px; top: -200px; width: 1560px; height: 2320px; pointer-events: none;
+      }
+      #j2-mg-rig {
+        position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 720px;
+      }
+      #j2-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      /* Plano FG 1.55x + lâmina vertical metálica escovada de transição */
+      #j2-fg-columns {
+        position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none;
+      }
+      #j2-wipe-blade {
+        position: absolute; top: -40px; left: 1100px; width: 1180px; height: 2000px; pointer-events: none;
+        background: linear-gradient(90deg, #F1F1EF 0%, #AC9472 6%, #262626 16%, #141414 100%);
+        box-shadow: -32px 0 64px rgba(0,0,0,0.8);
+      }
+    </style>
+
+    <div id="j2-curtain">
+      <!-- BG 0.35x -->
+      <svg id="j2-bg-rig" viewBox="0 0 1560 2320" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <g stroke="rgba(241,241,239,0.06)" stroke-width="1.4" fill="none">
+          <line x1="0" y1="420" x2="1560" y2="420" />
+          <line x1="0" y1="740" x2="1560" y2="740" />
+          <line x1="0" y1="1060" x2="1560" y2="1060" />
+          <line x1="280" y1="0" x2="280" y2="2320" />
+          <line x1="560" y1="0" x2="560" y2="2320" />
+          <line x1="840" y1="0" x2="840" y2="2320" />
+          <line x1="1120" y1="0" x2="1120" y2="2320" />
+        </g>
+        <g stroke="rgba(172,148,114,0.16)" stroke-width="1.8">
+          <path d="M552,740 L568,740 M560,732 L560,748" />
+          <path d="M832,740 L848,740 M840,732 L840,748" />
+          <path d="M552,1060 L568,1060 M560,1052 L560,1068" />
+          <path d="M832,1060 L848,1060 M840,1052 L840,1068" />
+        </g>
+      </svg>
+
+      <!-- MG 1.0x -->
+      <div id="j2-mg-rig" data-layout-allow-overflow="true">
+        <svg id="j2-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <defs>
+            <linearGradient id="j2-rail-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6F5B40" />
+              <stop offset="65%" stop-color="#AC9472" />
+              <stop offset="100%" stop-color="#F1F1EF" />
+            </linearGradient>
+            <radialGradient id="j2-sphere-grad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="65%" stop-color="#E4E2DC" />
+              <stop offset="100%" stop-color="#9A968E" />
+            </radialGradient>
+            <linearGradient id="j2-abyss-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="rgba(172,148,114,0.16)" />
+              <stop offset="100%" stop-color="rgba(20,20,20,0)" />
+            </linearGradient>
+          </defs>
+
+          <!-- Abismo escuro à direita da fratura -->
+          <rect x="478" y="840" width="440" height="580" fill="url(#j2-abyss-grad)" opacity="0.55" />
+
+          <!-- Trilho sólido até a fratura brusca em x=478 ("sem perspectiva de retorno") -->
+          <path d="M96,842 L478,842 L462,866 L96,866 Z" fill="#262626" stroke="#AC9472" stroke-width="2" />
+          <line x1="96" y1="842" x2="478" y2="842" stroke="url(#j2-rail-grad)" stroke-width="5" stroke-linecap="round" />
+          <!-- Estilhaços arquitetônicos na borda da fratura -->
+          <g id="j2-shards" fill="#262626" stroke="#AC9472" stroke-width="1.6">
+            <polygon points="478,842 504,852 486,872" />
+            <polygon points="494,884 514,892 500,906" />
+          </g>
+
+          <!-- 3 arcos fantasma tracejados suspensos no vazio em profundidade Z -->
+          <g id="j2-ghost-arches" fill="none">
+            <circle id="j2-g1" cx="615" cy="810" r="58" stroke="rgba(208,208,208,0.34)" stroke-width="2.4" stroke-dasharray="10 8" />
+            <circle id="j2-g2" cx="735" cy="775" r="46" stroke="rgba(208,208,208,0.22)" stroke-width="2.0" stroke-dasharray="8 8" />
+            <circle id="j2-g3" cx="838" cy="746" r="34" stroke="rgba(208,208,208,0.14)" stroke-width="1.6" stroke-dasharray="6 8" />
+          </g>
+
+          <!-- Linha de cota rastreada medindo o vão desconectado -->
+          <g id="j2-caliper" opacity="0.9">
+            <line id="j2-cal-line" x1="446" y1="808" x2="838" y2="808" stroke="rgba(172,148,114,0.75)" stroke-width="2.2" stroke-dasharray="7 6" />
+            <line id="j2-cal-left" x1="446" y1="786" x2="446" y2="830" stroke="#F1F1EF" stroke-width="2.4" />
+            <line id="j2-cal-right" x1="838" y1="786" x2="838" y2="830" stroke="#AC9472" stroke-width="2.4" />
+          </g>
+
+          <!-- Esfera-paciente com colar orbital e tracking reticle vinculado -->
+          <g id="j2-sphere-rig">
+            <circle cx="0" cy="0" r="44" fill="url(#j2-sphere-grad)" stroke="#AC9472" stroke-width="3" />
+            <circle cx="0" cy="0" r="14" fill="#141414" />
+            <circle id="j2-shock-ring" cx="0" cy="0" r="64" fill="none" stroke="#AC9472" stroke-width="3" opacity="0" />
+          </g>
+
+          <g id="j2-reticle">
+            <circle cx="0" cy="0" r="70" fill="none" stroke="#AC9472" stroke-width="2.4" stroke-dasharray="14 8" />
+            <line x1="-92" y1="0" x2="-74" y2="0" stroke="#F1F1EF" stroke-width="2.5" />
+            <line x1="74" y1="0" x2="92" y2="0" stroke="#F1F1EF" stroke-width="2.5" />
+            <line x1="0" y1="-92" x2="0" y2="-74" stroke="#F1F1EF" stroke-width="2.5" />
+            <line x1="0" y1="74" x2="0" y2="92" stroke="#F1F1EF" stroke-width="2.5" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- FG 1.55x -->
+      <svg id="j2-fg-columns" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <rect x="64" y="240" width="22" height="1060" rx="11" fill="#262626" opacity="0.52" />
+        <rect x="974" y="180" width="34" height="1180" rx="17" fill="#262626" opacity="0.45" />
+      </svg>
+
+      <!-- Lâmina vertical metálica escovada para Object Wipe (02 -> 03) -->
+      <div id="j2-wipe-blade" data-layout-ignore="true"></div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        if (window.CustomEase) {
+          gsap.registerPlugin(CustomEase);
+          CustomEase.create("se7enSnap", "M0,0 C0.16,0.96 0.24,1 1,1");
+          CustomEase.create("se7enExit", "M0,0 C0.48,0 0.85,0.28 1,1");
+        }
+        const DUR = 5.65;
+        const root = document.querySelector('[data-composition-id="scene-02"]');
+        const curtain = root.querySelector("#j2-curtain");
+        const bgRig = root.querySelector("#j2-bg-rig");
+        const mgRig = root.querySelector("#j2-mg-rig");
+        const fgCols = root.querySelector("#j2-fg-columns");
+        const sphereRig = root.querySelector("#j2-sphere-rig");
+        const reticle = root.querySelector("#j2-reticle");
+        const shockRing = root.querySelector("#j2-shock-ring");
+        const shards = root.querySelector("#j2-shards");
+        const g1 = root.querySelector("#j2-g1");
+        const g2 = root.querySelector("#j2-g2");
+        const g3 = root.querySelector("#j2-g3");
+        const calLeft = root.querySelector("#j2-cal-left");
+        const calLine = root.querySelector("#j2-cal-line");
+        const wipeBlade = root.querySelector("#j2-wipe-blade");
+
+        function updateMotion(tRaw) {
+          const t = Math.max(0, Math.min(DUR, tRaw));
+          // t=0..0.48 (3.55..4.03 global): esfera desliza até x=446 e freia bruscamente na fratura!
+          let sx = 446;
+          let sy = 796;
+          if (t < 0.55) {
+            const u = t / 0.55;
+            const e = 1 - Math.pow(1 - u, 3);
+            sx = 158 + e * 296;
+          } else if (t < 1.15) {
+            // Rebound/overshoot controlado na beira do abismo (4.10..4.70 global)
+            const u = (t - 0.55) / 0.60;
+            sx = 454 - Math.sin(u * Math.PI) * 14 - u * 8;
+            sy = 796 + Math.sin(u * Math.PI * 2) * 3;
+          } else {
+            // Micro-tensão contínua à beira do abismo
+            sx = 446 + Math.sin((t - 1.15) * 1.8) * 3.5;
+            sy = 796 + Math.cos((t - 1.15) * 2.2) * 2;
+          }
+
+          sphereRig.setAttribute("transform", `translate(${sx.toFixed(1)} ${sy.toFixed(1)})`);
+          reticle.setAttribute("transform", `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${(t * 28).toFixed(1)})`);
+
+          // Paquímetro travado à coordenada exata da esfera
+          calLeft.setAttribute("x1", (sx + 2).toFixed(1));
+          calLeft.setAttribute("x2", (sx + 2).toFixed(1));
+          calLine.setAttribute("x1", (sx + 2).toFixed(1));
+
+          // Estilhaços desabam lentamente no abismo após 0.48s
+          const fallU = Math.max(0, Math.min(1, (t - 0.48) / 2.2));
+          shards.setAttribute("transform", `translate(${(fallU * 14).toFixed(1)} ${(fallU * fallU * 185).toFixed(1)}) rotate(${(fallU * 24).toFixed(1)} 490 860)`);
+          shards.setAttribute("opacity", (1 - fallU * 0.72).toFixed(2));
+
+          // Arcos fantasma derivam em profundidade
+          const ghostPulse = Math.sin(t * 1.6);
+          g1.setAttribute("transform", `translate(${(ghostPulse * 4).toFixed(1)} ${(Math.cos(t * 1.3) * 5).toFixed(1)})`);
+          g2.setAttribute("transform", `translate(${(ghostPulse * 7).toFixed(1)} ${(Math.sin(t * 1.1) * 7).toFixed(1)})`);
+          g3.setAttribute("transform", `translate(${(ghostPulse * 10).toFixed(1)} ${(Math.cos(t * 0.9) * 9).toFixed(1)})`);
+        }
+
+        updateMotion(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateMotion(proxy.t) }, 0);
+
+        // Entrada por íris centrada exatamente no anel do portal da Cena 01 (540, 740 = 50% 38.5%)
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 38.5%)" }, { clipPath: "circle(160% at 50% 38.5%)", duration: 0.30, ease: "power3.out" }, 0);
+
+        // Câmera: acompanhamento lateral -> pullback vertigo expondo o abismo (0.55..5.20s)
+        tl.fromTo(mgRig, { x: 80, scale: 1.12, rotateY: 5 }, { x: 0, scale: 1.04, rotateY: 0, duration: 0.65, ease: "power3.out" }, 0);
+        tl.to(mgRig, { x: -24, scale: 0.93, rotateY: -6, duration: 4.55, ease: "power2.inOut" }, 0.65);
+
+        // Onda de choque no momento da ruptura ("mas sem")
+        tl.fromTo(shockRing, { attr: { r: 44 }, opacity: 0.95 }, { attr: { r: 165 }, opacity: 0, duration: 0.68, ease: "power2.out" }, 0.48);
+
+        // Parallax BG 0.35x e FG 1.55x
+        tl.fromTo(bgRig, { x: 26, y: 0 }, { x: -48, y: 24, duration: DUR, ease: "none" }, 0);
+        tl.fromTo(fgCols, { x: 110 }, { x: -90, duration: DUR, ease: "none" }, 0);
+
+        // Transição 02 -> 03: Lâmina vertical metálica varrendo da direita para esquerda (5.28..5.65s)
+        tl.fromTo(wipeBlade, { x: 0 }, { x: -1160, duration: 0.36, ease: "se7enExit" }, 5.29);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-02"] = tl;
+      })();
+    </script>
+  </div>
+</template>

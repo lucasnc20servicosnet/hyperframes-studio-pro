@@ -1,0 +1,270 @@
+<template id="scene-05-template">
+  <div id="root" data-composition-id="scene-05" data-width="1080" data-height="1920" data-duration="7.05">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #j5-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 44%, #FAF9F6 0%, #F1F1EF 58%, #E2E1DC 100%);
+      }
+      #j5-bg-rig {
+        position: absolute; left: -240px; top: -220px; width: 1560px; height: 2360px;
+        transform-style: preserve-3d; pointer-events: none;
+      }
+      #j5-mg-rig {
+        position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 760px;
+      }
+      #j5-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #j5-fg-bar {
+        position: absolute; left: 32px; top: -40px; width: 32px; height: 2000px;
+        background: linear-gradient(180deg, #F1F1EF 0%, #9E9C96 42%, #262626 78%, #AC9472 100%);
+        opacity: 0.65; filter: blur(2.2px); pointer-events: none;
+      }
+    </style>
+
+    <div id="j5-curtain">
+      <!-- BG 0.35x: Malha técnica 3D SE7EN inclinada -->
+      <div id="j5-bg-rig" data-layout-ignore="true">
+        <svg id="j5-grid-svg" viewBox="0 0 1560 2360" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <!-- MG 1.0x: Cascata diagonal de 5 módulos escultóricos distintos conectados por D3/SVG -->
+      <div id="j5-mg-rig" data-layout-allow-overflow="true">
+        <svg id="j5-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <defs>
+            <linearGradient id="j5-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D4BF9E" />
+              <stop offset="55%" stop-color="#AC9472" />
+              <stop offset="100%" stop-color="#766247" />
+            </linearGradient>
+            <filter id="j5-shadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#141414" flood-opacity="0.18" />
+            </filter>
+          </defs>
+
+          <!-- Arcos concêntricos de arquitetura SE7EN ao fundo -->
+          <circle cx="510" cy="760" r="460" fill="none" stroke="rgba(208,208,208,0.52)" stroke-width="10" stroke-linecap="round" stroke-dasharray="1400 1500" />
+          <circle cx="510" cy="760" r="340" fill="none" stroke="rgba(172,148,114,0.22)" stroke-width="3" stroke-dasharray="12 10" />
+
+          <!-- Eixo guia tracejado diagonal atravessando a zona segura -->
+          <path d="M 190,1080 L 760,440" fill="none" stroke="rgba(20,20,20,0.14)" stroke-width="2.5" stroke-dasharray="8 8" />
+
+          <!-- Cabos Bézier dinâmicos recalculados quadro a quadro -->
+          <g id="j5-conduits" fill="none" stroke-linecap="round"></g>
+
+          <!-- 5 Módulos Escultóricos em posições distintas (sem cartões repetidos) -->
+          <g id="j5-modules" filter="url(#j5-shadow)"></g>
+
+          <!-- Retícula de acoplamento seguindo o módulo ativo -->
+          <g id="j5-reticle">
+            <circle cx="0" cy="0" r="72" fill="none" stroke="#AC9472" stroke-width="2.4" stroke-dasharray="14 8" />
+            <circle cx="0" cy="0" r="88" fill="none" stroke="rgba(20,20,20,0.24)" stroke-width="1.5" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- FG 1.55x -->
+      <div id="j5-fg-bar" data-layout-ignore="true"></div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/d3/d3.min.js"></script>
+    <script>
+      (function () {
+        const DUR = 7.05;
+        const root = document.querySelector('[data-composition-id="scene-05"]');
+        const curtain = root.querySelector("#j5-curtain");
+        const bgRig = root.querySelector("#j5-bg-rig");
+        const gridSvg = root.querySelector("#j5-grid-svg");
+        const mgRig = root.querySelector("#j5-mg-rig");
+        const fgBar = root.querySelector("#j5-fg-bar");
+        const conduitsG = root.querySelector("#j5-conduits");
+        const modulesG = root.querySelector("#j5-modules");
+        const reticle = root.querySelector("#j5-reticle");
+
+        const ns = "http://www.w3.org/2000/svg";
+        const gMinor = document.createElementNS(ns, "g");
+        gMinor.setAttribute("stroke", "rgba(20,20,20,0.038)");
+        for (let x = 0; x <= 1560; x += 27) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", x); l.setAttribute("y1", 0); l.setAttribute("x2", x); l.setAttribute("y2", 2360);
+          gMinor.appendChild(l);
+        }
+        for (let y = 0; y <= 2360; y += 27) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", 0); l.setAttribute("y1", y); l.setAttribute("x2", 1560); l.setAttribute("y2", y);
+          gMinor.appendChild(l);
+        }
+        const gMajor = document.createElementNS(ns, "g");
+        gMajor.setAttribute("stroke", "rgba(20,20,20,0.12)");
+        gMajor.setAttribute("stroke-width", "1.4");
+        const gCross = document.createElementNS(ns, "g");
+        gCross.setAttribute("stroke", "rgba(20,20,20,0.34)");
+        gCross.setAttribute("stroke-width", "1.8");
+        for (let x = 162; x <= 1458; x += 162) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", x); l.setAttribute("y1", 0); l.setAttribute("x2", x); l.setAttribute("y2", 2360);
+          gMajor.appendChild(l);
+          for (let y = 162; y <= 2268; y += 162) {
+            const p = document.createElementNS(ns, "path");
+            p.setAttribute("d", `M${x-8},${y} L${x+8},${y} M${x},${y-8} L${x},${y+8}`);
+            gCross.appendChild(p);
+          }
+        }
+        for (let y = 162; y <= 2268; y += 162) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", 0); l.setAttribute("y1", y); l.setAttribute("x2", 1560); l.setAttribute("y2", y);
+          gMajor.appendChild(l);
+        }
+        gridSvg.append(gMinor, gMajor, gCross);
+
+        // 5 alvos ao longo da cascata diagonal dentro da zona segura universal (x:180..750, y:430..1080)
+        const targets = [
+          { x: 220, y: 1030, startX: 220, startY: 1030, t0: -0.60, kind: "cylinders" },
+          { x: 350, y: 885,  startX: 160, startY: 740,  t0: 0.05,  kind: "prism" },
+          { x: 485, y: 735,  startX: 740, startY: 820,  t0: 1.55,  kind: "rings" },
+          { x: 615, y: 585,  startX: 340, startY: 420,  t0: 2.75,  kind: "arch" },
+          { x: 740, y: 440,  startX: 880, startY: 320,  t0: 4.05,  kind: "keystone" }
+        ];
+
+        function buildShape(kind) {
+          const g = document.createElementNS(ns, "g");
+          if (kind === "cylinders") {
+            // Referência ref_img_4: cilindros empilhados + losango superior
+            const c1 = document.createElementNS(ns, "ellipse");
+            c1.setAttribute("cx", "0"); c1.setAttribute("cy", "22"); c1.setAttribute("rx", "34"); c1.setAttribute("ry", "12");
+            c1.setAttribute("fill", "#FFFFFF"); c1.setAttribute("stroke", "#141414"); c1.setAttribute("stroke-width", "3");
+            const c2 = document.createElementNS(ns, "ellipse");
+            c2.setAttribute("cx", "0"); c2.setAttribute("cy", "6"); c2.setAttribute("rx", "34"); c2.setAttribute("ry", "12");
+            c2.setAttribute("fill", "#F1F1EF"); c2.setAttribute("stroke", "#141414"); c2.setAttribute("stroke-width", "3");
+            const dia = document.createElementNS(ns, "polygon");
+            dia.setAttribute("points", "0,-34 18,-16 0,2 -18,-16");
+            dia.setAttribute("fill", "url(#j5-gold)"); dia.setAttribute("stroke", "#141414"); dia.setAttribute("stroke-width", "2.6");
+            g.append(c1, c2, dia);
+          } else if (kind === "prism") {
+            const r = document.createElementNS(ns, "rect");
+            r.setAttribute("x", "-44"); r.setAttribute("y", "-44"); r.setAttribute("width", "88"); r.setAttribute("height", "88"); r.setAttribute("rx", "20");
+            r.setAttribute("fill", "#141414"); r.setAttribute("stroke", "#AC9472"); r.setAttribute("stroke-width", "3");
+            const dot = document.createElementNS(ns, "circle");
+            dot.setAttribute("r", "14"); dot.setAttribute("fill", "#AC9472");
+            g.append(r, dot);
+          } else if (kind === "rings") {
+            const o1 = document.createElementNS(ns, "circle");
+            o1.setAttribute("r", "48"); o1.setAttribute("fill", "#FFFFFF"); o1.setAttribute("stroke", "#141414"); o1.setAttribute("stroke-width", "3");
+            const o2 = document.createElementNS(ns, "circle");
+            o2.setAttribute("r", "26"); o2.setAttribute("fill", "none"); o2.setAttribute("stroke", "#AC9472"); o2.setAttribute("stroke-width", "4");
+            const o3 = document.createElementNS(ns, "circle");
+            o3.setAttribute("r", "9"); o3.setAttribute("fill", "#141414");
+            g.append(o1, o2, o3);
+          } else if (kind === "arch") {
+            const p = document.createElementNS(ns, "path");
+            p.setAttribute("d", "M-46,36 L-46,-10 A46,46 0 0,1 46,-10 L46,36 Z");
+            p.setAttribute("fill", "#262626"); p.setAttribute("stroke", "#AC9472"); p.setAttribute("stroke-width", "3");
+            const inner = document.createElementNS(ns, "circle");
+            inner.setAttribute("cy", "-2"); inner.setAttribute("r", "14"); inner.setAttribute("fill", "#F1F1EF");
+            g.append(p, inner);
+          } else {
+            // Pedra angular final (keystone com check)
+            const r = document.createElementNS(ns, "rect");
+            r.setAttribute("x", "-52"); r.setAttribute("y", "-52"); r.setAttribute("width", "104"); r.setAttribute("height", "104"); r.setAttribute("rx", "24");
+            r.setAttribute("fill", "url(#j5-gold)"); r.setAttribute("stroke", "#141414"); r.setAttribute("stroke-width", "3.5");
+            const chk = document.createElementNS(ns, "polyline");
+            chk.setAttribute("points", "-20,2 -4,18 24,-14"); chk.setAttribute("fill", "none");
+            chk.setAttribute("stroke", "#141414"); chk.setAttribute("stroke-width", "6"); chk.setAttribute("stroke-linecap", "round"); chk.setAttribute("stroke-linejoin", "round");
+            g.append(r, chk);
+          }
+          return g;
+        }
+
+        const modEls = targets.map((tSpec) => {
+          const g = buildShape(tSpec.kind);
+          modulesG.appendChild(g);
+          return g;
+        });
+
+        const conduitPaths = targets.slice(0, -1).map(() => {
+          const p = document.createElementNS(ns, "path");
+          p.setAttribute("stroke", "#AC9472");
+          p.setAttribute("stroke-width", "5");
+          conduitsG.appendChild(p);
+          return p;
+        });
+
+        function ease5Stage(u) {
+          if (u <= 0) return 0;
+          if (u >= 1) return 1;
+          if (u < 0.14) {
+            return -0.06 * Math.sin((u / 0.14) * Math.PI);
+          }
+          const v = (u - 0.14) / 0.86;
+          const c4 = (2 * Math.PI) / 4.2;
+          return 1 + Math.pow(2, -9 * v) * Math.sin((v * 10 - 0.75) * c4) * 0.045;
+        }
+
+        function updateCascade(tRaw) {
+          const t = Math.max(0, Math.min(DUR, tRaw));
+          const pts = [];
+          let activeIdx = 0;
+
+          targets.forEach((sp, i) => {
+            const u = Math.max(0, Math.min(1, (t - sp.t0) / 1.15));
+            const e = ease5Stage(u);
+            // Trajetória curva Bézier quadrática (com arco orgânico)
+            const ctrlX = (sp.startX + sp.x) * 0.5 - 70;
+            const ctrlY = (sp.startY + sp.y) * 0.5 - 60;
+            const c = Math.max(-0.08, Math.min(1.08, e));
+            const bx = (1-c)*(1-c)*sp.startX + 2*(1-c)*c*ctrlX + c*c*sp.x;
+            const by = (1-c)*(1-c)*sp.startY + 2*(1-c)*c*ctrlY + c*c*sp.y;
+            const sc = (0.35 + 0.95 * Math.min(1.05, Math.max(0, u * 1.4)));
+            const rot = (1 - Math.min(1, u)) * (i % 2 === 0 ? -18 : 18);
+            const alpha = Math.min(1, u * 4.5);
+
+            modEls[i].setAttribute("transform", `translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
+            modEls[i].setAttribute("opacity", alpha.toFixed(2));
+            pts.push({ x: bx, y: by, u });
+            if (u > 0.05) activeIdx = i;
+          });
+
+          // Conectores Bézier D3 recalculados quadro a quadro entre os centros reais
+          conduitPaths.forEach((pathEl, i) => {
+            const a = pts[i];
+            const b = pts[i + 1];
+            const drawU = Math.max(0, Math.min(1, (t - targets[i + 1].t0) / 0.85));
+            const midX = (a.x + b.x) * 0.5 + 42;
+            const midY = (a.y + b.y) * 0.5 + 24;
+            const dStr = d3.line().curve(d3.curveBasis)([[a.x, a.y], [midX, midY], [b.x, b.y]]);
+            pathEl.setAttribute("d", dStr);
+            pathEl.setAttribute("opacity", (drawU * 0.92).toFixed(2));
+            pathEl.setAttribute("stroke-dasharray", "360");
+            pathEl.setAttribute("stroke-dashoffset", ((1 - drawU) * 360).toFixed(1));
+          });
+
+          // Retícula trava no módulo atualmente em encaixe
+          const focus = pts[activeIdx];
+          reticle.setAttribute("transform", `translate(${focus.x.toFixed(1)} ${focus.y.toFixed(1)}) rotate(${(t * 32).toFixed(1)}) scale(1.18)`);
+        }
+
+        updateCascade(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateCascade(proxy.t) }, 0);
+
+        // Entrada radial vinda do pulso da esteira na Cena 04
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 44%)" }, { clipPath: "circle(160% at 50% 44%)", duration: 0.30, ease: "power3.out" }, 0);
+
+        // BG 0.35x: Plano isométrico + inclinado girando lentamente
+        tl.fromTo(bgRig, { rotateX: 28, rotateY: 8, rotateZ: -9, y: 40 }, { rotateX: 20, rotateY: -6, rotateZ: -3, y: -36, duration: DUR, ease: "sine.inOut" }, 0);
+        // MG 1.0x: Pan diagonal suave, depois push-in no módulo final culminando na transição 30.75s (t=6.75s)
+        tl.fromTo(mgRig, { x: 48, y: -44, scale: 0.95 }, { x: -16, y: 20, scale: 1.03, duration: 5.95, ease: "power2.inOut" }, 0);
+        tl.to(mgRig, { x: -210, y: 310, scale: 2.85, duration: 1.05, ease: "power3.in" }, 5.95);
+
+        // FG 1.55x
+        tl.fromTo(fgBar, { y: 80 }, { y: -90, duration: DUR, ease: "none" }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-05"] = tl;
+      })();
+    </script>
+  </div>
+</template>

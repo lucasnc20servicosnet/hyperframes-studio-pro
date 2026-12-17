@@ -1,0 +1,127 @@
+<template id="scene-06-template">
+  <div id="root" data-composition-id="scene-06" data-width="1080" data-height="1920" data-duration="9.85">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #r6-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #FAF9F6 0%, #F1F1EF 58%, #E1E0DA 100%);
+      }
+      #r6-bg-rig { position: absolute; left: -240px; top: -220px; width: 1560px; height: 2360px; pointer-events: none; }
+      #r6-mg-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 740px; }
+      #r6-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+
+    <div id="r6-curtain">
+      <div id="r6-bg-rig" data-layout-ignore="true">
+        <svg id="r6-grid-svg" viewBox="0 0 1560 2360" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div id="r6-mg-rig" data-layout-allow-overflow="true">
+        <svg id="r6-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <!-- Alvo concêntrico superior (meta de agenda qualificada) -->
+          <circle cx="520" cy="460" r="145" fill="none" stroke="rgba(208,208,208,0.65)" stroke-width="6" />
+          <circle cx="520" cy="460" r="90" fill="none" stroke="#AC9472" stroke-width="3" stroke-dasharray="10 8" />
+          <circle id="r6-target-core" cx="520" cy="460" r="24" fill="#141414" stroke="#AC9472" stroke-width="4" />
+
+          <!-- Trilhos Bézier de canalização (entram a partir de 6.8s) -->
+          <path id="r6-funnel-l" d="M 180,1040 Q 340,780 468,480" fill="none" stroke="#AC9472" stroke-width="4.5" stroke-dasharray="680" stroke-dashoffset="680" />
+          <path id="r6-funnel-r" d="M 860,1040 Q 700,780 572,480" fill="none" stroke="#AC9472" stroke-width="4.5" stroke-dasharray="680" stroke-dashoffset="680" />
+
+          <!-- 12 vetores de disparo: caóticos entre 3.2..7.0s, canalizados após 7.2s -->
+          <g id="r6-projectiles"></g>
+
+          <!-- Agulha bússola na entrada ("estratégia de aquisição" 0..3.2s) -->
+          <g id="r6-emitter">
+            <circle cx="520" cy="1020" r="56" fill="#141414" stroke="#AC9472" stroke-width="3.5" />
+            <polygon points="520,978 538,1034 520,1020 502,1034" fill="#AC9472" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const DUR = 9.85;
+        const root = document.querySelector('[data-composition-id="scene-06"]');
+        const curtain = root.querySelector("#r6-curtain");
+        const bgRig = root.querySelector("#r6-bg-rig");
+        const gridSvg = root.querySelector("#r6-grid-svg");
+        const mgRig = root.querySelector("#r6-mg-rig");
+        const projG = root.querySelector("#r6-projectiles");
+        const funnelL = root.querySelector("#r6-funnel-l");
+        const funnelR = root.querySelector("#r6-funnel-r");
+        const targetCore = root.querySelector("#r6-target-core");
+
+        const ns = "http://www.w3.org/2000/svg";
+        const gMajor = document.createElementNS(ns, "g");
+        gMajor.setAttribute("stroke", "rgba(20,20,20,0.12)");
+        gMajor.setAttribute("stroke-width", "1.4");
+        const gCross = document.createElementNS(ns, "g");
+        gCross.setAttribute("stroke", "rgba(20,20,20,0.34)");
+        gCross.setAttribute("stroke-width", "1.8");
+        for (let x = 162; x <= 1458; x += 162) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", x); l.setAttribute("y1", 0); l.setAttribute("x2", x); l.setAttribute("y2", 2360);
+          gMajor.appendChild(l);
+          for (let y = 162; y <= 2268; y += 162) {
+            const p = document.createElementNS(ns, "path");
+            p.setAttribute("d", `M${x-8},${y} L${x+8},${y} M${x},${y-8} L${x},${y+8}`);
+            gCross.appendChild(p);
+          }
+        }
+        for (let y = 162; y <= 2268; y += 162) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", 0); l.setAttribute("y1", y); l.setAttribute("x2", 1560); l.setAttribute("y2", y);
+          gMajor.appendChild(l);
+        }
+        gridSvg.append(gMajor, gCross);
+
+        const bullets = [];
+        for (let i = 0; i < 12; i++) {
+          const c = document.createElementNS(ns, "circle");
+          c.setAttribute("r", "12");
+          c.setAttribute("fill", i % 3 === 0 ? "#AC9472" : "#262626");
+          projG.appendChild(c);
+          bullets.push({
+            el: c,
+            phase: i / 12,
+            errAng: ((i - 5.5) / 5.5) * 1.18
+          });
+        }
+
+        function updateSpray(tRaw) {
+          const t = Math.max(0, Math.min(DUR, tRaw));
+          const focusU = Math.max(0, Math.min(1, (t - 6.8) / 1.8));
+
+          bullets.forEach((b) => {
+            const p = (b.phase + t * 0.42) % 1;
+            const spread = b.errAng * (1 - focusU * 0.92);
+            const dist = p * 560;
+            const bx = 520 + Math.sin(spread) * dist;
+            const by = 1020 - Math.cos(spread) * dist;
+            const sc = 0.75 + 0.35 * (1 - Math.abs(p - 0.5));
+            b.el.setAttribute("cx", bx.toFixed(1));
+            b.el.setAttribute("cy", by.toFixed(1));
+            b.el.setAttribute("r", (11 * sc).toFixed(1));
+            b.el.setAttribute("opacity", (p < 0.85 ? 0.92 : (1 - p) * 6).toFixed(2));
+          });
+        }
+        updateSpray(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateSpray(proxy.t) }, 0);
+        tl.fromTo(curtain, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.30, ease: "power3.out" }, 0);
+        tl.fromTo(bgRig, { y: 40, rotateZ: -6 }, { y: -40, rotateZ: 2, duration: DUR, ease: "sine.inOut" }, 0);
+        tl.fromTo(mgRig, { scale: 0.95 }, { scale: 1.04, duration: 9.1, ease: "sine.inOut" }, 0);
+        tl.fromTo([funnelL, funnelR], { strokeDashoffset: 680 }, { strokeDashoffset: 0, duration: 1.15, ease: "power3.out" }, 6.75);
+        tl.to(targetCore, { attr: { r: 34 }, fill: "#AC9472", duration: 0.65, ease: "back.out(1.6)" }, 8.15);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-06"] = tl;
+      })();
+    </script>
+  </div>
+</template>

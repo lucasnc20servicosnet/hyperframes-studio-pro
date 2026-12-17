@@ -1,0 +1,206 @@
+<template id="scene-02-template">
+  <div id="root" data-composition-id="scene-02" data-width="1080" data-height="1920" data-duration="8.95">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #r2-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #FAF9F6 0%, #F1F1EF 58%, #E1E0DA 100%);
+      }
+      #r2-bg-rig {
+        position: absolute; left: -240px; top: -220px; width: 1560px; height: 2360px;
+        transform-style: preserve-3d; pointer-events: none;
+      }
+      #r2-mg-rig {
+        position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 760px;
+      }
+      #r2-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #r2-fg-frame { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+
+    <div id="r2-curtain">
+      <!-- BG 0.35x: Grade '+' 3D SE7EN -->
+      <div id="r2-bg-rig" data-layout-ignore="true">
+        <svg id="r2-grid-svg" viewBox="0 0 1560 2360" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <!-- MG 1.0x: Disco único de saldo bancário que se separa em 4 estratos espaciais Z -->
+      <div id="r2-mg-rig" data-layout-allow-overflow="true">
+        <svg id="r2-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <defs>
+            <linearGradient id="r2-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="55%" stop-color="#E2E1DC" />
+              <stop offset="100%" stop-color="#B9B7B0" />
+            </linearGradient>
+            <linearGradient id="r2-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D4BF9E" />
+              <stop offset="55%" stop-color="#AC9472" />
+              <stop offset="100%" stop-color="#766247" />
+            </linearGradient>
+            <filter id="r2-shadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#141414" flood-opacity="0.20" />
+            </filter>
+          </defs>
+
+          <!-- Arcos concêntricos ref_img_2 ao redor do conjunto -->
+          <circle cx="520" cy="740" r="460" fill="none" stroke="rgba(208,208,208,0.52)" stroke-width="12" stroke-linecap="round" stroke-dasharray="1500 1400" />
+
+          <!-- Eixo de referência vertical medindo separação dos 4 estratos -->
+          <line id="r2-axis" x1="210" y1="440" x2="210" y2="1080" stroke="rgba(20,20,20,0.18)" stroke-width="2" stroke-dasharray="6 6" />
+
+          <!-- Os 4 estratos arquitetônicos (inicialmente compactados em 1 disco único "saldo bancário", depois explodem em Z/Y) -->
+          <g id="r2-layers" filter="url(#r2-shadow)">
+            <!-- Estrato 4 (fundo): núcleo de lucro real (octaedro/losango dourado ref_img_4) -->
+            <g id="r2-L4">
+              <ellipse cx="530" cy="740" rx="228" ry="86" fill="#141414" stroke="#AC9472" stroke-width="3" />
+              <polygon points="530,694 574,740 530,786 486,740" fill="url(#r2-gold)" stroke="#F1F1EF" stroke-width="2.5" />
+            </g>
+            <!-- Estrato 3: plano de ponto de equilíbrio (anel/lâmina dourada) -->
+            <g id="r2-L3">
+              <ellipse cx="530" cy="740" rx="236" ry="88" fill="rgba(172,148,114,0.22)" stroke="#AC9472" stroke-width="3.5" />
+              <line x1="294" y1="740" x2="766" y2="740" stroke="#141414" stroke-width="3" stroke-dasharray="10 6" />
+            </g>
+            <!-- Estrato 2: margem de contribuição (disco porcelana) -->
+            <g id="r2-L2">
+              <ellipse cx="530" cy="740" rx="242" ry="90" fill="#F1F1EF" stroke="#141414" stroke-width="2.5" />
+              <ellipse cx="530" cy="740" rx="140" ry="50" fill="none" stroke="#AC9472" stroke-width="2.5" />
+            </g>
+            <!-- Estrato 1 (topo): fachada superficial "saldo bancário" -->
+            <g id="r2-L1">
+              <ellipse cx="530" cy="740" rx="250" ry="94" fill="url(#r2-silver)" stroke="#141414" stroke-width="3" />
+              <ellipse cx="530" cy="740" rx="196" ry="70" fill="none" stroke="rgba(20,20,20,0.22)" stroke-width="2" />
+            </g>
+          </g>
+
+          <!-- Calibradores de tracking presos às bordas esquerdas dos 4 estratos -->
+          <g id="r2-calipers" stroke="#AC9472" stroke-width="2.4" fill="#141414"></g>
+
+          <!-- Lente de varredura X-ray que corta a fachada superficial aos 4.6s ("conhecer seus custos...") -->
+          <g id="r2-scanner">
+            <line id="r2-scan-beam" x1="220" y1="740" x2="840" y2="740" stroke="#AC9472" stroke-width="4" />
+            <circle cx="840" cy="740" r="14" fill="#141414" stroke="#AC9472" stroke-width="3" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- FG 1.55x -->
+      <svg id="r2-fg-frame" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <rect x="974" y="120" width="38" height="1680" rx="19" fill="url(#r2-silver)" opacity="0.65" />
+      </svg>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const DUR = 8.95;
+        const root = document.querySelector('[data-composition-id="scene-02"]');
+        const curtain = root.querySelector("#r2-curtain");
+        const bgRig = root.querySelector("#r2-bg-rig");
+        const gridSvg = root.querySelector("#r2-grid-svg");
+        const mgRig = root.querySelector("#r2-mg-rig");
+        const layers = [
+          root.querySelector("#r2-L1"),
+          root.querySelector("#r2-L2"),
+          root.querySelector("#r2-L3"),
+          root.querySelector("#r2-L4")
+        ];
+        const calipersG = root.querySelector("#r2-calipers");
+        const scanner = root.querySelector("#r2-scanner");
+        const fgFrame = root.querySelector("#r2-fg-frame");
+
+        const ns = "http://www.w3.org/2000/svg";
+        const gMinor = document.createElementNS(ns, "g");
+        gMinor.setAttribute("stroke", "rgba(20,20,20,0.038)");
+        for (let x = 0; x <= 1560; x += 27) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", x); l.setAttribute("y1", 0); l.setAttribute("x2", x); l.setAttribute("y2", 2360);
+          gMinor.appendChild(l);
+        }
+        for (let y = 0; y <= 2360; y += 27) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", 0); l.setAttribute("y1", y); l.setAttribute("x2", 1560); l.setAttribute("y2", y);
+          gMinor.appendChild(l);
+        }
+        const gMajor = document.createElementNS(ns, "g");
+        gMajor.setAttribute("stroke", "rgba(20,20,20,0.12)");
+        gMajor.setAttribute("stroke-width", "1.4");
+        const gCross = document.createElementNS(ns, "g");
+        gCross.setAttribute("stroke", "rgba(20,20,20,0.34)");
+        gCross.setAttribute("stroke-width", "1.8");
+        for (let x = 162; x <= 1458; x += 162) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", x); l.setAttribute("y1", 0); l.setAttribute("x2", x); l.setAttribute("y2", 2360);
+          gMajor.appendChild(l);
+          for (let y = 162; y <= 2268; y += 162) {
+            const p = document.createElementNS(ns, "path");
+            p.setAttribute("d", `M${x-8},${y} L${x+8},${y} M${x},${y-8} L${x},${y+8}`);
+            gCross.appendChild(p);
+          }
+        }
+        for (let y = 162; y <= 2268; y += 162) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", 0); l.setAttribute("y1", y); l.setAttribute("x2", 1560); l.setAttribute("y2", y);
+          gMajor.appendChild(l);
+        }
+        gridSvg.append(gMinor, gMajor, gCross);
+
+        const calNodes = layers.map(() => {
+          const g = document.createElementNS(ns, "g");
+          const line = document.createElementNS(ns, "line");
+          line.setAttribute("x1", "210"); line.setAttribute("y1", "740");
+          const dot = document.createElementNS(ns, "circle");
+          dot.setAttribute("r", "7");
+          g.append(line, dot);
+          calipersG.appendChild(g);
+          return { line, dot };
+        });
+
+        // Separação dos 4 estratos: compactados em 0..4.5s -> explodem entre 4.5s..8.5s
+        const offsets = [-250, -85, 85, 255];
+
+        function updateXray(tRaw) {
+          const t = Math.max(0, Math.min(DUR, tRaw));
+          const splitU = Math.max(0, Math.min(1, (t - 4.45) / 2.25));
+          const c4 = (2 * Math.PI) / 4.2;
+          const eSplit = splitU <= 0 ? 0 : (1 + Math.pow(2, -9 * splitU) * Math.sin((splitU * 10 - 0.75) * c4) * 0.04);
+
+          layers.forEach((el, i) => {
+            const dy = offsets[i] * eSplit + Math.sin(t * 1.5 + i * 0.7) * 5;
+            const sc = 0.94 + 0.06 * Math.min(1, t / 0.8);
+            el.setAttribute("transform", `translate(530 740) scale(${sc.toFixed(3)}) translate(-530 ${(-740 + dy).toFixed(1)})`);
+
+            const edgeX = 285;
+            const edgeY = 740 + dy;
+            calNodes[i].line.setAttribute("y1", edgeY.toFixed(1));
+            calNodes[i].line.setAttribute("x2", edgeX.toFixed(1));
+            calNodes[i].line.setAttribute("y2", edgeY.toFixed(1));
+            calNodes[i].dot.setAttribute("cx", edgeX.toFixed(1));
+            calNodes[i].dot.setAttribute("cy", edgeY.toFixed(1));
+          });
+
+          // Scanner passa verticalmente revelando os estratos (3.8..7.2s)
+          const scanU = Math.max(0, Math.min(1, (t - 3.6) / 3.4));
+          const scanY = -280 + scanU * 560;
+          scanner.setAttribute("transform", `translate(0 ${scanY.toFixed(1)})`);
+          scanner.setAttribute("opacity", (t > 3.5 && t < 7.8 ? 0.9 : 0.15).toFixed(2));
+        }
+
+        updateXray(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateXray(proxy.t) }, 0);
+        tl.fromTo(curtain, { clipPath: "circle(0% at 32% 45%)" }, { clipPath: "circle(165% at 32% 45%)", duration: 0.30, ease: "power3.out" }, 0);
+        tl.fromTo(bgRig, { rotateX: 28, rotateY: -8, rotateZ: -10, y: 40 }, { rotateX: 18, rotateY: 6, rotateZ: -4, y: -40, duration: DUR, ease: "sine.inOut" }, 0);
+        tl.fromTo(mgRig, { rotateX: 14, scale: 0.95 }, { rotateX: 0, scale: 1.04, duration: 8.3, ease: "sine.inOut" }, 0);
+        // Push final na lâmina central ("ponto de equilíbrio" 13.76s global -> match cut para Cena 03)
+        tl.to(mgRig, { scale: 1.65, y: -90, duration: 0.65, ease: "power3.in" }, 8.30);
+        tl.fromTo(fgFrame, { y: 60 }, { y: -80, duration: DUR, ease: "none" }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-02"] = tl;
+      })();
+    </script>
+  </div>
+</template>

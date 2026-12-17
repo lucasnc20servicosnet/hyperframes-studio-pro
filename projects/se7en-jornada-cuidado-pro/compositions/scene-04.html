@@ -1,0 +1,213 @@
+<template id="scene-04-template">
+  <div id="root" data-composition-id="scene-04" data-width="1080" data-height="1920" data-duration="9.55">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+      #j4-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #241E17 0%, #141414 78%);
+      }
+      #j4-webgl { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #j4-overlay { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #j4-fg-sweep {
+        position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none;
+        background: radial-gradient(circle at 50% 44%, rgba(241,241,239,0.96) 0%, rgba(172,148,114,0.85) 36%, transparent 72%);
+        opacity: 0;
+      }
+    </style>
+
+    <div id="j4-curtain">
+      <canvas id="j4-webgl" width="1080" height="1920" data-layout-ignore="true"></canvas>
+
+      <!-- Tracking SVG 3D->2D projetado em tempo real sem nenhum jitter -->
+      <svg id="j4-overlay" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow="true">
+        <line id="j4-link-ab" x1="540" y1="600" x2="540" y2="600" stroke="rgba(172,148,114,0.72)" stroke-width="2.2" stroke-dasharray="6 5" data-layout-ignore="true" />
+        <line id="j4-link-bc" x1="540" y1="600" x2="540" y2="600" stroke="rgba(241,241,239,0.52)" stroke-width="1.8" data-layout-ignore="true" />
+        <g id="j4-pendulum" opacity="0.85" data-layout-ignore="true">
+          <path d="M 380,410 A 160,160 0 0,1 700,410" fill="none" stroke="rgba(208,208,208,0.28)" stroke-width="2" stroke-dasharray="8 8" />
+          <line id="j4-pend-arm" x1="540" y1="290" x2="540" y2="455" stroke="#AC9472" stroke-width="2.4" />
+          <circle id="j4-pend-bob" cx="540" cy="455" r="8" fill="#F1F1EF" />
+        </g>
+        <g id="j4-ret-a" data-layout-allow-overflow="true">
+          <circle cx="0" cy="0" r="32" fill="none" stroke="#AC9472" stroke-width="2.4" stroke-dasharray="9 6" />
+          <circle cx="0" cy="0" r="5" fill="#AC9472" />
+        </g>
+        <g id="j4-ret-b" data-layout-allow-overflow="true">
+          <rect x="-22" y="-22" width="44" height="44" rx="10" fill="none" stroke="#F1F1EF" stroke-width="2.2" />
+          <circle cx="0" cy="0" r="4.5" fill="#F1F1EF" />
+        </g>
+      </svg>
+
+      <div id="j4-fg-sweep" data-layout-ignore="true"></div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script type="module">
+      import * as THREE from "./assets/vendor/three/three.module.js";
+
+      const DUR = 9.55;
+      const root = document.querySelector('[data-composition-id="scene-04"]');
+      const curtain = root.querySelector("#j4-curtain");
+      const canvas = root.querySelector("#j4-webgl");
+      const linkAB = root.querySelector("#j4-link-ab");
+      const linkBC = root.querySelector("#j4-link-bc");
+      const retA = root.querySelector("#j4-ret-a");
+      const retB = root.querySelector("#j4-ret-b");
+      const pendGroup = root.querySelector("#j4-pendulum");
+      const pendArm = root.querySelector("#j4-pend-arm");
+      const pendBob = root.querySelector("#j4-pend-bob");
+      const fgSweep = root.querySelector("#j4-fg-sweep");
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+      renderer.setSize(1080, 1920, false);
+      renderer.setPixelRatio(1);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(44, 1080 / 1920, 0.1, 90);
+
+      // Iluminação de estúdio 3 pontos
+      const key = new THREE.DirectionalLight(0xfaf5ec, 3.0);
+      key.position.set(4, 7, 6);
+      const rim = new THREE.DirectionalLight(0xac9472, 2.6);
+      rim.position.set(-5, -2, 1);
+      const fill = new THREE.DirectionalLight(0xd0d0d0, 1.0);
+      fill.position.set(0, -4, 5);
+      scene.add(key, rim, fill, new THREE.AmbientLight(0x4a4339, 1.3));
+
+      // Grade de profundidade no piso 3D WebGL2
+      const grid = new THREE.GridHelper(16, 20, 0xac9472, 0x2c2924);
+      grid.position.set(0, 0.05, -4.4);
+      scene.add(grid);
+
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xac9472, metalness: 0.80, roughness: 0.36 });
+      const graphiteMat = new THREE.MeshStandardMaterial({ color: 0x2d2c29, metalness: 0.55, roughness: 0.48 });
+      const porcelainMat = new THREE.MeshStandardMaterial({ color: 0xf1f1ef, metalness: 0.15, roughness: 0.34 });
+
+      // 3 Portais em anéis concêntricos ao longo de Z (recepção / espera -> travessia)
+      const portals = [0.6, -2.2, -5.2].map((z, i) => {
+        const torus = new THREE.Mesh(
+          new THREE.TorusGeometry(1.78 - i * 0.15, 0.058, 18, 84),
+          i === 1 ? graphiteMat : goldMat
+        );
+        torus.position.set(0, 1.38, z);
+        scene.add(torus);
+        return torus;
+      });
+
+      // 4 Pilares de valor ao longo do tempo (alinhados no corredor espacial)
+      const pillarRig = new THREE.Group();
+      scene.add(pillarRig);
+      const pillarSpecs = [
+        { x: -1.18, z: -3.2, h: 1.05, mat: porcelainMat },
+        { x: -0.38, z: -4.1, h: 1.24, mat: graphiteMat },
+        { x:  0.42, z: -5.0, h: 1.44, mat: porcelainMat },
+        { x:  1.22, z: -5.9, h: 1.66, mat: goldMat }
+      ];
+      const pillars = pillarSpecs.map((sp) => {
+        const g = new THREE.Group();
+        const base = new THREE.Mesh(new THREE.BoxGeometry(0.42, sp.h, 0.42), sp.mat);
+        const cap = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), goldMat);
+        cap.position.set(0, sp.h * 0.5 + 0.22, 0);
+        g.add(base, cap);
+        g.position.set(sp.x, 0.05 + sp.h * 0.5, sp.z);
+        pillarRig.add(g);
+        return { g, base, cap, spec: sp };
+      });
+
+      // Trave estrutural da esteira de serviços conectando os 4 pilares ("ter uma esteira" t=6.4s local)
+      const spine = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.12, 0.24), goldMat);
+      spine.position.set(0.02, 0.96, -4.55);
+      spine.rotation.y = Math.atan2(2.7, 2.4);
+      scene.add(spine);
+
+      function project2D(v) {
+        const p = v.clone().project(camera);
+        return { x: (p.x * 0.5 + 0.5) * 1080, y: (-p.y * 0.5 + 0.5) * 1920 };
+      }
+
+      function renderAt(tRaw) {
+        const t = Math.max(0, Math.min(DUR, tRaw));
+        // Câmera atravessa o anel frontal (0..3.0s) e orbita revelando os 4 pilares + esteira (3.0..9.55s)
+        const uDive = Math.min(1, t / 5.4);
+        const easeDive = 1 - Math.pow(1 - uDive, 2.3);
+        const camZ = 6.2 - easeDive * 5.2;
+        const camX = Math.sin(t * 0.55) * 1.15;
+        const camY = 1.48 - 0.18 * easeDive + Math.sin(t * 0.4) * 0.08;
+        camera.position.set(camX, camY, camZ);
+        camera.lookAt(0, 1.05, -4.6);
+        camera.updateMatrixWorld();
+
+        portals.forEach((p, idx) => {
+          p.rotation.z = t * (0.24 + idx * 0.10) * (idx % 2 === 0 ? 1 : -1);
+          p.rotation.y = Math.sin(t * 0.35 + idx) * 0.16;
+        });
+
+        pillars.forEach(({ g, cap, spec }, idx) => {
+          const riseU = Math.max(0, Math.min(1, (t - (0.65 + idx * 0.65)) / 1.1));
+          const ease = riseU <= 0 ? 0.08 : 0.08 + 0.92 * (1 - Math.pow(1 - riseU, 3));
+          g.scale.y = ease;
+          g.position.y = 0.05 + (spec.h * ease) * 0.5;
+          cap.rotation.y = t * 1.4 + idx;
+        });
+
+        // Trave da esteira aparece a partir de 6.35s local (21.10s global: "ter uma esteira")
+        const beamU = Math.max(0, Math.min(1, (t - 6.35) / 1.25));
+        const beamEase = beamU <= 0 ? 0.001 : 1 - Math.pow(1 - beamU, 3);
+        spine.scale.x = beamEase;
+        spine.visible = beamU > 0.01;
+
+        renderer.render(scene, camera);
+
+        // Tracking SVG 3D->2D sem jitter
+        const vA = new THREE.Vector3();
+        const vB = new THREE.Vector3();
+        const vC = new THREE.Vector3();
+        pillars[0].cap.getWorldPosition(vA);
+        pillars[2].cap.getWorldPosition(vB);
+        pillars[3].cap.getWorldPosition(vC);
+
+        const pA = project2D(vA);
+        const pB = project2D(vB);
+        const pC = project2D(vC);
+        retA.setAttribute("transform", `translate(${pA.x.toFixed(1)} ${pA.y.toFixed(1)}) rotate(${(t * 36).toFixed(1)})`);
+        retB.setAttribute("transform", `translate(${pC.x.toFixed(1)} ${pC.y.toFixed(1)}) rotate(${(-t * 28).toFixed(1)})`);
+        linkAB.setAttribute("x1", pA.x.toFixed(1)); linkAB.setAttribute("y1", pA.y.toFixed(1));
+        linkAB.setAttribute("x2", pB.x.toFixed(1)); linkAB.setAttribute("y2", pB.y.toFixed(1));
+        linkBC.setAttribute("x1", pB.x.toFixed(1)); linkBC.setAttribute("y1", pB.y.toFixed(1));
+        linkBC.setAttribute("x2", pC.x.toFixed(1)); linkBC.setAttribute("y2", pC.y.toFixed(1));
+
+        // Arco pendular ("tempo de espera" 1.0..3.0s) desaparece quando a esteira entra
+        const pendFade = Math.max(0, 1 - Math.max(0, (t - 2.6) / 0.8));
+        pendGroup.setAttribute("opacity", (0.82 * pendFade).toFixed(2));
+        const ang = Math.sin(t * 3.4) * 0.65;
+        const bx = 540 + Math.sin(ang) * 165;
+        const by = 290 + Math.cos(ang) * 165;
+        pendArm.setAttribute("x2", bx.toFixed(1)); pendArm.setAttribute("y2", by.toFixed(1));
+        pendBob.setAttribute("cx", bx.toFixed(1)); pendBob.setAttribute("cy", by.toFixed(1));
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const proxy = { t: 0 };
+      tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(proxy.t) }, 0);
+      tl.fromTo(curtain, { clipPath: "inset(0 50% 0 50%)" }, { clipPath: "inset(0 0% 0 0%)", duration: 0.30, ease: "power3.out" }, 0);
+
+      // Flash de transição radial da ponta da esteira já culminando em 24.00s global (t=9.25s local)
+      tl.fromTo(fgSweep, { scale: 0.08, opacity: 0 }, { scale: 3.1, opacity: 1, duration: 0.50, ease: "power3.in" }, 8.78);
+
+      window.__hf.buildReady["scene-04"] = (async () => {
+        await renderer.compileAsync(scene, camera);
+        renderAt(0);
+        const gl = renderer.getContext();
+        gl.readPixels(540, 960, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+      })();
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-04"] = tl;
+    </script>
+  </div>
+</template>

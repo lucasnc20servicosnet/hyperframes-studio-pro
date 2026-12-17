@@ -1,0 +1,118 @@
+<template id="scene-05-template">
+  <div id="root" data-composition-id="scene-05" data-width="1080" data-height="1920" data-duration="6.65">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #r5-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #241E17 0%, #141414 80%);
+      }
+      #r5-bg { position: absolute; left: -200px; top: -180px; width: 1480px; height: 2280px; pointer-events: none; }
+      #r5-mg-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 760px; }
+      #r5-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+
+    <div id="r5-curtain">
+      <svg id="r5-bg" viewBox="0 0 1480 2280" data-layout-ignore="true">
+        <g stroke="rgba(241,241,239,0.06)" stroke-width="1.4" fill="none">
+          <line x1="0" y1="420" x2="1480" y2="420" /><line x1="0" y1="740" x2="1480" y2="740" /><line x1="0" y1="1060" x2="1480" y2="1060" />
+          <line x1="340" y1="0" x2="340" y2="2280" /><line x1="740" y1="0" x2="740" y2="2280" /><line x1="1140" y1="0" x2="1140" y2="2280" />
+        </g>
+      </svg>
+
+      <div id="r5-mg-rig" data-layout-allow-overflow="true">
+        <svg id="r5-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <defs>
+            <linearGradient id="r5-ramp-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#AC9472" />
+              <stop offset="100%" stop-color="#F1F1EF" />
+            </linearGradient>
+          </defs>
+
+          <!-- Aqueduto arquitetônico inclinado com 3 fissuras verticais ("resultado ficar pelo caminho") -->
+          <path d="M 110,960 L 310,835 L 310,868 L 110,992 Z" fill="#262626" stroke="#AC9472" stroke-width="2" />
+          <path d="M 355,808 L 520,705 L 520,738 L 355,840 Z" fill="#262626" stroke="#AC9472" stroke-width="2" />
+          <path d="M 565,675 L 725,575 L 725,608 L 565,708 Z" fill="#262626" stroke="#AC9472" stroke-width="2" />
+          <path d="M 770,548 L 930,448 L 930,480 L 770,580 Z" fill="#262626" stroke="#F1F1EF" stroke-width="2.2" />
+
+          <!-- Drenos verticais abertos abaixo de cada fissura -->
+          <g stroke="rgba(172,148,114,0.28)" stroke-width="2" stroke-dasharray="8 8">
+            <line x1="332" y1="845" x2="332" y2="1200" />
+            <line x1="542" y1="715" x2="542" y2="1200" />
+            <line x1="748" y1="585" x2="748" y2="1200" />
+          </g>
+
+          <!-- Fluxo determinístico de esferas douradas + gotas caindo pelos drenos -->
+          <g id="r5-beads"></g>
+
+          <!-- Comporta mecânica que sela as fissuras no final da cena (5.4..6.5s) -->
+          <g id="r5-gate" opacity="0.9">
+            <rect x="296" y="810" width="70" height="20" rx="6" fill="#F1F1EF" stroke="#AC9472" stroke-width="2" />
+            <rect x="506" y="680" width="70" height="20" rx="6" fill="#F1F1EF" stroke="#AC9472" stroke-width="2" />
+            <rect x="712" y="550" width="70" height="20" rx="6" fill="#F1F1EF" stroke="#AC9472" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const DUR = 6.65;
+        const root = document.querySelector('[data-composition-id="scene-05"]');
+        const curtain = root.querySelector("#r5-curtain");
+        const bg = root.querySelector("#r5-bg");
+        const mgRig = root.querySelector("#r5-mg-rig");
+        const beadsG = root.querySelector("#r5-beads");
+        const gates = Array.from(root.querySelectorAll("#r5-gate rect"));
+
+        const ns = "http://www.w3.org/2000/svg";
+        const beads = [];
+        for (let i = 0; i < 16; i++) {
+          const c = document.createElementNS(ns, "circle");
+          c.setAttribute("r", i % 3 === 0 ? "13" : "9");
+          c.setAttribute("fill", i % 3 === 0 ? "#F1F1EF" : "#AC9472");
+          beadsG.appendChild(c);
+          beads.push({ el: c, phase: i / 16, leakIdx: i % 4 });
+        }
+
+        function updateFlow(tRaw) {
+          const t = Math.max(0, Math.min(DUR, tRaw));
+          const sealed = Math.max(0, Math.min(1, (t - 5.1) / 0.9));
+
+          beads.forEach((b) => {
+            const p = (b.phase + t * 0.24) % 1;
+            const bx = 130 + p * 780;
+            let by = 942 - p * 490;
+            // Fissuras em p ~ 0.26, 0.53, 0.79 ("parte enorme do resultado ficar pelo caminho")
+            let alpha = 1;
+            if (b.leakIdx > 0 && sealed < 0.75) {
+              const leakP = b.leakIdx * 0.26;
+              if (p > leakP) {
+                const drop = (p - leakP) / (1 - leakP);
+                by += drop * drop * 520 * (1 - sealed);
+                alpha = Math.max(0.15, 1 - drop * 0.85 * (1 - sealed));
+              }
+            }
+            b.el.setAttribute("cx", bx.toFixed(1));
+            b.el.setAttribute("cy", by.toFixed(1));
+            b.el.setAttribute("opacity", alpha.toFixed(2));
+          });
+        }
+        updateFlow(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateFlow(proxy.t) }, 0);
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 42%)" }, { clipPath: "circle(165% at 50% 42%)", duration: 0.30, ease: "power3.out" }, 0);
+        tl.fromTo(bg, { x: 20 }, { x: -60, duration: DUR, ease: "none" }, 0);
+        tl.fromTo(mgRig, { scale: 0.95, rotateY: 5 }, { scale: 1.04, rotateY: -4, duration: DUR, ease: "sine.inOut" }, 0);
+        // Comportas descem fechando os drenos antes da Cena 06
+        tl.fromTo(gates, { y: -90, opacity: 0 }, { y: 0, opacity: 0.95, stagger: 0.16, duration: 0.55, ease: "back.out(1.4)" }, 5.05);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-05"] = tl;
+      })();
+    </script>
+  </div>
+</template>

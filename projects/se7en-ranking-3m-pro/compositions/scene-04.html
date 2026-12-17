@@ -1,0 +1,103 @@
+<template id="scene-04-template">
+  <div id="root" data-composition-id="scene-04" data-width="1080" data-height="1920" data-duration="12.75">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #r4-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #FAF9F6 0%, #F1F1EF 58%, #E1E0DA 100%);
+      }
+      #r4-bg-rig { position: absolute; left: -300px; top: -200px; width: 2400px; height: 2320px; pointer-events: none; }
+      /* Corredor horizontal de 2200px por onde a câmera faz truck lateral entre 3 câmaras tributárias */
+      #r4-world { position: absolute; left: 0; top: 0; width: 2280px; height: 1920px; transform-style: preserve-3d; }
+      #r4-svg { width: 100%; height: 100%; pointer-events: none; }
+    </style>
+
+    <div id="r4-curtain">
+      <svg id="r4-bg-rig" viewBox="0 0 2400 2320" data-layout-ignore="true">
+        <g stroke="rgba(20,20,20,0.08)" stroke-width="1.4" fill="none">
+          <line x1="0" y1="420" x2="2400" y2="420" /><line x1="0" y1="740" x2="2400" y2="740" /><line x1="0" y1="1060" x2="2400" y2="1060" />
+          <line x1="360" y1="0" x2="360" y2="2320" /><line x1="720" y1="0" x2="720" y2="2320" /><line x1="1080" y1="0" x2="1080" y2="2320" />
+          <line x1="1440" y1="0" x2="1440" y2="2320" /><line x1="1800" y1="0" x2="1800" y2="2320" /><line x1="2160" y1="0" x2="2160" y2="2320" />
+        </g>
+      </svg>
+
+      <div id="r4-world" data-layout-allow-overflow="true">
+        <svg id="r4-svg" viewBox="0 0 2280 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <defs>
+            <filter id="r4-shadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#141414" flood-opacity="0.18" />
+            </filter>
+          </defs>
+
+          <!-- Trilho horizontal de conexão entre os 3 monólitos tributários -->
+          <line x1="220" y1="720" x2="2060" y2="720" stroke="#D0D0D0" stroke-width="6" />
+          <line id="r4-gold-beam" x1="220" y1="720" x2="220" y2="720" stroke="#AC9472" stroke-width="6" />
+
+          <!-- Câmara 1 (x=480): Regime Tributário (4.2..7.8s local = 29.2..32.8s global) -->
+          <g id="r4-ch1" filter="url(#r4-shadow)">
+            <rect x="330" y="450" width="300" height="540" rx="28" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="3" />
+            <circle cx="480" cy="720" r="96" fill="#141414" stroke="#AC9472" stroke-width="4" />
+            <g id="r4-ch1-iris">
+              <polygon points="480,656 544,720 480,784 416,720" fill="#AC9472" />
+              <circle cx="480" cy="720" r="18" fill="#F1F1EF" />
+            </g>
+          </g>
+
+          <!-- Câmara 2 (x=1140): Benefício Fiscal (7.8..10.6s local = 32.8..35.6s global) -->
+          <g id="r4-ch2" filter="url(#r4-shadow)">
+            <rect x="990" y="450" width="300" height="540" rx="28" fill="#141414" stroke="#AC9472" stroke-width="3" />
+            <circle id="r4-ch2-r1" cx="1140" cy="720" r="98" fill="none" stroke="#F1F1EF" stroke-width="6" stroke-dasharray="160 60" />
+            <circle id="r4-ch2-r2" cx="1140" cy="720" r="64" fill="none" stroke="#AC9472" stroke-width="5" stroke-dasharray="90 36" />
+            <circle cx="1140" cy="720" r="20" fill="#AC9472" />
+          </g>
+
+          <!-- Câmara 3 (x=1800): Estrutura Societária (10.6..12.75s local = 35.6..37.8s global) -->
+          <g id="r4-ch3" filter="url(#r4-shadow)">
+            <rect x="1650" y="450" width="300" height="540" rx="28" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+            <g id="r4-ch3-key">
+              <rect x="1726" y="646" width="148" height="148" rx="22" fill="#141414" stroke="#AC9472" stroke-width="3.5" />
+              <polyline points="1768,722 1790,746 1834,698" fill="none" stroke="#AC9472" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const DUR = 12.75;
+        const root = document.querySelector('[data-composition-id="scene-04"]');
+        const curtain = root.querySelector("#r4-curtain");
+        const bgRig = root.querySelector("#r4-bg-rig");
+        const world = root.querySelector("#r4-world");
+        const goldBeam = root.querySelector("#r4-gold-beam");
+        const ch1Iris = root.querySelector("#r4-ch1-iris");
+        const ch2r1 = root.querySelector("#r4-ch2-r1");
+        const ch2r2 = root.querySelector("#r4-ch2-r2");
+        const ch3Key = root.querySelector("#r4-ch3-key");
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(curtain, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.30, ease: "power3.out" }, 0);
+
+        // Truck lateral da câmera percorrendo as 3 câmaras tributárias (480 -> 1140 -> 1800)
+        tl.fromTo(world, { x: 20, scale: 0.96 }, { x: 0, scale: 1.04, duration: 4.0, ease: "sine.inOut" }, 0);
+        tl.to(world, { x: -640, duration: 1.4, ease: "power3.inOut" }, 7.0); // Câmara 2: 32.0..33.4 global
+        tl.to(world, { x: -1300, duration: 1.3, ease: "power3.inOut" }, 10.2); // Câmara 3: 35.2..36.5 global
+        tl.to(world, { scale: 1.45, duration: 0.85, ease: "power3.in" }, 11.90);
+
+        tl.fromTo(bgRig, { x: 0 }, { x: -460, duration: DUR, ease: "none" }, 0);
+        tl.fromTo(goldBeam, { attr: { x2: 220 } }, { attr: { x2: 1920 }, duration: 11.2, ease: "power2.inOut" }, 0.8);
+
+        tl.fromTo(ch1Iris, { rotation: -45, svgOrigin: "480 720" }, { rotation: 135, duration: 4.5, ease: "power2.inOut" }, 3.2);
+        tl.fromTo(ch2r1, { rotation: 0, svgOrigin: "1140 720" }, { rotation: 240, duration: 5.2, ease: "power2.inOut" }, 6.8);
+        tl.fromTo(ch2r2, { rotation: 0, svgOrigin: "1140 720" }, { rotation: -180, duration: 5.2, ease: "power2.inOut" }, 6.8);
+        tl.fromTo(ch3Key, { rotation: -22, scale: 0.78, svgOrigin: "1800 720" }, { rotation: 0, scale: 1.05, duration: 1.1, ease: "back.out(1.4)" }, 10.6);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-04"] = tl;
+      })();
+    </script>
+  </div>
+</template>

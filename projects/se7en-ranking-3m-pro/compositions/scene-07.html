@@ -1,0 +1,101 @@
+<template id="scene-07-template">
+  <div id="root" data-composition-id="scene-07" data-width="1080" data-height="1920" data-duration="8.90">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #r7-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #241E17 0%, #141414 80%);
+      }
+      #r7-mg-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 760px; }
+      #r7-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+
+    <div id="r7-curtain">
+      <div id="r7-mg-rig" data-layout-allow-overflow="true">
+        <svg id="r7-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <defs>
+            <filter id="r7-blur" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur id="r7-blur-val" stdDeviation="0" />
+            </filter>
+          </defs>
+
+          <!-- Linha de base arquitetônica -->
+          <line x1="120" y1="1060" x2="880" y2="1060" stroke="rgba(208,208,208,0.22)" stroke-width="2" />
+
+          <!-- 4 canais ruidosos que recuam e desfocam com rack-focus em 3.6s ("quais serviços realmente geram retorno") -->
+          <g id="r7-noise-cols" filter="url(#r7-blur)">
+            <rect x="150" y="640" width="76" height="420" rx="38" fill="#262626" stroke="rgba(208,208,208,0.3)" stroke-width="2" />
+            <rect x="275" y="720" width="76" height="340" rx="38" fill="#262626" stroke="rgba(208,208,208,0.3)" stroke-width="2" />
+            <rect x="525" y="690" width="76" height="370" rx="38" fill="#262626" stroke="rgba(208,208,208,0.3)" stroke-width="2" />
+            <rect x="775" y="620" width="76" height="440" rx="38" fill="#262626" stroke="rgba(208,208,208,0.3)" stroke-width="2" />
+          </g>
+
+          <!-- 2 canais dourados vencedores que saltam em foco nítido com arcos D3 no topo -->
+          <g id="r7-gold-cols">
+            <rect x="400" y="510" width="84" height="550" rx="42" fill="#AC9472" stroke="#F1F1EF" stroke-width="3" />
+            <rect x="650" y="450" width="84" height="610" rx="42" fill="#F1F1EF" stroke="#AC9472" stroke-width="3.5" />
+          </g>
+
+          <!-- Mostradores D3 rastreados acima dos canais de alto retorno -->
+          <g id="r7-d3-dials" transform="translate(442 418)"></g>
+          <g id="r7-d3-dial2" transform="translate(692 358)"></g>
+        </svg>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/d3/d3.min.js"></script>
+    <script>
+      (function () {
+        const DUR = 8.90;
+        const root = document.querySelector('[data-composition-id="scene-07"]');
+        const curtain = root.querySelector("#r7-curtain");
+        const mgRig = root.querySelector("#r7-mg-rig");
+        const noiseCols = root.querySelector("#r7-noise-cols");
+        const blurVal = root.querySelector("#r7-blur-val");
+        const goldCols = Array.from(root.querySelectorAll("#r7-gold-cols rect"));
+        const d1G = root.querySelector("#r7-d3-dials");
+        const d2G = root.querySelector("#r7-d3-dial2");
+
+        const ns = "http://www.w3.org/2000/svg";
+        function makeDial(parent) {
+          const track = document.createElementNS(ns, "circle");
+          track.setAttribute("r", "42"); track.setAttribute("fill", "#141414");
+          track.setAttribute("stroke", "rgba(208,208,208,0.28)"); track.setAttribute("stroke-width", "6");
+          const arc = document.createElementNS(ns, "path");
+          arc.setAttribute("fill", "#AC9472");
+          parent.append(track, arc);
+          return arc;
+        }
+        const arc1 = makeDial(d1G);
+        const arc2 = makeDial(d2G);
+        const arcGen = d3.arc().innerRadius(34).outerRadius(45).startAngle(0);
+
+        function updateRack(tRaw) {
+          const t = Math.max(0, Math.min(DUR, tRaw));
+          const focusU = Math.max(0, Math.min(1, (t - 3.2) / 1.8));
+          const eFocus = 1 - Math.pow(1 - focusU, 3);
+          blurVal.setAttribute("stdDeviation", (eFocus * 6.5).toFixed(2));
+          noiseCols.setAttribute("opacity", (1 - eFocus * 0.58).toFixed(2));
+
+          const p1 = Math.min(1, Math.max(0.12, (t - 0.5) / 5.5));
+          const p2 = Math.min(1, Math.max(0.15, (t - 1.2) / 5.5));
+          arc1.setAttribute("d", arcGen({ endAngle: Math.PI * 2 * (0.15 + 0.72 * p1) }));
+          arc2.setAttribute("d", arcGen({ endAngle: Math.PI * 2 * (0.18 + 0.78 * p2) }));
+        }
+        updateRack(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateRack(proxy.t) }, 0);
+        tl.fromTo(curtain, { clipPath: "circle(0% at 50% 34%)" }, { clipPath: "circle(165% at 50% 34%)", duration: 0.30, ease: "power3.out" }, 0);
+        tl.fromTo(mgRig, { scale: 0.96, rotateY: -4 }, { scale: 1.05, rotateY: 4, duration: DUR, ease: "sine.inOut" }, 0);
+        tl.fromTo(goldCols, { scaleY: 0.25, transformOrigin: "bottom center" }, { scaleY: 1, stagger: 0.45, duration: 1.15, ease: "back.out(1.4)" }, 0.35);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-07"] = tl;
+      })();
+    </script>
+  </div>
+</template>

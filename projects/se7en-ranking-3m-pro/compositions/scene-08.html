@@ -1,0 +1,119 @@
+<template id="scene-08-template">
+  <div id="root" data-composition-id="scene-08" data-width="1080" data-height="1920" data-duration="14.65">
+    <style>
+      * { box-sizing: border-box; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: transparent; perspective: 1400px; }
+      #r8-curtain {
+        position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #FAF9F6 0%, #F1F1EF 58%, #E1E0DA 100%);
+      }
+      #r8-bg-rig { position: absolute; left: -240px; top: -220px; width: 1560px; height: 2360px; pointer-events: none; }
+      #r8-mg-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 740px; }
+      #r8-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+
+    <div id="r8-curtain">
+      <div id="r8-bg-rig" data-layout-ignore="true">
+        <svg id="r8-grid-svg" viewBox="0 0 1560 2360" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div id="r8-mg-rig" data-layout-allow-overflow="true">
+        <svg id="r8-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+          <defs>
+            <filter id="r8-shadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#141414" flood-opacity="0.18" />
+            </filter>
+          </defs>
+
+          <!-- Arcos concêntricos de arquitetura SE7EN + guia diagonal prévia desde o início -->
+          <circle cx="520" cy="740" r="390" fill="none" stroke="rgba(208,208,208,0.52)" stroke-width="10" stroke-linecap="round" stroke-dasharray="1200 1300" />
+          <circle cx="520" cy="740" r="260" fill="none" stroke="rgba(172,148,114,0.28)" stroke-width="2.5" stroke-dasharray="10 10" />
+          <path d="M 210,980 L 420,820 L 630,660 L 790,500" fill="none" stroke="rgba(20,20,20,0.16)" stroke-width="3" stroke-dasharray="8 8" />
+
+          <!-- Trilha de 4 estações comerciais (morphing a partir da cápsula solta de WhatsApp aos 7.6s) -->
+          <path id="r8-pipeline" d="M 210,980 L 420,820 L 630,660 L 790,500" fill="none" stroke="#AC9472" stroke-width="6" stroke-dasharray="900" stroke-dashoffset="900" />
+          <g id="r8-stations" filter="url(#r8-shadow)">
+            <circle cx="210" cy="980" r="52" fill="#141414" stroke="#AC9472" stroke-width="3.5" />
+            <rect x="368" y="768" width="104" height="104" rx="24" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+            <circle cx="630" cy="660" r="54" fill="#141414" stroke="#F1F1EF" stroke-width="3.5" />
+            <rect x="730" y="440" width="120" height="120" rx="26" fill="#AC9472" stroke="#141414" stroke-width="4" />
+          </g>
+
+          <!-- Cápsula inicial solta ("apenas alguém que responde o WhatsApp" 0..7.5s) -> morfa e percorre a esteira -->
+          <g id="r8-capsule" filter="url(#r8-shadow)">
+            <rect id="r8-cap-box" x="-118" y="-54" width="236" height="108" rx="54" fill="#FFFFFF" stroke="#141414" stroke-width="4" />
+            <circle cx="-48" cy="0" r="10" fill="#141414" />
+            <circle cx="0" cy="0" r="10" fill="#AC9472" />
+            <circle cx="48" cy="0" r="10" fill="#141414" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const DUR = 14.65;
+        const root = document.querySelector('[data-composition-id="scene-08"]');
+        const curtain = root.querySelector("#r8-curtain");
+        const bgRig = root.querySelector("#r8-bg-rig");
+        const gridSvg = root.querySelector("#r8-grid-svg");
+        const mgRig = root.querySelector("#r8-mg-rig");
+        const pipeline = root.querySelector("#r8-pipeline");
+        const stations = Array.from(root.querySelectorAll("#r8-stations > *"));
+        const capsule = root.querySelector("#r8-capsule");
+        const capBox = root.querySelector("#r8-cap-box");
+
+        const ns = "http://www.w3.org/2000/svg";
+        const gMajor = document.createElementNS(ns, "g");
+        gMajor.setAttribute("stroke", "rgba(20,20,20,0.12)");
+        gMajor.setAttribute("stroke-width", "1.4");
+        const gCross = document.createElementNS(ns, "g");
+        gCross.setAttribute("stroke", "rgba(20,20,20,0.34)");
+        gCross.setAttribute("stroke-width", "1.8");
+        for (let x = 162; x <= 1458; x += 162) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", x); l.setAttribute("y1", 0); l.setAttribute("x2", x); l.setAttribute("y2", 2360);
+          gMajor.appendChild(l);
+          for (let y = 162; y <= 2268; y += 162) {
+            const p = document.createElementNS(ns, "path");
+            p.setAttribute("d", `M${x-8},${y} L${x+8},${y} M${x},${y-8} L${x},${y+8}`);
+            gCross.appendChild(p);
+          }
+        }
+        for (let y = 162; y <= 2268; y += 162) {
+          const l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", 0); l.setAttribute("y1", y); l.setAttribute("x2", 1560); l.setAttribute("y2", y);
+          gMajor.appendChild(l);
+        }
+        gridSvg.append(gMajor, gCross);
+
+        function updateMorph(tRaw) {
+          const t = Math.max(0, Math.min(DUR, tRaw));
+          // 0..7.6s: cápsula deriva isolada em (520, 740); 7.6..14.65s: morfa em nó condutor percorrendo as 4 estações
+          const rideU = Math.max(0, Math.min(1, (t - 7.55) / 6.2));
+          const easeRide = 1 - Math.pow(1 - rideU, 2.2);
+          const cx = rideU <= 0 ? (520 + Math.sin(t * 1.4) * 18) : (210 + easeRide * 580);
+          const cy = rideU <= 0 ? (740 + Math.cos(t * 1.7) * 14) : (980 - easeRide * 480);
+          const sc = 1 - Math.min(0.45, rideU * 0.65);
+
+          capsule.setAttribute("transform", `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${sc.toFixed(3)})`);
+          capBox.setAttribute("stroke", rideU > 0.1 ? "#AC9472" : "#141414");
+        }
+        updateMorph(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => updateMorph(proxy.t) }, 0);
+        tl.fromTo(curtain, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.30, ease: "power3.out" }, 0);
+        tl.fromTo(bgRig, { rotateZ: -6, y: 40 }, { rotateZ: 2, y: -40, duration: DUR, ease: "sine.inOut" }, 0);
+        tl.fromTo(mgRig, { scale: 0.96 }, { scale: 1.04, duration: DUR, ease: "sine.inOut" }, 0);
+        tl.fromTo(stations, { scale: 0.25, opacity: 0, transformOrigin: "center" }, { scale: 1, opacity: 1, stagger: 1.15, duration: 0.65, ease: "back.out(1.5)" }, 7.50);
+        tl.fromTo(pipeline, { strokeDashoffset: 900 }, { strokeDashoffset: 0, duration: 4.5, ease: "power2.inOut" }, 7.50);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-08"] = tl;
+      })();
+    </script>
+  </div>
+</template>

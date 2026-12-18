@@ -1,0 +1,104 @@
+{
+  "id": "editorial-dot-bokeh-backdrop",
+  "name": "Editorial Dot-Matrix & Bokeh Backdrop",
+  "description": "Fundo editorial em Canvas 2D com papel radial, grade micro dot-matrix, círculos bokeh multi-profundidade determinísticos via mulberry32 e partículas 4-pontas opcionais.",
+  "category": "efeitos-visuais",
+  "tags": [
+    "backdrop",
+    "bokeh",
+    "dot-matrix",
+    "editorial",
+    "sparkles",
+    "seeded",
+    "canvas"
+  ],
+  "source": "categories/efeitos-visuais/editorial-dot-bokeh-backdrop/src/editorial-dot-bokeh-backdrop.html",
+  "sourceHash": "163acd9e994d28a9cd33311a472268b0cbdce038f9cc780fb58ffca1abc524b6",
+  "parameters": [
+    {
+      "name": "--bg-center",
+      "type": "color",
+      "default": "#faf9fa",
+      "description": "Cor central do gradiente radial do papel editorial"
+    },
+    {
+      "name": "--bg-edge",
+      "type": "color",
+      "default": "#e9ecec",
+      "description": "Cor periférica da vinheta suave do fundo"
+    },
+    {
+      "name": "--dot-color",
+      "type": "color",
+      "default": "rgba(26, 53, 52, 0.14)",
+      "description": "Cor dos pontos da malha micro dot-matrix"
+    },
+    {
+      "name": "--bokeh-color",
+      "type": "color",
+      "default": "#1a3534",
+      "description": "Cor base dos orbes bokeh em profundidade"
+    },
+    {
+      "name": "--sparkle-color",
+      "type": "color",
+      "default": "#1a3534",
+      "description": "Cor das partículas estrela 4-pontas"
+    },
+    {
+      "name": "--drift-speed",
+      "type": "number",
+      "default": 1,
+      "description": "Multiplicador da velocidade de deriva senoidal"
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "default": 4207,
+      "description": "Semente determinística do PRNG mulberry32"
+    },
+    {
+      "name": "dotPitch",
+      "type": "number",
+      "default": 34,
+      "description": "Espaçamento em px da grade de pontos"
+    },
+    {
+      "name": "bokehCount",
+      "type": "number",
+      "default": 22,
+      "description": "Número de círculos bokeh multi-profundidade"
+    },
+    {
+      "name": "sparkleCount",
+      "type": "number",
+      "default": 8,
+      "description": "Quantidade de partículas 4-pontas"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    }
+  ],
+  "implementation": "categories/efeitos-visuais/editorial-dot-bokeh-backdrop/README.md",
+  "example": "categories/efeitos-visuais/editorial-dot-bokeh-backdrop/example.html",
+  "demo": {
+    "path": "categories/efeitos-visuais/editorial-dot-bokeh-backdrop/demo/preview.png",
+    "captureAt": 1.5
+  },
+  "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, cenas 00:00–00:05, 00:07–00:14 e 00:19–00:30).",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+  "knownLimitations": [
+    "Canvas configurado para 1920x1080; valores acima de 48 orbes aumentam o custo de fill em CPU.",
+    "Em cenários sobrepostos, aplicar como camada inferior (z-index menor) no root."
+  ],
+  "version": "0.3.2",
+  "validationStatus": "aprovado",
+  "lastValidatedAt": "2026-12-08T21:08:30.900Z"
+}

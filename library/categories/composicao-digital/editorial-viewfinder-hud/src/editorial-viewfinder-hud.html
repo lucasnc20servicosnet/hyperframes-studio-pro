@@ -1,0 +1,148 @@
+<template id="editorial-viewfinder-hud-template">
+  <div
+    id="root"
+    data-composition-id="editorial-viewfinder-hud"
+    data-duration="4.0"
+    data-composition-variables='[
+      {"id":"recLabel","type":"string","label":"Rótulo de gravação","default":"REC"},
+      {"id":"startOffsetSeconds","type":"number","label":"Offset inicial (s)","default":10,"min":0,"max":3600,"step":1},
+      {"id":"fps","type":"number","label":"Taxa de quadros","default":30,"min":24,"max":60,"step":1}
+    ]'
+  >
+    <style>
+      @font-face {
+        font-family: "Courier Prime";
+        font-style: normal;
+        font-weight: 400;
+        src: url("assets/fonts/courier-prime.woff2") format("woff2");
+      }
+
+      #root {
+        --hud-ink: #5b6362;
+        --hud-bracket: rgba(24, 26, 26, 0.34);
+        --rec-dot-color: #181a1a;
+        --hud-font-size: 22px;
+        --font-mono: "Courier Prime", "Space Mono", monospace;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        font-family: var(--font-mono);
+      }
+
+      .evh-bracket {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        border-color: var(--hud-bracket);
+        border-style: solid;
+        border-width: 0;
+      }
+      .evh-tl { left: 48px; top: 48px; border-top-width: 2px; border-left-width: 2px; }
+      .evh-tr { right: 48px; top: 48px; border-top-width: 2px; border-right-width: 2px; }
+      .evh-bl { left: 48px; bottom: 48px; border-bottom-width: 2px; border-left-width: 2px; }
+      .evh-br { right: 48px; bottom: 48px; border-bottom-width: 2px; border-right-width: 2px; }
+
+      #evh-rec-group {
+        position: absolute;
+        left: 78px;
+        top: 66px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--hud-ink);
+        font-size: var(--hud-font-size);
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        line-height: 1;
+      }
+
+      #evh-rec-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--rec-dot-color);
+        flex-shrink: 0;
+      }
+
+      #evh-timecode {
+        position: absolute;
+        right: 78px;
+        top: 66px;
+        color: var(--hud-ink);
+        font-size: var(--hud-font-size);
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        margin: 0;
+      }
+    </style>
+
+    <div class="evh-bracket evh-tl" data-layout-ignore></div>
+    <div class="evh-bracket evh-tr" data-layout-ignore></div>
+    <div class="evh-bracket evh-bl" data-layout-ignore></div>
+    <div class="evh-bracket evh-br" data-layout-ignore></div>
+
+    <div id="evh-rec-group">
+      <span id="evh-rec-dot" data-layout-ignore></span>
+      <span id="evh-rec-label" data-var-text="recLabel">REC</span>
+    </div>
+
+    <p id="evh-timecode">00:00:10:00</p>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="editorial-viewfinder-hud"]');
+        const recDot = root.querySelector("#evh-rec-dot");
+        const recLabel = root.querySelector("#evh-rec-label");
+        const tcEl = root.querySelector("#evh-timecode");
+
+        const vars =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables() || {}
+            : {};
+
+        if (vars.recLabel) recLabel.textContent = String(vars.recLabel);
+        const startOffset = Number.isFinite(Number(vars.startOffsetSeconds)) ? Math.max(0, Number(vars.startOffsetSeconds)) : 10;
+        const fps = Number.isFinite(Number(vars.fps)) ? Math.min(60, Math.max(24, Math.round(Number(vars.fps)))) : 30;
+        const duration = Number(root.getAttribute("data-duration")) || 4.0;
+
+        function formatTc(sec) {
+          const totalFrames = Math.max(0, Math.floor((startOffset + sec) * fps));
+          const ff = totalFrames % fps;
+          const totalSec = Math.floor(totalFrames / fps);
+          const ss = totalSec % 60;
+          const mm = Math.floor(totalSec / 60) % 60;
+          const hh = Math.floor(totalSec / 3600);
+          const pad = (n) => String(n).padStart(2, "0");
+          return `${pad(hh)}:${pad(mm)}:${pad(ss)}:${pad(ff)}`;
+        }
+
+        const state = { sec: 0 };
+        const tl = gsap.timeline({ paused: true });
+
+        tl.to(state, {
+          sec: duration,
+          duration,
+          ease: "none",
+          onUpdate: () => {
+            tcEl.textContent = formatTc(state.sec);
+          },
+        }, 0);
+
+        // Subtle deterministic pulse on REC indicator at ~1.5 Hz (matching 95 BPM groove)
+        const step = 0.63;
+        for (let t = 0; t < duration - 0.1; t += step) {
+          tl.to(recDot, { opacity: 0.25, duration: step * 0.45, ease: "sine.inOut" }, t);
+          tl.to(recDot, { opacity: 1, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.45);
+        }
+
+        tcEl.textContent = formatTc(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["editorial-viewfinder-hud"] = tl;
+      })();
+    </script>
+  </div>
+</template>

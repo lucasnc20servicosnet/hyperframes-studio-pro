@@ -1,0 +1,315 @@
+<template id="editorial-serif-blur-reveal-template">
+  <div
+    id="root"
+    data-composition-id="editorial-serif-blur-reveal"
+    data-duration="3.6"
+    data-composition-variables='[
+      {"id":"headlineLead","type":"string","label":"Texto principal (romano)","default":"Uma parte\nde"},
+      {"id":"headlineAccent","type":"string","label":"Destaque itálico","default":"você"},
+      {"id":"subline","type":"string","label":"Linha de apoio","default":"torceu para ser verdade."},
+      {"id":"align","type":"enum","label":"Alinhamento","default":"left","options":[{"value":"left","label":"Esquerda"},{"value":"center","label":"Centro"}]},
+      {"id":"blurPeak","type":"number","label":"Blur vertical inicial (px)","default":18,"min":0,"max":36,"step":2}
+    ]'
+  >
+    <style>
+      @font-face {
+        font-family: "Editorial Serif";
+        font-style: normal;
+        font-weight: 600 800;
+        src: url("assets/fonts/editorial-roman-bold.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Editorial Serif";
+        font-style: normal;
+        font-weight: 400 500;
+        src: url("assets/fonts/editorial-roman-reg.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Editorial Serif";
+        font-style: italic;
+        font-weight: 400 700;
+        src: url("assets/fonts/editorial-italic.woff2") format("woff2");
+      }
+
+      #root {
+        --bg: transparent;
+        --ink: #181a1a;
+        --accent: #1a3635;
+        --muted: #666e6d;
+        --bokeh-tint: rgba(210, 224, 223, 0.42);
+        --font-display: "Editorial Serif", "EB Garamond", Georgia, serif;
+        --headline-size: clamp(72px, 5.9vw, 108px);
+        --subline-size: clamp(34px, 2.7vw, 46px);
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-display);
+      }
+
+      #esbr-filter-defs {
+        position: absolute;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+      }
+
+      #esbr-stage {
+        position: absolute;
+        left: 7%;
+        top: 8%;
+        width: 90%;
+        height: 84%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 24px;
+      }
+
+      #esbr-stage.is-center {
+        left: 7%;
+        width: 86%;
+        align-items: center;
+        text-align: center;
+      }
+
+      #esbr-headline {
+        margin: 0;
+        max-width: 1040px;
+        font-family: var(--font-display);
+        font-size: var(--headline-size);
+        font-weight: 700;
+        font-variation-settings: "SOFT" 20, "WONK" 0, "opsz" 72;
+        line-height: 1.04;
+        letter-spacing: -0.024em;
+        color: var(--ink);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 0.25em;
+        row-gap: 0.04em;
+      }
+
+      #esbr-stage.is-center #esbr-headline {
+        justify-content: center;
+      }
+
+      .esbr-break {
+        flex-basis: 100%;
+        height: 0;
+      }
+
+      #esbr-subline {
+        margin: 4px 0 0 0;
+        max-width: 860px;
+        font-family: var(--font-display);
+        font-size: var(--subline-size);
+        font-weight: 400;
+        font-style: italic;
+        line-height: 1.24;
+        letter-spacing: -0.01em;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 0.24em;
+        row-gap: 0.08em;
+      }
+
+      #esbr-stage.is-center #esbr-subline {
+        justify-content: center;
+      }
+
+      .esbr-word-mask {
+        display: inline-block;
+        overflow: hidden;
+        padding: 0.16em 0.08em;
+        margin: -0.16em -0.08em;
+        vertical-align: bottom;
+      }
+
+      .esbr-word-span {
+        display: inline-block;
+        opacity: 0;
+      }
+
+      .esbr-word-accent {
+        font-style: italic;
+        font-weight: 500;
+        color: var(--accent);
+        letter-spacing: -0.015em;
+      }
+
+      .esbr-sub-strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .esbr-fg-bokeh {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--bokeh-tint) 0%, rgba(210, 224, 223, 0) 70%);
+        filter: blur(5px);
+        pointer-events: none;
+        opacity: 0;
+      }
+    </style>
+
+    <svg id="esbr-filter-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" data-layout-ignore></svg>
+
+    <div id="esbr-stage">
+      <h1 id="esbr-headline"></h1>
+      <p id="esbr-subline"></p>
+      <div class="esbr-fg-bokeh" id="esbr-fb-1" style="left:6%;top:32%;width:92px;height:92px;" data-layout-ignore></div>
+      <div class="esbr-fg-bokeh" id="esbr-fb-2" style="left:46%;top:64%;width:128px;height:128px;" data-layout-ignore></div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const NS = "http://www.w3.org/2000/svg";
+        const root = document.querySelector('[data-composition-id="editorial-serif-blur-reveal"]');
+        const defsSvg = root.querySelector("#esbr-filter-defs");
+        const stage = root.querySelector("#esbr-stage");
+        const headlineEl = root.querySelector("#esbr-headline");
+        const sublineEl = root.querySelector("#esbr-subline");
+        const fb1 = root.querySelector("#esbr-fb-1");
+        const fb2 = root.querySelector("#esbr-fb-2");
+
+        const vars =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables() || {}
+            : {};
+
+        const headlineLead = vars.headlineLead != null ? String(vars.headlineLead) : "Uma parte\nde";
+        const headlineAccent = vars.headlineAccent != null ? String(vars.headlineAccent) : "você";
+        const subline = vars.subline != null ? String(vars.subline) : "torceu para ser verdade.";
+        const align = vars.align === "center" ? "center" : "left";
+        const blurPeak = Number.isFinite(Number(vars.blurPeak)) ? Math.min(36, Math.max(0, Number(vars.blurPeak))) : 18;
+        const duration = Number(root.getAttribute("data-duration")) || 3.6;
+
+        if (align === "center") stage.classList.add("is-center");
+
+        const defs = document.createElementNS(NS, "defs");
+        defsSvg.appendChild(defs);
+
+        const animatedWords = [];
+        let filterIdx = 0;
+
+        function makeWord(token, isAccent, extraClass) {
+          const id = `esbr-blur-${++filterIdx}`;
+          const filt = document.createElementNS(NS, "filter");
+          filt.setAttribute("id", id);
+          filt.setAttribute("x", "-20%");
+          filt.setAttribute("y", "-60%");
+          filt.setAttribute("width", "140%");
+          filt.setAttribute("height", "220%");
+          const blurNode = document.createElementNS(NS, "feGaussianBlur");
+          blurNode.setAttribute("in", "SourceGraphic");
+          blurNode.setAttribute("stdDeviation", `0 ${blurPeak}`);
+          filt.appendChild(blurNode);
+          defs.appendChild(filt);
+
+          const mask = document.createElement("span");
+          mask.className = "esbr-word-mask";
+          const span = document.createElement("span");
+          span.className = `esbr-word-span${isAccent ? " esbr-word-accent" : ""}${extraClass ? " " + extraClass : ""}`;
+          span.style.filter = `url(#${id})`;
+          span.textContent = token;
+          mask.appendChild(span);
+
+          animatedWords.push({ span, blurNode });
+          return mask;
+        }
+
+        // Split lead lines preserving explicit newlines
+        const leadLines = headlineLead.split(/\n+/);
+        leadLines.forEach((lineText, li) => {
+          const words = lineText.trim().split(/\s+/).filter(Boolean);
+          words.forEach((w) => headlineEl.appendChild(makeWord(w, false, "")));
+          if (li < leadLines.length - 1) {
+            const br = document.createElement("span");
+            br.className = "esbr-break";
+            headlineEl.appendChild(br);
+          }
+        });
+
+        const accentWords = headlineAccent.trim().split(/\s+/).filter(Boolean);
+        accentWords.forEach((w) => headlineEl.appendChild(makeWord(w, true, "")));
+
+        const subTokens = subline.trim().split(/\s+/).filter(Boolean);
+        const subWords = [];
+        const strongThreshold = subTokens.length >= 4 ? subTokens.length - 2 : subTokens.length;
+        if (subTokens.length > 0) {
+          subTokens.forEach((w, idx) => {
+            const mask = makeWord(w, false, idx >= strongThreshold ? "esbr-sub-strong" : "");
+            const entry = animatedWords[animatedWords.length - 1];
+            subWords.push(entry);
+            sublineEl.appendChild(mask);
+          });
+        } else {
+          sublineEl.style.display = "none";
+        }
+
+        const tl = gsap.timeline({ paused: true });
+        const leadTotal = animatedWords.length - subWords.length;
+
+        for (let i = 0; i < leadTotal; i++) {
+          const item = animatedWords[i];
+          const at = 0.08 + i * 0.14;
+          const proxy = { b: blurPeak };
+          tl.fromTo(
+            item.span,
+            { y: 26, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+            at,
+          );
+          tl.to(
+            proxy,
+            {
+              b: 0,
+              duration: 0.42,
+              ease: "power3.out",
+              onUpdate: () => item.blurNode.setAttribute("stdDeviation", `0 ${proxy.b.toFixed(2)}`),
+            },
+            at,
+          );
+        }
+
+        const subStart = Math.max(0.65, 0.18 + leadTotal * 0.15);
+        subWords.forEach((item, idx) => {
+          const at = subStart + idx * 0.11;
+          const proxy = { b: blurPeak * 0.8 };
+          tl.fromTo(
+            item.span,
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.36, ease: "power2.out" },
+            at,
+          );
+          tl.to(
+            proxy,
+            {
+              b: 0,
+              duration: 0.36,
+              ease: "power2.out",
+              onUpdate: () => item.blurNode.setAttribute("stdDeviation", `0 ${proxy.b.toFixed(2)}`),
+            },
+            at,
+          );
+        });
+
+        // Subtle foreground lens bokeh drift over typography
+        tl.fromTo(fb1, { x: -16, opacity: 0 }, { x: 18, opacity: 0.55, duration: duration * 0.5, ease: "sine.inOut" }, 0.3);
+        tl.to(fb1, { opacity: 0, duration: 0.4 }, duration - 0.55);
+        tl.fromTo(fb2, { y: 14, opacity: 0 }, { y: -16, opacity: 0.48, duration: duration * 0.55, ease: "sine.inOut" }, 0.45);
+        tl.to(fb2, { opacity: 0, duration: 0.4 }, duration - 0.55);
+
+        const exitAt = Math.max(duration - 0.32, 2.2);
+        tl.to([headlineEl, sublineEl], { y: -12, opacity: 0, duration: 0.26, ease: "power2.in" }, exitAt);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["editorial-serif-blur-reveal"] = tl;
+      })();
+    </script>
+  </div>
+</template>

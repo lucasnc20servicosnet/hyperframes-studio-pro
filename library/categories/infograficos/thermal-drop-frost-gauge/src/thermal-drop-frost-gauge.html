@@ -1,0 +1,413 @@
+<template id="thermal-drop-frost-gauge-template">
+  <div
+    id="root"
+    data-composition-id="thermal-drop-frost-gauge"
+    data-duration="4.2"
+    data-composition-variables='[
+      {"id":"topLabel","type":"string","label":"Rótulo superior (quente)","default":"quente"},
+      {"id":"bottomLabel","type":"string","label":"Rótulo inferior (frio)","default":"fria"},
+      {"id":"statusBadge","type":"string","label":"Arroba / título do cartão","default":"@dr.parado"},
+      {"id":"subStatus","type":"string","label":"Subtítulo itálico","default":"último post: há 2 anos"},
+      {"id":"seed","type":"number","label":"Semente PRNG dos cristais","default":7711,"min":1,"max":999999,"step":1}
+    ]'
+  >
+    <style>
+      @font-face {
+        font-family: "Editorial Serif";
+        font-style: normal;
+        font-weight: 600 800;
+        src: url("assets/fonts/editorial-roman-bold.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Editorial Serif";
+        font-style: normal;
+        font-weight: 400 500;
+        src: url("assets/fonts/editorial-roman-reg.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Editorial Serif";
+        font-style: italic;
+        font-weight: 400 700;
+        src: url("assets/fonts/editorial-italic.woff2") format("woff2");
+      }
+
+      #root {
+        --bg: transparent;
+        --hot-color: #1a3635;
+        --cold-color: #9ba5a5;
+        --ink: #181a1a;
+        --muted: #626a69;
+        --card-bg: #ffffff;
+        --font-display: "Editorial Serif", "EB Garamond", Georgia, serif;
+        --font-body: "Inter", "Outfit", sans-serif;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-display);
+      }
+
+      #tdfg-stage {
+        position: absolute;
+        left: 4%;
+        top: 6%;
+        width: 92%;
+        height: 88%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: min(64px, 5vw);
+      }
+
+      #tdfg-card-wrap {
+        position: relative;
+        width: min(430px, 62%);
+        height: min(630px, 85%);
+      }
+
+      #tdfg-card {
+        position: absolute;
+        inset: 0;
+        border-radius: 36px;
+        background: var(--card-bg);
+        border: 4.5px solid var(--ink);
+        padding: 34px 30px;
+        box-shadow: 0 24px 58px rgba(26, 54, 53, 0.13);
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        overflow: hidden;
+      }
+
+      #tdfg-frost-mist {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 55% 20%, rgba(215, 228, 230, 0.34) 0%, rgba(235, 240, 240, 0.18) 100%);
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      #tdfg-card-head {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      #tdfg-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        border: 3px solid var(--ink);
+        background: #eef1f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      #tdfg-head-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      #tdfg-card-status {
+        font-family: var(--font-body);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        margin: 0;
+      }
+
+      #tdfg-card-sub {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-style: italic;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      #tdfg-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .tdfg-tile {
+        aspect-ratio: 1;
+        border-radius: 12px;
+        background: linear-gradient(125deg, #e5e4e3 0%, #f1f0ef 50%, #e7e6e5 100%);
+      }
+
+      #tdfg-cobweb {
+        position: absolute;
+        right: 26px;
+        top: 132px;
+        width: 124px;
+        height: 124px;
+        pointer-events: none;
+      }
+
+      #tdfg-frost-layer {
+        position: absolute;
+        inset: -36px -34px -24px -34px;
+        width: calc(100% + 68px);
+        height: calc(100% + 60px);
+        pointer-events: none;
+        overflow: visible;
+      }
+
+      #tdfg-gauge-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .tdfg-label {
+        font-family: var(--font-display);
+        font-size: 32px;
+        font-style: italic;
+        font-weight: 500;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      #tdfg-thermo-svg {
+        width: 150px;
+        height: 500px;
+        overflow: visible;
+      }
+    </style>
+
+    <div id="tdfg-stage">
+      <div id="tdfg-card-wrap">
+        <div id="tdfg-card">
+          <div id="tdfg-frost-mist" data-layout-ignore></div>
+
+          <div id="tdfg-card-head">
+            <div id="tdfg-avatar" data-layout-ignore>
+              <svg width="42" height="42" viewBox="0 0 64 64">
+                <circle cx="32" cy="24" r="13" fill="var(--muted)" />
+                <path d="M 10 54 C 10 40 54 40 54 54" fill="var(--muted)" />
+              </svg>
+            </div>
+            <div id="tdfg-head-meta">
+              <p id="tdfg-card-status" data-var-text="statusBadge">@dr.parado</p>
+              <p id="tdfg-card-sub" data-var-text="subStatus">último post: há 2 anos</p>
+            </div>
+          </div>
+
+          <div id="tdfg-grid" data-layout-ignore>
+            <div class="tdfg-tile"></div>
+            <div class="tdfg-tile"></div>
+            <div class="tdfg-tile"></div>
+            <div class="tdfg-tile"></div>
+            <div class="tdfg-tile"></div>
+            <div class="tdfg-tile"></div>
+          </div>
+
+          <svg id="tdfg-cobweb" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+            <path class="tdfg-web-line" d="M 138 2 L 16 42 M 138 2 L 36 92 M 138 2 L 88 130 M 138 2 L 134 138 M 138 2 L 4 14" fill="none" stroke="rgba(116,126,126,0.72)" stroke-width="1.6" />
+            <path class="tdfg-web-arc" d="M 108 6 Q 110 24 128 32 M 78 10 Q 84 46 122 64 M 44 14 Q 56 70 118 98 M 12 18 Q 36 96 114 130" fill="none" stroke="rgba(116,126,126,0.62)" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <!-- Crystalline optical snowflakes overlapping card border just like reference depth -->
+        <svg id="tdfg-frost-layer" viewBox="0 0 478 670" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+          <defs>
+            <filter id="tdfg-blur-near" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="0.4" />
+            </filter>
+            <filter id="tdfg-blur-mid" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="1.9" />
+            </filter>
+            <filter id="tdfg-blur-far" x="-70%" y="-70%" width="240%" height="240%">
+              <feGaussianBlur stdDeviation="3.6" />
+            </filter>
+          </defs>
+        </svg>
+      </div>
+
+      <div id="tdfg-gauge-col">
+        <p id="tdfg-hot-label" class="tdfg-label" data-var-text="topLabel">quente</p>
+        <svg id="tdfg-thermo-svg" viewBox="0 0 160 520" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+          <defs>
+            <filter id="tdfg-glow" x="-40%" y="-20%" width="180%" height="140%">
+              <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#1a3635" flood-opacity="0.24" />
+            </filter>
+          </defs>
+          <!-- Outer casing -->
+          <path
+            d="M 52 30 A 28 28 0 0 1 108 30 L 108 378 A 54 54 0 1 1 52 378 Z"
+            fill="#ffffff"
+            stroke="var(--ink)"
+            stroke-width="4.5"
+            filter="url(#tdfg-glow)"
+          />
+          <!-- Mercury column + round bulb -->
+          <rect id="tdfg-mercury-col" x="62" y="54" width="36" height="354" rx="18" fill="var(--hot-color)" />
+          <circle id="tdfg-mercury-bulb" cx="80" cy="422" r="44" fill="var(--hot-color)" />
+          <!-- Right calibration tick marks -->
+          <line x1="118" y1="68" x2="142" y2="68" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="118" y1="146" x2="138" y2="146" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+          <line x1="118" y1="224" x2="142" y2="224" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="118" y1="302" x2="138" y2="302" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+        </svg>
+        <p id="tdfg-cold-label" class="tdfg-label" data-var-text="bottomLabel">fria</p>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const NS = "http://www.w3.org/2000/svg";
+        const root = document.querySelector('[data-composition-id="thermal-drop-frost-gauge"]');
+        const cardWrap = root.querySelector("#tdfg-card-wrap");
+        const frostMist = root.querySelector("#tdfg-frost-mist");
+        const gaugeCol = root.querySelector("#tdfg-gauge-col");
+        const mercCol = root.querySelector("#tdfg-mercury-col");
+        const mercBulb = root.querySelector("#tdfg-mercury-bulb");
+        const hotLabel = root.querySelector("#tdfg-hot-label");
+        const coldLabel = root.querySelector("#tdfg-cold-label");
+        const webLines = Array.from(root.querySelectorAll(".tdfg-web-line, .tdfg-web-arc"));
+        const frostSvg = root.querySelector("#tdfg-frost-layer");
+
+        const vars =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables() || {}
+            : {};
+
+        if (vars.topLabel) hotLabel.textContent = String(vars.topLabel);
+        if (vars.bottomLabel) coldLabel.textContent = String(vars.bottomLabel);
+        if (vars.statusBadge) root.querySelector("#tdfg-card-status").textContent = String(vars.statusBadge);
+        if (vars.subStatus) root.querySelector("#tdfg-card-sub").textContent = String(vars.subStatus);
+        const seed = Number.isFinite(Number(vars.seed)) ? Math.round(Number(vars.seed)) : 7711;
+
+        function mulberry32(s) {
+          let a = s >>> 0;
+          return function () {
+            a |= 0;
+            a = (a + 0x6d2b79f5) | 0;
+            let t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+        const rand = mulberry32(seed);
+
+        webLines.forEach((p) => {
+          const len = p.getTotalLength();
+          p.style.strokeDasharray = `${len}`;
+          p.style.strokeDashoffset = `${len}`;
+        });
+
+        // Build bold 6-branch branching snowflakes across 3 optical depth planes
+        const snowAnchors = [
+          [74, 48], [220, 32], [392, 46],
+          [116, 152], [358, 128], [430, 210],
+          [84, 295], [268, 250], [398, 355],
+          [190, 415], [452, 452], [310, 195],
+        ];
+        const crystals = snowAnchors.map((pt, i) => {
+          const cx = pt[0] + (rand() - 0.5) * 26;
+          const cy = pt[1] + (rand() - 0.5) * 22;
+          const tier = i % 3;
+          const r = tier === 0 ? 22 + rand() * 8 : tier === 1 ? 18 + rand() * 10 : 14 + rand() * 8;
+          const g = document.createElementNS(NS, "g");
+          const filterId = tier === 0 ? "tdfg-blur-near" : tier === 1 ? "tdfg-blur-mid" : "tdfg-blur-far";
+          const col = tier === 0 ? "#1a3635" : tier === 1 ? "#4e5e5d" : "#7e8a89";
+          g.setAttribute("filter", `url(#${filterId})`);
+
+          for (let a = 0; a < 3; a++) {
+            const ang = (a * 60 * Math.PI) / 180;
+            const dx = Math.cos(ang) * r;
+            const dy = Math.sin(ang) * r;
+            const ln = document.createElementNS(NS, "line");
+            ln.setAttribute("x1", (-dx).toFixed(1));
+            ln.setAttribute("y1", (-dy).toFixed(1));
+            ln.setAttribute("x2", dx.toFixed(1));
+            ln.setAttribute("y2", dy.toFixed(1));
+            ln.setAttribute("stroke", col);
+            ln.setAttribute("stroke-width", tier === 0 ? "3.2" : "2.8");
+            ln.setAttribute("stroke-linecap", "round");
+            g.appendChild(ln);
+
+            // Forked crystalline ticks near both tips
+            [-1, 1].forEach((dir) => {
+              const bx = dir * Math.cos(ang) * r * 0.62;
+              const by = dir * Math.sin(ang) * r * 0.62;
+              [-0.65, 0.65].forEach((off) => {
+                const fAng = ang + off;
+                const fx = bx + dir * Math.cos(fAng) * r * 0.34;
+                const fy = by + dir * Math.sin(fAng) * r * 0.34;
+                const fl = document.createElementNS(NS, "line");
+                fl.setAttribute("x1", bx.toFixed(1));
+                fl.setAttribute("y1", by.toFixed(1));
+                fl.setAttribute("x2", fx.toFixed(1));
+                fl.setAttribute("y2", fy.toFixed(1));
+                fl.setAttribute("stroke", col);
+                fl.setAttribute("stroke-width", "2.2");
+                fl.setAttribute("stroke-linecap", "round");
+                g.appendChild(fl);
+              });
+            });
+          }
+
+          g.setAttribute("transform", `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${(rand() * 50).toFixed(1)})`);
+          g.style.opacity = "0";
+          frostSvg.appendChild(g);
+          return { el: g, driftY: 10 + rand() * 18, maxAlpha: tier === 0 ? 0.85 : tier === 1 ? 0.68 : 0.48, tier };
+        });
+
+        const tl = gsap.timeline({ paused: true });
+
+        // 1. White profile card & teal-filled thermometer enter strong
+        tl.fromTo(cardWrap, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0);
+        tl.fromTo(gaugeCol, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.08);
+
+        // 2. Cobweb spreads gradually over top-right tile
+        webLines.forEach((line, i) => {
+          tl.to(line, { strokeDashoffset: 0, duration: 0.44, ease: "power2.out" }, 0.52 + i * 0.08);
+        });
+
+        // 3. Column holds rich teal until ~2.45s, then drops while frosting to cool slate
+        tl.fromTo(
+          mercCol,
+          { attr: { y: 54, height: 354 }, fill: "#1a3635" },
+          { attr: { y: 360, height: 48 }, fill: "#9ba5a5", duration: 1.25, ease: "power2.inOut" },
+          2.45,
+        );
+        tl.fromTo(
+          mercBulb,
+          { fill: "#1a3635" },
+          { fill: "#9ba5a5", duration: 1.15, ease: "power2.inOut" },
+          2.55,
+        );
+        tl.to(frostMist, { opacity: 1, duration: 0.9, ease: "sine.inOut" }, 2.65);
+        tl.to(coldLabel, { color: "#181a1a", fontWeight: 700, duration: 0.45 }, 2.75);
+
+        // 4. Multi-depth crystalline snowflakes pop & drift across edges
+        crystals.forEach((cr, i) => {
+          const at = 2.25 + i * 0.085;
+          tl.fromTo(
+            cr.el,
+            { scale: 0.3, opacity: 0, transformOrigin: "50% 50%" },
+            { scale: 1, opacity: cr.maxAlpha, duration: 0.34, ease: "back.out(1.7)" },
+            at,
+          );
+          tl.to(cr.el, { y: `+=${cr.driftY}`, duration: 1.15, ease: "sine.inOut" }, at);
+        });
+
+        // 5. Clean exit
+        tl.to([cardWrap, gaugeCol], { opacity: 0, duration: 0.25, ease: "power2.in" }, 3.92);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["thermal-drop-frost-gauge"] = tl;
+      })();
+    </script>
+  </div>
+</template>

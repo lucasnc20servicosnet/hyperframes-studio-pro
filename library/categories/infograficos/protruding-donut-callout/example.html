@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Exemplo — Protruding Wedge Donut Callout</title>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <style>
+      html, body, #root { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #f6f7f6; }
+      .scene { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="example-protruding-donut-callout" data-width="1920" data-height="1080" data-start="0" data-duration="3.8">
+      <div
+        id="comp-host"
+        class="clip scene"
+        data-track-kind="graphics"
+        data-composition-id="protruding-donut-callout"
+        data-composition-src="compositions/protruding-donut-callout.html"
+        data-start="0"
+        data-duration="3.8"
+      ></div>
+      <script>
+        window.__timelines = window.__timelines || {};
+        window.__timelines["example-protruding-donut-callout"] = gsap.timeline({ paused: true });
+      </script>
+    </div>
+  </body>
+</html>

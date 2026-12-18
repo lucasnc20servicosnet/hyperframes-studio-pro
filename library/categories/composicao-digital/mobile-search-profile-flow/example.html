@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Exemplo — Mobile Search-to-Profile Sequence</title>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <style>
+      html, body, #root { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #f6f7f6; }
+      .scene { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="example-mobile-search-profile-flow" data-width="1920" data-height="1080" data-start="0" data-duration="4.8">
+      <div
+        id="comp-host"
+        class="clip scene"
+        data-track-kind="graphics"
+        data-composition-id="mobile-search-profile-flow"
+        data-composition-src="compositions/mobile-search-profile-flow.html"
+        data-start="0"
+        data-duration="4.8"
+      ></div>
+      <script>
+        window.__timelines = window.__timelines || {};
+        window.__timelines["example-mobile-search-profile-flow"] = gsap.timeline({ paused: true });
+      </script>
+    </div>
+  </body>
+</html>

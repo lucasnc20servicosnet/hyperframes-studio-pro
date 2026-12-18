@@ -1,0 +1,90 @@
+{
+  "id": "protruding-donut-callout",
+  "name": "Protruding Wedge Donut Callout",
+  "description": "Gráfico donut editorial em SVG com fatia principal em raio expandido e sombra projetada, contador circular interno, arco tracejado curvo com rótulo e partículas 4-pontas.",
+  "category": "infograficos",
+  "tags": [
+    "donut",
+    "protruding-slice",
+    "callout-line",
+    "editorial-data",
+    "sparkles",
+    "chart"
+  ],
+  "source": "categories/infograficos/protruding-donut-callout/src/protruding-donut-callout.html",
+  "sourceHash": "a4ecc899b14cb43a6c00d0462a4e31d21925554a7c089b536aaa6097c886cce6",
+  "parameters": [
+    {
+      "name": "--bg",
+      "type": "color",
+      "default": "transparent",
+      "description": "Fundo da composição"
+    },
+    {
+      "name": "--ring-bg",
+      "type": "color",
+      "default": "#efedeb",
+      "description": "Preenchimento do anel base"
+    },
+    {
+      "name": "--ring-stroke",
+      "type": "color",
+      "default": "#191718",
+      "description": "Contorno do anel e do aro central"
+    },
+    {
+      "name": "--slice-color",
+      "type": "color",
+      "default": "#1a3534",
+      "description": "Cor da fatia saliente de raio expandido"
+    },
+    {
+      "name": "--accent",
+      "type": "color",
+      "default": "#1a3534",
+      "description": "Cor do rótulo do callout e partículas 4-pontas"
+    },
+    {
+      "name": "percentage",
+      "type": "number",
+      "default": 35,
+      "description": "Porcentagem alvo da fatia saliente (5–95)"
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "%",
+      "description": "Sufixo exibido no contador central"
+    },
+    {
+      "name": "calloutLabel",
+      "type": "data-var-text",
+      "default": "destaque",
+      "description": "Rótulo em serifa itálica conectado pela linha tracejada"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    }
+  ],
+  "implementation": "categories/infograficos/protruding-donut-callout/README.md",
+  "example": "categories/infograficos/protruding-donut-callout/example.html",
+  "demo": {
+    "path": "categories/infograficos/protruding-donut-callout/demo/preview.png",
+    "captureAt": 2.1
+  },
+  "origin": "Engenharia reversa de estudo audiovisual (referência Instagram DfhqrG1sd4M, gráfico 14%→35% em 00:07.8–00:11.45).",
+  "licenseAndRights": "Autoral HyperFrames Studio Pro; técnica extraída e parametrizada com código e vetores neutros livres de marcas, rostos ou mídias protegidas.",
+  "knownLimitations": [
+    "Linha tracejada e rótulo calibrados para fatia entre 15% e 50% a partir das 12h em sentido horário."
+  ],
+  "version": "0.3.1",
+  "validationStatus": "aprovado",
+  "lastValidatedAt": "2026-12-08T21:09:08.009Z"
+}

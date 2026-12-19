@@ -1,0 +1,362 @@
+<template id="viral-3d-grid-typography-template">
+  <div
+    id="root"
+    data-composition-id="viral-3d-grid-typography"
+    data-duration="3.6"
+    data-composition-variables='[
+      {"id":"eyebrow","type":"string","label":"Linha superior leve","default":"você não perde pacientes"},
+      {"id":"heroRoman","type":"string","label":"Palavra forte (romano)","default":"por"},
+      {"id":"heroItalic","type":"string","label":"Palavra de impacto (itálico)","default":"preço,"},
+      {"id":"payoffLine","type":"string","label":"Linha de fechamento","default":"perde na desconexão."},
+      {"id":"tiltAngle","type":"number","label":"Ângulo Dutch 3D (graus)","default":-11,"min":-22,"max":22,"step":1}
+    ]'
+  >
+    <style>
+      @font-face {
+        font-family: "Editorial Serif";
+        font-style: normal;
+        font-weight: 600 800;
+        src: url("assets/fonts/editorial-roman-bold.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Editorial Serif";
+        font-style: normal;
+        font-weight: 400 500;
+        src: url("assets/fonts/editorial-roman-reg.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Editorial Serif";
+        font-style: italic;
+        font-weight: 400 700;
+        src: url("assets/fonts/editorial-italic.woff2") format("woff2");
+      }
+
+      #root {
+        --paper-center: #f7f7f5;
+        --paper-edge: #dfdfd9;
+        --ink: #121313;
+        --accent: #7a5c38;
+        --grid-line: rgba(18, 19, 19, 0.11);
+        --grid-fine: rgba(18, 19, 19, 0.038);
+        --grid-cross: rgba(18, 19, 19, 0.42);
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: radial-gradient(circle at 52% 46%, var(--paper-center) 0%, #ededeb 58%, var(--paper-edge) 100%);
+        perspective: 1150px;
+      }
+
+      #v3gt-filter-defs {
+        position: absolute;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+      }
+
+      /* Infinite-feel 3D camera rig holding both grid and locked 3D typography */
+      #v3gt-world-rig {
+        position: absolute;
+        left: -30%;
+        top: -30%;
+        width: 160%;
+        height: 160%;
+        transform-style: preserve-3d;
+        transform-origin: 50% 50%;
+        pointer-events: none;
+      }
+
+      #v3gt-grid-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      #v3gt-type-stage {
+        position: absolute;
+        left: 22%;
+        top: 24%;
+        width: 56%;
+        height: 52%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        transform: translateZ(38px);
+      }
+
+      .v3gt-line {
+        margin: 0;
+        font-family: "Editorial Serif", "EB Garamond", Georgia, serif;
+        color: var(--ink);
+        text-align: center;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: baseline;
+        column-gap: 0.24em;
+        line-height: 1.04;
+      }
+
+      #v3gt-eyebrow {
+        font-size: clamp(42px, 3.3vw, 56px);
+        font-weight: 400;
+        letter-spacing: -0.015em;
+      }
+
+      #v3gt-hero {
+        font-size: clamp(82px, 6.8vw, 126px);
+        font-weight: 700;
+        letter-spacing: -0.028em;
+      }
+
+      #v3gt-payoff {
+        font-size: clamp(48px, 3.9vw, 66px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .v3gt-word {
+        display: inline-flex;
+        white-space: pre;
+      }
+
+      .v3gt-italic {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .v3gt-char {
+        display: inline-block;
+        opacity: 0;
+        will-change: transform, opacity, filter;
+      }
+
+      #v3gt-vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0) 56%, rgba(18, 19, 19, 0.14) 100%);
+        pointer-events: none;
+      }
+    </style>
+
+    <svg id="v3gt-filter-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" data-layout-ignore></svg>
+
+    <div id="v3gt-world-rig" data-layout-allow-overflow>
+      <svg id="v3gt-grid-svg" viewBox="0 0 2400 2400" xmlns="http://www.w3.org/2000/svg" data-layout-ignore></svg>
+      <div id="v3gt-type-stage" data-layout-allow-overflow>
+        <p id="v3gt-eyebrow" class="v3gt-line"></p>
+        <h1 id="v3gt-hero" class="v3gt-line"></h1>
+        <p id="v3gt-payoff" class="v3gt-line"></p>
+      </div>
+    </div>
+
+    <div id="v3gt-vignette" data-layout-ignore></div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const NS = "http://www.w3.org/2000/svg";
+        const root = document.querySelector('[data-composition-id="viral-3d-grid-typography"]');
+        const defsSvg = root.querySelector("#v3gt-filter-defs");
+        const gridSvg = root.querySelector("#v3gt-grid-svg");
+        const worldRig = root.querySelector("#v3gt-world-rig");
+        const eyebrowEl = root.querySelector("#v3gt-eyebrow");
+        const heroEl = root.querySelector("#v3gt-hero");
+        const payoffEl = root.querySelector("#v3gt-payoff");
+
+        const vars =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables() || {}
+            : {};
+
+        const eyebrowText = vars.eyebrow != null ? String(vars.eyebrow) : "você não perde pacientes";
+        const heroRoman = vars.heroRoman != null ? String(vars.heroRoman) : "por";
+        const heroItalic = vars.heroItalic != null ? String(vars.heroItalic) : "preço,";
+        const payoffText = vars.payoffLine != null ? String(vars.payoffLine) : "perde na desconexão.";
+        const tiltAngle = Number.isFinite(Number(vars.tiltAngle)) ? Number(vars.tiltAngle) : -11;
+        const dur = Number(root.getAttribute("data-duration")) || 3.6;
+
+        // 1. Build architectural 3D grid with '+' registration marks
+        const fineG = document.createElementNS(NS, "g");
+        fineG.setAttribute("stroke", "rgba(18,19,19,0.038)");
+        fineG.setAttribute("stroke-width", "1");
+        for (let i = 0; i <= 2400; i += 48) {
+          const lx = document.createElementNS(NS, "line");
+          lx.setAttribute("x1", i); lx.setAttribute("y1", 0); lx.setAttribute("x2", i); lx.setAttribute("y2", 2400);
+          const ly = document.createElementNS(NS, "line");
+          ly.setAttribute("x1", 0); ly.setAttribute("y1", i); ly.setAttribute("x2", 2400); ly.setAttribute("y2", i);
+          fineG.append(lx, ly);
+        }
+
+        const majorG = document.createElementNS(NS, "g");
+        majorG.setAttribute("stroke", "rgba(18,19,19,0.115)");
+        majorG.setAttribute("stroke-width", "1.4");
+        const crossG = document.createElementNS(NS, "g");
+        crossG.setAttribute("stroke", "rgba(18,19,19,0.44)");
+        crossG.setAttribute("stroke-width", "2.1");
+
+        for (let x = 240; x <= 2160; x += 240) {
+          const lx = document.createElementNS(NS, "line");
+          lx.setAttribute("x1", x); lx.setAttribute("y1", 0); lx.setAttribute("x2", x); lx.setAttribute("y2", 2400);
+          majorG.appendChild(lx);
+        }
+        for (let y = 240; y <= 2160; y += 240) {
+          const ly = document.createElementNS(NS, "line");
+          ly.setAttribute("x1", 0); ly.setAttribute("y1", y); ly.setAttribute("x2", 2400); ly.setAttribute("y2", y);
+          majorG.appendChild(ly);
+        }
+        for (let x = 240; x <= 2160; x += 240) {
+          for (let y = 240; y <= 2160; y += 240) {
+            const p = document.createElementNS(NS, "path");
+            p.setAttribute("d", `M${x - 9},${y} L${x + 9},${y} M${x},${y - 9} L${x},${y + 9}`);
+            crossG.appendChild(p);
+          }
+        }
+        gridSvg.append(fineG, majorG, crossG);
+
+        // 2. Build shared directional blur buckets (8 discrete vertical blur filters for fast CPU rendering)
+        const defs = document.createElementNS(NS, "defs");
+        const BLUR_STEPS = [0, 2, 4, 7, 10, 14];
+        BLUR_STEPS.forEach((b, idx) => {
+          if (idx === 0) return;
+          const flt = document.createElementNS(NS, "filter");
+          flt.setAttribute("id", `v3gt-b${idx}`);
+          flt.setAttribute("x", "-20%");
+          flt.setAttribute("y", "-60%");
+          flt.setAttribute("width", "140%");
+          flt.setAttribute("height", "220%");
+          const fe = document.createElementNS(NS, "feGaussianBlur");
+          fe.setAttribute("in", "SourceGraphic");
+          fe.setAttribute("stdDeviation", `0 ${b}`);
+          flt.appendChild(fe);
+          defs.appendChild(flt);
+        });
+        defsSvg.appendChild(defs);
+
+        function splitLineToChars(container, wordsSpec, startTime, charStep) {
+          const entries = [];
+          let charIdx = 0;
+          wordsSpec.forEach(({ text, italic }) => {
+            const tokens = text.trim().split(/\s+/).filter(Boolean);
+            tokens.forEach((tok) => {
+              const wSpan = document.createElement("span");
+              wSpan.className = italic ? "v3gt-word v3gt-italic" : "v3gt-word";
+              Array.from(tok).forEach((ch) => {
+                const cSpan = document.createElement("span");
+                cSpan.className = "v3gt-char";
+                cSpan.textContent = ch;
+                wSpan.appendChild(cSpan);
+                entries.push({
+                  el: cSpan,
+                  t0: startTime + charIdx * charStep,
+                });
+                charIdx++;
+              });
+              container.appendChild(wSpan);
+            });
+          });
+          return entries;
+        }
+
+        const allChars = [
+          ...splitLineToChars(eyebrowEl, [{ text: eyebrowText, italic: false }], 0.12, 0.022),
+          ...splitLineToChars(
+            heroEl,
+            [
+              { text: heroRoman, italic: false },
+              { text: heroItalic, italic: true },
+            ],
+            0.58,
+            0.036,
+          ),
+          ...splitLineToChars(payoffEl, [{ text: payoffText, italic: false }], 1.25, 0.024),
+        ];
+
+        function updateCharsAt(t) {
+          const exitStart = dur - 0.42;
+          const exitProg = t > exitStart ? Math.min(1, (t - exitStart) / 0.36) : 0;
+
+          for (let i = 0; i < allChars.length; i++) {
+            const { el, t0 } = allChars[i];
+            const u = (t - t0) / 0.34;
+            if (u <= 0) {
+              el.style.opacity = "0";
+              el.style.transform = "translate3d(0, 44px, 0) scale(0.72)";
+              el.style.filter = "none";
+              continue;
+            }
+            const c = Math.min(1, u);
+            // Elastic wave arrival (overshoots -5px cleanly then settles dead-still at 0)
+            const ease = c === 1 ? 1 : 1 - Math.pow(1 - c, 3) * Math.cos(c * Math.PI * 1.35);
+            const yIn = (1 - ease) * 44;
+            const scIn = 0.72 + 0.28 * Math.min(1.04, ease);
+            const opIn = Math.min(1, c * 1.65);
+
+            const yOut = -exitProg * exitProg * 68;
+            const op = opIn * (1 - exitProg);
+            el.style.opacity = op.toFixed(3);
+            el.style.transform = `translate3d(0, ${(yIn + yOut).toFixed(2)}px, 0) scale(${scIn.toFixed(3)})`;
+
+            const blurStrength = Math.max(1 - c, exitProg);
+            const bucket = Math.min(5, Math.floor(blurStrength * 5.4));
+            el.style.filter = bucket > 0 ? `url(#v3gt-b${bucket})` : "none";
+          }
+        }
+
+        updateCharsAt(0);
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(
+          proxy,
+          { t: 0 },
+          { t: dur, duration: dur, ease: "none", onUpdate: () => updateCharsAt(proxy.t) },
+          0,
+        );
+
+        // Dynamic 3D Perspective Camera Swoop (Dutch tilt + pitch + dolly-in + whip exit)
+        tl.fromTo(
+          worldRig,
+          {
+            rotateX: 24,
+            rotateY: -14,
+            rotateZ: tiltAngle - 5,
+            scale: 0.90,
+            xPercent: 4,
+            yPercent: 5,
+          },
+          {
+            rotateX: 11,
+            rotateY: 6,
+            rotateZ: tiltAngle * 0.45,
+            scale: 1.06,
+            xPercent: -2,
+            yPercent: -2,
+            duration: dur - 0.42,
+            ease: "power2.out",
+          },
+          0,
+        );
+
+        tl.to(
+          worldRig,
+          {
+            rotateX: 28,
+            rotateY: 22,
+            rotateZ: tiltAngle + 9,
+            scale: 1.38,
+            yPercent: -14,
+            duration: 0.42,
+            ease: "power3.in",
+          },
+          dur - 0.42,
+        );
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["viral-3d-grid-typography"] = tl;
+      })();
+    </script>
+  </div>
+</template>

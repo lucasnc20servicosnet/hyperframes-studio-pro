@@ -1,0 +1,565 @@
+{
+  "duration": 19.52,
+  "fps": 30,
+  "frames": 586,
+  "video": "assets/video/aroll.mp4",
+  "cutout": "assets/video/aroll-cutout.webm",
+  "voiceover": "assets/audio/voiceover.wav",
+  "cuts": [
+    {
+      "index": 0,
+      "sourceStart": 0.0,
+      "sourceEnd": 19.466667,
+      "timelineStart": 0.0,
+      "timelineEnd": 19.466667,
+      "duration": 19.466667,
+      "recommendedZoom": 1.0
+    }
+  ],
+  "accents": [
+    {
+      "word": "PACIENTES",
+      "time": 0.16,
+      "end": 1.04,
+      "score": 0.183
+    },
+    {
+      "word": "DISPOSTOS",
+      "time": 1.34,
+      "end": 1.98,
+      "score": 0.207
+    },
+    {
+      "word": "MAIS",
+      "time": 4.48,
+      "end": 4.98,
+      "score": 0.2149
+    },
+    {
+      "word": "EXPERIÊNCIA",
+      "time": 6.1,
+      "end": 6.38,
+      "score": 0.1613
+    },
+    {
+      "word": "CLÍNICA",
+      "time": 7.46,
+      "end": 8.08,
+      "score": 0.2107
+    },
+    {
+      "word": "GENTE",
+      "time": 9.04,
+      "end": 9.2,
+      "score": 0.1658
+    },
+    {
+      "word": "NEGOCIAÇÃO",
+      "time": 10.32,
+      "end": 11.4,
+      "score": 0.2271
+    },
+    {
+      "word": "SOBRE",
+      "time": 12.16,
+      "end": 12.62,
+      "score": 0.1936
+    },
+    {
+      "word": "NOSSOS",
+      "time": 13.88,
+      "end": 14.14,
+      "score": 0.1908
+    },
+    {
+      "word": "VEZES",
+      "time": 16.3,
+      "end": 16.54,
+      "score": 0.1688
+    },
+    {
+      "word": "ESSE",
+      "time": 18.02,
+      "end": 18.26,
+      "score": 0.1944
+    }
+  ],
+  "words": [
+    {
+      "word": "Os",
+      "start": 0.0,
+      "end": 0.16,
+      "probability": 0.397
+    },
+    {
+      "word": "pacientes",
+      "start": 0.16,
+      "end": 1.04,
+      "probability": 0.996
+    },
+    {
+      "word": "estão",
+      "start": 1.04,
+      "end": 1.34,
+      "probability": 0.997
+    },
+    {
+      "word": "dispostos",
+      "start": 1.34,
+      "end": 1.98,
+      "probability": 0.945
+    },
+    {
+      "word": "a",
+      "start": 1.98,
+      "end": 2.02,
+      "probability": 0.994
+    },
+    {
+      "word": "pagar",
+      "start": 2.02,
+      "end": 2.22,
+      "probability": 0.994
+    },
+    {
+      "word": "43",
+      "start": 2.22,
+      "end": 3.1,
+      "probability": 0.965
+    },
+    {
+      "word": "%",
+      "start": 3.1,
+      "end": 3.82,
+      "probability": 0.919
+    },
+    {
+      "word": "a",
+      "start": 3.82,
+      "end": 4.48,
+      "probability": 0.987
+    },
+    {
+      "word": "mais",
+      "start": 4.48,
+      "end": 4.98,
+      "probability": 0.978
+    },
+    {
+      "word": "quando",
+      "start": 4.98,
+      "end": 5.48,
+      "probability": 0.88
+    },
+    {
+      "word": "eles",
+      "start": 5.48,
+      "end": 5.7,
+      "probability": 0.985
+    },
+    {
+      "word": "têm",
+      "start": 5.7,
+      "end": 5.94,
+      "probability": 0.744
+    },
+    {
+      "word": "uma",
+      "start": 5.94,
+      "end": 6.1,
+      "probability": 0.992
+    },
+    {
+      "word": "experiência",
+      "start": 6.1,
+      "end": 6.38,
+      "probability": 0.997
+    },
+    {
+      "word": "positiva",
+      "start": 6.38,
+      "end": 6.98,
+      "probability": 0.999
+    },
+    {
+      "word": "dentro",
+      "start": 6.98,
+      "end": 7.18,
+      "probability": 0.992
+    },
+    {
+      "word": "de",
+      "start": 7.18,
+      "end": 7.38,
+      "probability": 0.997
+    },
+    {
+      "word": "uma",
+      "start": 7.38,
+      "end": 7.46,
+      "probability": 0.99
+    },
+    {
+      "word": "clínica.",
+      "start": 7.46,
+      "end": 8.08,
+      "probability": 0.993
+    },
+    {
+      "word": "Então",
+      "start": 8.2,
+      "end": 8.36,
+      "probability": 0.979
+    },
+    {
+      "word": "será",
+      "start": 8.36,
+      "end": 8.66,
+      "probability": 0.737
+    },
+    {
+      "word": "que",
+      "start": 8.66,
+      "end": 8.94,
+      "probability": 0.991
+    },
+    {
+      "word": "a",
+      "start": 8.94,
+      "end": 9.04,
+      "probability": 0.992
+    },
+    {
+      "word": "gente",
+      "start": 9.04,
+      "end": 9.2,
+      "probability": 0.999
+    },
+    {
+      "word": "não",
+      "start": 9.2,
+      "end": 9.42,
+      "probability": 0.998
+    },
+    {
+      "word": "tá",
+      "start": 9.42,
+      "end": 9.56,
+      "probability": 0.453
+    },
+    {
+      "word": "fazendo",
+      "start": 9.56,
+      "end": 9.96,
+      "probability": 0.999
+    },
+    {
+      "word": "uma",
+      "start": 9.96,
+      "end": 10.32,
+      "probability": 0.614
+    },
+    {
+      "word": "negociação",
+      "start": 10.32,
+      "end": 11.4,
+      "probability": 0.992
+    },
+    {
+      "word": "colocando",
+      "start": 11.4,
+      "end": 12.16,
+      "probability": 0.866
+    },
+    {
+      "word": "sobre",
+      "start": 12.16,
+      "end": 12.62,
+      "probability": 0.948
+    },
+    {
+      "word": "o",
+      "start": 12.62,
+      "end": 12.78,
+      "probability": 0.976
+    },
+    {
+      "word": "paciente",
+      "start": 12.78,
+      "end": 13.6,
+      "probability": 0.998
+    },
+    {
+      "word": "os",
+      "start": 13.6,
+      "end": 13.88,
+      "probability": 0.928
+    },
+    {
+      "word": "nossos",
+      "start": 13.88,
+      "end": 14.14,
+      "probability": 0.994
+    },
+    {
+      "word": "próprios",
+      "start": 14.14,
+      "end": 14.84,
+      "probability": 0.999
+    },
+    {
+      "word": "valores?",
+      "start": 14.84,
+      "end": 15.5,
+      "probability": 0.993
+    },
+    {
+      "word": "E",
+      "start": 16.1,
+      "end": 16.16,
+      "probability": 0.954
+    },
+    {
+      "word": "às",
+      "start": 16.16,
+      "end": 16.3,
+      "probability": 0.819
+    },
+    {
+      "word": "vezes",
+      "start": 16.3,
+      "end": 16.54,
+      "probability": 1.0
+    },
+    {
+      "word": "a",
+      "start": 16.54,
+      "end": 16.74,
+      "probability": 0.844
+    },
+    {
+      "word": "gente",
+      "start": 16.74,
+      "end": 17.12,
+      "probability": 0.999
+    },
+    {
+      "word": "é",
+      "start": 17.12,
+      "end": 17.28,
+      "probability": 0.821
+    },
+    {
+      "word": "que",
+      "start": 17.28,
+      "end": 17.32,
+      "probability": 0.994
+    },
+    {
+      "word": "carrega",
+      "start": 17.32,
+      "end": 18.02,
+      "probability": 0.984
+    },
+    {
+      "word": "esse",
+      "start": 18.02,
+      "end": 18.26,
+      "probability": 0.988
+    },
+    {
+      "word": "valor",
+      "start": 18.26,
+      "end": 18.64,
+      "probability": 0.999
+    },
+    {
+      "word": "do",
+      "start": 18.64,
+      "end": 18.9,
+      "probability": 0.995
+    },
+    {
+      "word": "preço.",
+      "start": 18.9,
+      "end": 19.2,
+      "probability": 0.997
+    }
+  ],
+  "captions11Char": [
+    {
+      "text": "Os",
+      "start": 0.0,
+      "end": 0.16,
+      "wordCount": 1
+    },
+    {
+      "text": "pacientes",
+      "start": 0.16,
+      "end": 1.04,
+      "wordCount": 1
+    },
+    {
+      "text": "estão",
+      "start": 1.04,
+      "end": 1.34,
+      "wordCount": 1
+    },
+    {
+      "text": "dispostos a",
+      "start": 1.34,
+      "end": 2.02,
+      "wordCount": 2
+    },
+    {
+      "text": "pagar 43 %",
+      "start": 2.02,
+      "end": 3.82,
+      "wordCount": 3
+    },
+    {
+      "text": "a mais",
+      "start": 3.82,
+      "end": 4.98,
+      "wordCount": 2
+    },
+    {
+      "text": "quando eles",
+      "start": 4.98,
+      "end": 5.7,
+      "wordCount": 2
+    },
+    {
+      "text": "têm uma",
+      "start": 5.7,
+      "end": 6.1,
+      "wordCount": 2
+    },
+    {
+      "text": "experiência",
+      "start": 6.1,
+      "end": 6.38,
+      "wordCount": 1
+    },
+    {
+      "text": "positiva",
+      "start": 6.38,
+      "end": 6.98,
+      "wordCount": 1
+    },
+    {
+      "text": "dentro de",
+      "start": 6.98,
+      "end": 7.38,
+      "wordCount": 2
+    },
+    {
+      "text": "uma",
+      "start": 7.38,
+      "end": 7.52,
+      "wordCount": 1
+    },
+    {
+      "text": "clínica.",
+      "start": 7.46,
+      "end": 8.2,
+      "wordCount": 1
+    },
+    {
+      "text": "Então será",
+      "start": 8.2,
+      "end": 8.66,
+      "wordCount": 2
+    },
+    {
+      "text": "que a gente",
+      "start": 8.66,
+      "end": 9.2,
+      "wordCount": 3
+    },
+    {
+      "text": "não tá",
+      "start": 9.2,
+      "end": 9.56,
+      "wordCount": 2
+    },
+    {
+      "text": "fazendo uma",
+      "start": 9.56,
+      "end": 10.32,
+      "wordCount": 2
+    },
+    {
+      "text": "negociação",
+      "start": 10.32,
+      "end": 11.4,
+      "wordCount": 1
+    },
+    {
+      "text": "colocando",
+      "start": 11.4,
+      "end": 12.16,
+      "wordCount": 1
+    },
+    {
+      "text": "sobre o",
+      "start": 12.16,
+      "end": 12.78,
+      "wordCount": 2
+    },
+    {
+      "text": "paciente os",
+      "start": 12.78,
+      "end": 13.88,
+      "wordCount": 2
+    },
+    {
+      "text": "nossos",
+      "start": 13.88,
+      "end": 14.14,
+      "wordCount": 1
+    },
+    {
+      "text": "próprios",
+      "start": 14.14,
+      "end": 14.84,
+      "wordCount": 1
+    },
+    {
+      "text": "valores?",
+      "start": 14.84,
+      "end": 15.5,
+      "wordCount": 1
+    },
+    {
+      "text": "E às vezes",
+      "start": 16.1,
+      "end": 16.54,
+      "wordCount": 3
+    },
+    {
+      "text": "a gente é",
+      "start": 16.54,
+      "end": 17.28,
+      "wordCount": 3
+    },
+    {
+      "text": "que carrega",
+      "start": 17.28,
+      "end": 18.02,
+      "wordCount": 2
+    },
+    {
+      "text": "esse valor",
+      "start": 18.02,
+      "end": 18.64,
+      "wordCount": 2
+    },
+    {
+      "text": "do preço.",
+      "start": 18.64,
+      "end": 19.2,
+      "wordCount": 2
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Exemplo — Viral 3D Perspective Grid & Per-Char Wave Serif Typography</title>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <style>
+      html, body, #root { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #070b14; }
+      .scene { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="example-viral-3d-grid-typography" data-width="1920" data-height="1080" data-start="0" data-duration="3.0">
+      <div id="comp-host" class="clip scene" data-track-kind="graphics" data-composition-id="viral-3d-grid-typography" data-composition-src="compositions/viral-3d-grid-typography.html" data-start="0" data-duration="3.0"></div>
+      <script>
+        window.__timelines = window.__timelines || {};
+        window.__timelines["example-viral-3d-grid-typography"] = gsap.timeline({ paused: true });
+      </script>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,202 @@
+<template id="cinematic-optical-finisher-template">
+  <div
+    id="root"
+    data-composition-id="cinematic-optical-finisher"
+    data-duration="3.0"
+    data-composition-variables='[
+      {"id":"grainOpacity","type":"number","label":"Opacidade do Grão 35mm","default":0.11,"min":0,"max":0.35,"step":0.01},
+      {"id":"leakOpacity","type":"number","label":"Intensidade do Light Leak","default":0.32,"min":0,"max":0.85,"step":0.02},
+      {"id":"vignetteOpacity","type":"number","label":"Intensidade da Vinheta Óptica","default":0.44,"min":0,"max":0.85,"step":0.02},
+      {"id":"seed","type":"number","label":"Semente Determinística","default":35024}
+    ]'
+  >
+    <style>
+      #root {
+        --leak-warm: rgba(234, 179, 104, 0.42);
+        --leak-amber: rgba(217, 119, 6, 0.24);
+        --halation-cyan: rgba(125, 211, 252, 0.16);
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: transparent;
+        pointer-events: none;
+      }
+
+      #cof-anamorphic-leak {
+        position: absolute;
+        left: -25%;
+        top: -18%;
+        width: 85%;
+        height: 136%;
+        border-radius: 50%;
+        background: radial-gradient(
+          ellipse at 42% 48%,
+          var(--leak-warm) 0%,
+          var(--leak-amber) 36%,
+          rgba(0, 0, 0, 0) 72%
+        );
+        filter: blur(36px);
+        mix-blend-mode: screen;
+        opacity: 0;
+      }
+
+      #cof-counter-halation {
+        position: absolute;
+        right: -22%;
+        bottom: -20%;
+        width: 72%;
+        height: 96%;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 55% 55%,
+          var(--halation-cyan) 0%,
+          rgba(0, 0, 0, 0) 68%
+        );
+        filter: blur(32px);
+        mix-blend-mode: screen;
+        opacity: 0.55;
+      }
+
+      #cof-grain-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        mix-blend-mode: overlay;
+        pointer-events: none;
+      }
+
+      #cof-vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 50% 48%,
+          rgba(0, 0, 0, 0) 52%,
+          rgba(4, 6, 12, 0.42) 82%,
+          rgba(2, 4, 9, 0.78) 100%
+        );
+        pointer-events: none;
+      }
+    </style>
+
+    <div id="cof-anamorphic-leak" data-layout-ignore></div>
+    <div id="cof-counter-halation" data-layout-ignore></div>
+    <canvas id="cof-grain-canvas" width="640" height="360" data-layout-ignore></canvas>
+    <div id="cof-vignette" data-layout-ignore></div>
+
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="cinematic-optical-finisher"]');
+        const leak = root.querySelector("#cof-anamorphic-leak");
+        const halation = root.querySelector("#cof-counter-halation");
+        const vignette = root.querySelector("#cof-vignette");
+        const canvas = root.querySelector("#cof-grain-canvas");
+        const ctx = canvas.getContext("2d");
+
+        const vars =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables() || {}
+            : {};
+
+        const grainOpacity = Number.isFinite(Number(vars.grainOpacity)) ? Number(vars.grainOpacity) : 0.11;
+        const leakOpacity = Number.isFinite(Number(vars.leakOpacity)) ? Number(vars.leakOpacity) : 0.32;
+        const vignetteOpacity = Number.isFinite(Number(vars.vignetteOpacity)) ? Number(vars.vignetteOpacity) : 0.44;
+        const baseSeed = Number.isFinite(Number(vars.seed)) ? Number(vars.seed) : 35024;
+        const dur = Number(root.getAttribute("data-duration")) || 3.0;
+
+        canvas.style.opacity = String(grainOpacity);
+        vignette.style.opacity = String(vignetteOpacity);
+
+        function mulberry32(a) {
+          return function () {
+            let t = (a += 0x6d2b79f5);
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+
+        // Pre-bake 6 deterministic 35mm grain tiles + floating dust motes for instant seek
+        const TILE_W = 320;
+        const TILE_H = 180;
+        canvas.width = TILE_W;
+        canvas.height = TILE_H;
+        const grainFrames = [];
+        for (let f = 0; f < 6; f++) {
+          const rng = mulberry32(baseSeed + f * 9973);
+          const img = ctx.createImageData(TILE_W, TILE_H);
+          const d = img.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const v = Math.floor(92 + (rng() + rng() - 1.0) * 76);
+            d[i] = v + 4;
+            d[i + 1] = v + 1;
+            d[i + 2] = v - 3;
+            d[i + 3] = 255;
+          }
+          grainFrames.push(img);
+        }
+
+        const dustRng = mulberry32(baseSeed + 771);
+        const motes = Array.from({ length: 18 }, () => ({
+          x: dustRng() * TILE_W,
+          y: dustRng() * TILE_H,
+          vx: (dustRng() - 0.5) * 14,
+          vy: -4 - dustRng() * 11,
+          r: 0.7 + dustRng() * 1.9,
+          a: 0.16 + dustRng() * 0.34,
+        }));
+
+        function renderOpticalGrain(tSec) {
+          const cadenceIdx = Math.abs(Math.floor(tSec * 24)) % grainFrames.length;
+          ctx.putImageData(grainFrames[cadenceIdx], 0, 0);
+          for (let i = 0; i < motes.length; i++) {
+            const m = motes[i];
+            const mx = ((m.x + m.vx * tSec) % TILE_W + TILE_W) % TILE_W;
+            const my = ((m.y + m.vy * tSec) % TILE_H + TILE_H) % TILE_H;
+            ctx.beginPath();
+            ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 244, 224, ${m.a.toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+
+        renderOpticalGrain(0);
+        window.addEventListener("hf-seek", (e) => {
+          renderOpticalGrain(Number(e?.detail?.time ?? 0));
+        });
+
+        const tl = gsap.timeline({ paused: true });
+        const proxy = { t: 0 };
+        tl.fromTo(
+          proxy,
+          { t: 0 },
+          { t: dur, duration: dur, ease: "none", onUpdate: () => renderOpticalGrain(proxy.t) },
+          0,
+        );
+
+        // Anamorphic light-leak pulse sweeping across lens
+        tl.fromTo(
+          leak,
+          { xPercent: -18, yPercent: -6, scale: 0.92, opacity: leakOpacity * 0.55 },
+          { xPercent: 34, yPercent: 8, scale: 1.16, opacity: leakOpacity, duration: dur * 0.52, ease: "sine.inOut" },
+          0,
+        );
+        tl.to(
+          leak,
+          { xPercent: 68, scale: 0.96, opacity: leakOpacity * 0.35, duration: dur * 0.48, ease: "sine.inOut" },
+          dur * 0.52,
+        );
+        tl.fromTo(
+          halation,
+          { xPercent: 10, scale: 0.94, opacity: 0.38 },
+          { xPercent: -16, scale: 1.12, opacity: 0.72, duration: dur, ease: "sine.inOut" },
+          0,
+        );
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["cinematic-optical-finisher"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,66 @@
+{
+  "id": "cinematic-optical-finisher",
+  "name": "Cinematic Optical Finisher (35mm Grain + Halation + Leak)",
+  "description": "Camada mestre de pós-processamento óptico (Adjustment Layer) com grão 35mm determinístico 24fps, vinheta fotográfica, varredura anamórfica de light-leak e micro-aberração de impacto.",
+  "category": "efeitos-visuais",
+  "tags": [
+    "film-grain",
+    "halation",
+    "vignette",
+    "light-leak",
+    "finishing",
+    "post-processing"
+  ],
+  "source": "categories/efeitos-visuais/cinematic-optical-finisher/src/cinematic-optical-finisher.html",
+  "sourceHash": "af00a98153357313a03c588c857359ffb950f99fed36c9dd4c7d94b215841ebc",
+  "parameters": [
+    {
+      "name": "--bg",
+      "type": "color",
+      "default": "transparent",
+      "description": "Cor de fundo"
+    },
+    {
+      "name": "--fg",
+      "type": "color",
+      "default": "#f8fafc",
+      "description": "Cor do texto"
+    },
+    {
+      "name": "--accent",
+      "type": "color",
+      "default": "#38bdf8",
+      "description": "Cor de destaque"
+    },
+    {
+      "name": "title",
+      "type": "data-var-text",
+      "default": "Cinematic Optical Finisher (35mm Grain + Halation + Leak)",
+      "description": "Texto principal"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "version": ">=0.10.23"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.0"
+    }
+  ],
+  "implementation": "categories/efeitos-visuais/cinematic-optical-finisher/README.md",
+  "example": "categories/efeitos-visuais/cinematic-optical-finisher/example.html",
+  "demo": {
+    "path": "categories/efeitos-visuais/cinematic-optical-finisher/demo/preview.png",
+    "captureAt": 1.5
+  },
+  "origin": "Desenvolvido no HyperFrames Studio Pro v2.0 para acabamento cinematográfico nível After Effects.",
+  "licenseAndRights": "Uso interno livre para projetos próprios e de clientes; sem mídias de terceiros.",
+  "knownLimitations": [
+    "Em estágio experimental; validar lint/check/snapshot antes de promover."
+  ],
+  "version": "0.2.0",
+  "validationStatus": "validado",
+  "lastValidatedAt": "2026-12-18T23:48:21.545Z"
+}

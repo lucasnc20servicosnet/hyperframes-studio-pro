@@ -7,3 +7,8 @@ projects/*/out/frames/
 projects/*/.hyperframes/
 projects/*/node_modules/
 tmp/
+projects/se7en-viral-hybrid-pilot/out/
+projects/se7en-viral-hybrid-pilot/assets/video/
+projects/se7en-viral-hybrid-pilot/assets/audio/*.wav
+projects/se7en-viral-hybrid-pilot/.hyperframes/artifacts/
+projects/se7en-viral-hybrid-pilot/render.log
